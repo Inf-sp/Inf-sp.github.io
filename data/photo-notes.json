@@ -618,5 +618,115 @@
     },
     "x": 65,
     "y": 51
+  },
+  {
+    "image": "img/amaranthe-1.webp",
+    "alt": {
+      "en": "The singer in a leather jacket against yellow and blue light",
+      "nl": "De zangeres in een leren jas tegen geel en blauw licht",
+      "ru": "Вокалистка в кожаной куртке на фоне желтого и синего света"
+    },
+    "x": 55,
+    "y": 22
+  },
+  {
+    "image": "img/amaranthe-2.webp",
+    "alt": {
+      "en": "The whole stage in the dark, blue and red beams over the crowd",
+      "nl": "Het hele podium in het donker, blauwe en rode bundels boven het publiek",
+      "ru": "Вся сцена в темноте, синие и красные лучи над залом"
+    },
+    "x": 51,
+    "y": 52
+  },
+  {
+    "image": "img/amaranthe-3.webp",
+    "alt": {
+      "en": "The singer in blue and red light, raised hands in front of the stage",
+      "nl": "De zangeres in blauw en rood licht, opgestoken handen voor het podium",
+      "ru": "Вокалистка в синем и красном свете, поднятые руки перед сценой"
+    },
+    "x": 54,
+    "y": 44
+  },
+  {
+    "image": "img/amaranthe-4.webp",
+    "alt": {
+      "en": "The guitarist and a singer share one spot of light",
+      "nl": "De gitarist en een zanger samen in één lichtvlek",
+      "ru": "Гитарист и вокалист рядом в одном пятне света"
+    },
+    "x": 52,
+    "y": 36
+  },
+  {
+    "image": "img/amaranthe-5.webp",
+    "alt": {
+      "en": "The singer with a microphone, a lamp shines straight through her hand",
+      "nl": "De zangeres met microfoon, een lamp schijnt recht langs haar hand",
+      "ru": "Вокалистка с микрофоном, лампа светит прямо у руки"
+    },
+    "x": 53,
+    "y": 16
+  },
+  {
+    "image": "img/amaranthe-6.webp",
+    "alt": {
+      "en": "The bass player in orange smoke",
+      "nl": "De bassist in oranje rook",
+      "ru": "Басист в оранжевом дыму"
+    },
+    "x": 36,
+    "y": 24
+  },
+  {
+    "image": "img/amaranthe-7.webp",
+    "alt": {
+      "en": "Hair flies up in white backlight, three musicians on stage",
+      "nl": "Haar vliegt omhoog in wit tegenlicht, drie muzikanten op het podium",
+      "ru": "Волосы взлетают в белом контровом свете, на сцене трое"
+    },
+    "x": 38,
+    "y": 36
+  },
+  {
+    "image": "img/amaranthe-8.webp",
+    "alt": {
+      "en": "Three singers in warm backlight, one points up",
+      "nl": "Drie zangers in warm tegenlicht, één wijst omhoog",
+      "ru": "Три вокалиста в теплом контровом свете, один показывает вверх"
+    },
+    "x": 67,
+    "y": 46
+  },
+  {
+    "image": "img/amaranthe-9.webp",
+    "alt": {
+      "en": "The guitarist smiles next to the singer, a drummer behind them",
+      "nl": "De gitarist lacht naast de zangeres, achter hen een drummer",
+      "ru": "Гитарист улыбается рядом с вокалисткой, за ними барабанщик"
+    },
+    "x": 49,
+    "y": 24
+  },
+  {
+    "image": "img/amaranthe-10.webp",
+    "alt": {
+      "en": "The bass player in front, blue light and the singer behind",
+      "nl": "De bassist vooraan, blauw licht en de zangeres erachter",
+      "ru": "Басист на переднем плане, за ним синий свет и вокалистка"
+    },
+    "x": 75,
+    "y": 36
+  },
+  {
+    "image": "img/amaranthe-11.webp",
+    "alt": {
+      "en": "The singer raises her hand next to the bass player",
+      "nl": "De zangeres steekt haar hand op naast de bassist",
+      "ru": "Вокалистка подняла руку рядом с басистом"
+    },
+    "x": 47,
+    "y": 35
   }
 ]

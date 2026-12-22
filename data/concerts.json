@@ -291,7 +291,20 @@
   {
     "name": "Amaranthe",
     "date": "2014-12-12",
-    "link": "https://drive.google.com/drive/folders/1hwnpzojGWa_nTASXMS9d-bceQ919nUoG"
+    "link": "https://drive.google.com/drive/folders/1hwnpzojGWa_nTASXMS9d-bceQ919nUoG",
+    "photos": [
+      "img/amaranthe-1.webp",
+      "img/amaranthe-2.webp",
+      "img/amaranthe-3.webp",
+      "img/amaranthe-4.webp",
+      "img/amaranthe-5.webp",
+      "img/amaranthe-6.webp",
+      "img/amaranthe-7.webp",
+      "img/amaranthe-8.webp",
+      "img/amaranthe-9.webp",
+      "img/amaranthe-10.webp",
+      "img/amaranthe-11.webp"
+    ]
   },
   {
     "name": "Ария",
