@@ -1058,5 +1058,75 @@
     },
     "x": 42,
     "y": 34
+  },
+  {
+    "image": "img/grachtenparade-2025-1.webp",
+    "alt": {
+      "en": "Three people in red glitter jackets on a boat with red balloons",
+      "nl": "Drie mensen in rode glitterjasjes op een boot met rode ballonnen",
+      "ru": "Трое в красных блестящих пиджаках на лодке с красными шарами"
+    },
+    "x": 47,
+    "y": 43
+  },
+  {
+    "image": "img/grachtenparade-2025-2.webp",
+    "alt": {
+      "en": "A boat with pink shirts and a rainbow flag, the bridge full of people",
+      "nl": "Een boot met roze shirts en een regenboogvlag, de brug vol publiek",
+      "ru": "Лодка с людьми в розовых футболках и радужным флагом, на мосту зрители"
+    },
+    "x": 57,
+    "y": 40
+  },
+  {
+    "image": "img/grachtenparade-2025-3.webp",
+    "alt": {
+      "en": "A person in a pink dress waves a flag on the Queer Alkmaar boat",
+      "nl": "Iemand in een roze jurk zwaait met een vlag op de boot van Queer Alkmaar",
+      "ru": "Человек в розовом платье машет флагом на лодке Queer Alkmaar"
+    },
+    "x": 71,
+    "y": 42
+  },
+  {
+    "image": "img/grachtenparade-2025-4.webp",
+    "alt": {
+      "en": "A boat wrapped in rainbow stripes on the canal",
+      "nl": "Een boot in regenboogstrepen op de gracht",
+      "ru": "Лодка в радужных полосах на канале"
+    },
+    "x": 46,
+    "y": 55
+  },
+  {
+    "image": "img/grachtenparade-2025-5.webp",
+    "alt": {
+      "en": "Boats with pink balloons on the way to the Waag tower",
+      "nl": "Boten met roze ballonnen op weg naar de Waagtoren",
+      "ru": "Лодки с розовыми шарами плывут к башне Ваах"
+    },
+    "x": 84,
+    "y": 45
+  },
+  {
+    "image": "img/grachtenparade-2025-6.webp",
+    "alt": {
+      "en": "Dancing and flags on a boat between the canal houses",
+      "nl": "Dansen en vlaggen op een boot tussen de grachtenpanden",
+      "ru": "Танцы и флаги на лодке между домами канала"
+    },
+    "x": 47,
+    "y": 58
+  },
+  {
+    "image": "img/grachtenparade-2025-7.webp",
+    "alt": {
+      "en": "The host laughs on stage, the full square behind",
+      "nl": "De presentator lacht op het podium, achter het volle plein",
+      "ru": "Ведущий смеётся на сцене, за спиной полная площадь"
+    },
+    "x": 68,
+    "y": 32
   }
 ]
