@@ -270,6 +270,56 @@
     "y": 26
   },
   {
+    "image": "img/portrait-6-1.webp",
+    "alt": {
+      "en": "A man with light hair in a brown coat looks into the camera, bare branches behind him",
+      "nl": "Een man met licht haar in een bruine jas kijkt in de camera, kale takken achter hem",
+      "ru": "Мужчина со светлыми волосами в коричневом пальто смотрит в камеру, сзади голые ветви"
+    },
+    "x": 58,
+    "y": 37
+  },
+  {
+    "image": "img/portrait-6-2.webp",
+    "alt": {
+      "en": "A man in glasses and a brown coat looks aside, one hand at his chin",
+      "nl": "Een man met bril en bruine jas kijkt opzij, een hand bij zijn kin",
+      "ru": "Мужчина в очках и коричневом пальто смотрит в сторону, рука у подбородка"
+    },
+    "x": 50,
+    "y": 28
+  },
+  {
+    "image": "img/portrait-7-1.webp",
+    "alt": {
+      "en": "A man plays the guitar in tall grass at sunset",
+      "nl": "Een man speelt gitaar in het hoge gras bij zonsondergang",
+      "ru": "Мужчина играет на гитаре в высокой траве на закате"
+    },
+    "x": 60,
+    "y": 42
+  },
+  {
+    "image": "img/portrait-8-1.webp",
+    "alt": {
+      "en": "Profile of a woman with long hair in a purple jacket by a fountain",
+      "nl": "Profiel van een vrouw met lang haar in een paars jasje bij een fontein",
+      "ru": "Девушка с длинными волосами в фиолетовом жакете в профиль у фонтана"
+    },
+    "x": 53,
+    "y": 40
+  },
+  {
+    "image": "img/portrait-8-2.webp",
+    "alt": {
+      "en": "A woman with long curls in a purple jacket by a fountain, sun behind the trees",
+      "nl": "Een vrouw met lange krullen in een paars jasje bij een fontein, zon achter de bomen",
+      "ru": "Девушка с длинными локонами в фиолетовом жакете у фонтана, солнце за деревьями"
+    },
+    "x": 48,
+    "y": 38
+  },
+  {
     "image": "img/nature-1-1.webp",
     "alt": {
       "en": "Boulders on a beach under a heavy storm cloud",
