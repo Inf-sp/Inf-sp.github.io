@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="photos">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photography, Dmitry M.</title>
+<meta name="description" content="Photography by Dmitry M. / inf_sp: portraits, weddings, love stories, nature, cities, macro, animals, concerts and shows.">
+<meta name="author" content="Dmitry M.">
+<link rel="canonical" href="https://inf-sp.github.io/photography.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://inf-sp.github.io/photography.html">
+<meta property="og:title" content="Photography, Dmitry M.">
+<meta property="og:description" content="Portraits, weddings, love stories, nature, cities, macro, animals, concerts and shows.">
+<meta property="og:image" content="https://inf-sp.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M6 20h20v5H6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&family=Unbounded:wght@200..900&display=swap">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="preload" href="common.js?v=18" as="script">
+<link rel="preload" href="gallery.js?v=18" as="script">
+</head>
+<body>
+<header>
+  <a class="plate" href="./">Dmitry M.</a>
+  <div class="tools">
+    <nav class="plate" aria-label="Main">
+      <a href="./#work" data-t="work">Work</a>
+      <a href="photography.html" aria-current="page" data-t="photography">Photography</a>
+      <a href="./#about" data-t="about">About</a>
+      <a href="./#contact" data-t="contact">Contact</a>
+    </nav>
+    <div class="plate langs" role="group" aria-label="Language">
+      <button type="button" data-l="0" aria-label="English">EN</button>
+      <button type="button" data-l="1" aria-label="Nederlands">NL</button>
+      <button type="button" data-l="2" aria-label="Русский">RU</button>
+    </div>
+    <button class="plate" id="menu" type="button" popovertarget="sheet" data-t="menu">Menu</button>
+  </div>
+</header>
+<div id="sheet" popover>
+  <button class="plate" type="button" popovertarget="sheet" popovertargetaction="hide" data-t="close">Close</button>
+  <a href="./#work" data-t="work">Work</a>
+  <a href="photography.html" aria-current="page" data-t="photography">Photography</a>
+  <a href="./#about" data-t="about">About</a>
+  <a href="./#contact" data-t="contact">Contact</a>
+</div>
+
+<main>
+  <h1 class="sr" data-t="photography">Photography</h1>
+  <div id="series" class="gallery"></div>
+  <section id="concerts" class="lineup">
+    <h2 data-t="concerts"></h2>
+    <div id="acts"></div>
+  </section>
+  <section id="reportage" class="lineup">
+    <h2 data-t="reportage"></h2>
+    <div id="reports"></div>
+  </section>
+  <footer class="exit"><a class="btn" href="./#work" data-t="work">Work</a> <a class="btn" href="mailto:inf_sp@icloud.com" data-t="mail">Send an email</a></footer>
+</main>
+
+<dialog id="case" aria-labelledby="ct"><div id="cbody"></div></dialog>
+
+<div id="credit" popover="manual" role="status"></div>
+
+<script src="content.js?v=18" data-page="gallery.js?v=18"></script>
+</body>
+</html>

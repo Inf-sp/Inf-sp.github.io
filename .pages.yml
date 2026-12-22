@@ -178,6 +178,7 @@ content:
           - { name: about, label: 'Обо мне', component: words }
           - { name: contact, label: 'Контакты', component: words }
           - { name: open, label: 'Смотреть проект', component: words }
+          - { name: gallery, label: 'Открыть галерею', component: words }
           - { name: close, label: 'Закрыть', component: words }
           - { name: back, label: 'Назад к списку', component: words }
           - { name: role, label: 'Роль', component: words }

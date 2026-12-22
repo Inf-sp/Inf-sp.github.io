@@ -82,6 +82,20 @@
   },
   {
     "name": {
+      "en": "Family",
+      "nl": "Familie",
+      "ru": "Семья"
+    },
+    "id": "family",
+    "screen": 2,
+    "color": "#6fe3d6",
+    "photos": [
+      "img/family-1-1.webp",
+      "img/family-1-2.webp"
+    ]
+  },
+  {
+    "name": {
       "en": "Courtyard wells",
       "nl": "Lichthoven",
       "ru": "Дворы-колодцы"

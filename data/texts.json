@@ -82,6 +82,11 @@
       "nl": "Bekijk het project",
       "ru": "Смотреть проект"
     },
+    "gallery": {
+      "en": "Open the gallery",
+      "nl": "Open de galerij",
+      "ru": "Открыть галерею"
+    },
     "close": {
       "en": "Close",
       "nl": "Sluiten",
