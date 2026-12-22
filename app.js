@@ -22,7 +22,7 @@ $('#work').innerHTML = PROJECTS.map((p, i) => `
 // one genre = one row of narrow strips, the open strip shows its photo whole; the genres are tabs at the bottom of the window
 const plate = id => GENRES.find(g => g.url === '#' + id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
-const room = r => `(max-aspect-ratio:1/1) min(92vw,${Math.round(60 * r)}vh),min(62vw,${Math.round(66 * r)}vh)`;   // how wide an open photo gets
+const room = r => `(max-aspect-ratio:1/1) min(100vw,${Math.round(80 * r)}vh),min(72vw,${Math.round(100 * r)}vh)`;   // how wide an open photo gets
 $('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + SERIES.map(({ id, photos }) => `
   <section id="${id}"><h3 class="sr"></h3><div class="series" style="--n:${photos.length};--gaps:${Math.max(1, photos.length - 1)}"><div class="fan">${photos.map(({ file, x, y }, i) => `
     <button class="leaf" type="button" aria-expanded="${!i}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div>

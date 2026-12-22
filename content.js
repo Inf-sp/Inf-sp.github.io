@@ -32,6 +32,6 @@ let T, ABOUT, PROJECTS, GENRES, SERIES, ACTS, REPORTS;
     GENRES = photos.map(g => ({ id: g.id, name: tr(g.name), color: g.color, url: shots(g).length ? `#${g.id}` : g.link || '' }));
     SERIES = photos.filter(g => shots(g).length).map(g => ({ id: g.id, photos: shots(g).map(p => ({ file: p.image, x: (p.x ?? 50) / 100, y: (p.y ?? 35) / 100, alt: tr(p.alt) })) }));
     ACTS = concerts.map(album); REPORTS = reportage.map(album);
-    document.head.append(Object.assign(document.createElement('script'), { src: 'app.js?v=11' }));
+    document.head.append(Object.assign(document.createElement('script'), { src: 'app.js?v=12' }));
   });
 }
