@@ -1,4 +1,4 @@
-:root{--display:Anybody,Unbounded,"Arial Black",sans-serif;--body:Onest,system-ui,sans-serif;--g:clamp(16px,2.2vw,36px);color-scheme:light}
+:root{--display:Anybody,Unbounded,"Arial Black",sans-serif;--body:Onest,system-ui,sans-serif;--g:clamp(16px,2.2vw,36px);color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 html{background:#000}
 .ready{scroll-behavior:smooth}
