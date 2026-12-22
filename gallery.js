@@ -33,7 +33,7 @@ function fit(img) {
 function lineup(list) {   // albums by year, newest first; the ones without a date close the list
   const years = new Map(), day0 = a => a[2].split('.').reverse().join('');
   for (const a of [...list].sort((a, b) => day0(b).localeCompare(day0(a)))) {
-    const y = a[2].split('.')[2] || '';
+    const y = a[2].split('.').at(-1);
     if (!years.has(y)) years.set(y, []);
     years.get(y).push(a);
   }
@@ -46,7 +46,7 @@ function lineup(list) {   // albums by year, newest first; the ones without a da
 }
 const called = a => L < 2 && a[1] || a[0];
 function when(a) {
-  const iso = a[2].split('.').reverse().join('-'); if (!iso) return '';
+  const iso = a[2].split('.').reverse().join('-'); if (iso.length < 10) return '';   // only the year is known
   const day = new Intl.DateTimeFormat(L ? LANGS[L] : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso)).replace('.', '');
   return `<time datetime="${iso}">${day}</time>`;
 }

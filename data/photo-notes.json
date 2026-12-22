@@ -938,5 +938,125 @@
     },
     "x": 61,
     "y": 60
+  },
+  {
+    "image": "img/pride-and-sport-1.webp",
+    "alt": {
+      "en": "Players with coffee behind a rainy window",
+      "nl": "Spelers met koffie achter een nat raam",
+      "ru": "Игроки пьют кофе за мокрым от дождя окном"
+    },
+    "x": 53,
+    "y": 45
+  },
+  {
+    "image": "img/pride-and-sport-2.webp",
+    "alt": {
+      "en": "Rugby players talk on the pitch",
+      "nl": "Rugbyspelers overleggen op het veld",
+      "ru": "Регбисты разговаривают на поле"
+    },
+    "x": 84,
+    "y": 18
+  },
+  {
+    "image": "img/pride-and-sport-3.webp",
+    "alt": {
+      "en": "A tennis player in a pink vest returns the ball",
+      "nl": "Een tennisser in een roze hesje slaat de bal terug",
+      "ru": "Теннис: игрок в розовом жилете отбивает мяч"
+    },
+    "x": 62,
+    "y": 26
+  },
+  {
+    "image": "img/pride-and-sport-4.webp",
+    "alt": {
+      "en": "A smiling tennis player in a pink vest, the ball in the air",
+      "nl": "Een lachende tennisser in een roze hesje, de bal in de lucht",
+      "ru": "Улыбающийся теннисист в розовом жилете, мяч в воздухе"
+    },
+    "x": 59,
+    "y": 22
+  },
+  {
+    "image": "img/pride-and-sport-5.webp",
+    "alt": {
+      "en": "Volleyball: a pass over the net",
+      "nl": "Volleybal: een pass over het net",
+      "ru": "Волейбол: передача через сетку"
+    },
+    "x": 48,
+    "y": 55
+  },
+  {
+    "image": "img/pride-and-sport-6.webp",
+    "alt": {
+      "en": "A handshake before the match, the Pride and Sports flag behind",
+      "nl": "Een handdruk voor de wedstrijd, achter hen de vlag van Pride and Sports",
+      "ru": "Рукопожатие перед игрой на фоне флага Pride and Sports"
+    },
+    "x": 48,
+    "y": 38
+  },
+  {
+    "image": "img/pride-and-sport-7.webp",
+    "alt": {
+      "en": "Volleyball: a high block at the net",
+      "nl": "Volleybal: een hoog blok aan het net",
+      "ru": "Волейбол: высокий блок у сетки"
+    },
+    "x": 64,
+    "y": 52
+  },
+  {
+    "image": "img/pride-and-sport-8.webp",
+    "alt": {
+      "en": "Two players walk and laugh",
+      "nl": "Twee spelers lopen en lachen",
+      "ru": "Двое игроков идут и смеются"
+    },
+    "x": 42,
+    "y": 32
+  },
+  {
+    "image": "img/pride-and-sport-9.webp",
+    "alt": {
+      "en": "A rugby player reaches for the ball",
+      "nl": "Een rugbyspeler vangt de bal",
+      "ru": "Регбист ловит мяч"
+    },
+    "x": 73,
+    "y": 34
+  },
+  {
+    "image": "img/pride-and-sport-10.webp",
+    "alt": {
+      "en": "Players of two teams shake hands",
+      "nl": "Spelers van twee teams geven elkaar de hand",
+      "ru": "Игроки двух команд жмут руки"
+    },
+    "x": 39,
+    "y": 37
+  },
+  {
+    "image": "img/pride-and-sport-11.webp",
+    "alt": {
+      "en": "Players talk in a circle, one in a rainbow hat",
+      "nl": "Spelers praten in een kring, een met een regenbooghoed",
+      "ru": "Игроки разговаривают в кругу, один в радужной панаме"
+    },
+    "x": 48,
+    "y": 42
+  },
+  {
+    "image": "img/pride-and-sport-12.webp",
+    "alt": {
+      "en": "A volleyball team watches the match",
+      "nl": "Een volleybalteam kijkt naar de wedstrijd",
+      "ru": "Волейбольная команда смотрит игру"
+    },
+    "x": 42,
+    "y": 34
   }
 ]

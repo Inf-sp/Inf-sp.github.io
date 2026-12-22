@@ -32,8 +32,8 @@ let T, ABOUT, PROJECTS, GENRES, SERIES, ACTS, REPORTS;
     const shots = g => [g.photos, ...(g.shoots || []).map(s => s.photos)].flat().map(p => p?.image || p).filter(Boolean);
     GENRES = photos.map(g => ({ id: g.id, name: tr(g.name), color: g.color, url: shots(g).length ? `#${g.id}` : g.link || '' }));
     SERIES = photos.filter(g => shots(g).length).map(g => ({ id: g.id, screen: g.screen || Infinity, photos: shots(g).map(look) })).sort((a, b) => a.screen - b.screen || 0);
-    const album = a => [a.name, a.latin || '', (a.date || '').split('-').reverse().join('.'), a.link || '', shots(a).map(look)];
+    const album = a => [a.name, a.latin || '', (a.date || a.year || '').split('-').reverse().join('.'), a.link || '', shots(a).map(look)];
     ACTS = concerts.map(album); REPORTS = reportage.map(album);
-    for (const src of ['common.js?v=32', 'gallery.js?v=32', 'app.js?v=32']) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
+    for (const src of ['common.js?v=33', 'gallery.js?v=33', 'app.js?v=33']) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
   });
 }

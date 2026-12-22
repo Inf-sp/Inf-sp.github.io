@@ -94,6 +94,7 @@ nav a:hover,header>a:hover,#menu:hover,#lang:hover,#langs button:hover,:root:has
 .year{display:grid;grid-template-columns:clamp(90px,13vw,210px) minmax(0,1fr);padding-block:clamp(10px,1.1vw,20px)}
 .year h4{margin:0;font-size:clamp(20px,1.9vw,28px);line-height:1;font-weight:600;padding-top:.5em}
 .year ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.06em .55em;font:800 clamp(26px,min(3.3vw,5.2svh),62px)/1.16 var(--alt,var(--display));font-stretch:100%;letter-spacing:-.035em}
+#reportage ul{flex-direction:column;align-items:flex-start}
 :lang(ru) .year ul{font-size:clamp(22px,min(2.7vw,4.4svh),50px)}
 .act{display:inline-flex;align-items:flex-start;gap:.14em;text-decoration:none;transform-origin:50% 60%}
 .act time{flex:none;white-space:nowrap;font:500 15px/1 var(--body);letter-spacing:0;padding-top:.75em;opacity:.75}
