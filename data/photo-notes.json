@@ -120,26 +120,6 @@
     "y": 45
   },
   {
-    "image": "img/family-1-1.webp",
-    "alt": {
-      "en": "A family laughing by a Christmas tree, the baby on the father's shoulders",
-      "nl": "Een lachend gezin bij de kerstboom, de baby op de schouders van de vader",
-      "ru": "Семья смеется у елки, малыш на плечах у отца"
-    },
-    "x": 40,
-    "y": 36
-  },
-  {
-    "image": "img/family-1-2.webp",
-    "alt": {
-      "en": "Parents with a baby and a toy bear on a bed by the Christmas tree",
-      "nl": "Ouders met een baby en een knuffelbeer op bed bij de kerstboom",
-      "ru": "Родители с малышом и игрушечным мишкой на кровати у елки"
-    },
-    "x": 50,
-    "y": 36
-  },
-  {
     "image": "img/courtyard-1-1.webp",
     "alt": {
       "en": "Looking up from a red courtyard, a square of blue sky",
