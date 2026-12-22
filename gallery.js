@@ -1,4 +1,4 @@
-// The gallery on the main page, one window high: a theme at the bottom shows its photos, the pointer or a tap opens one, scrolling goes on to the next section.
+// The gallery on the main page, one window high: a theme at the bottom shows its photos, the pointer or a tap opens one. The next screen lists concerts and reportage.
 {
 // photos stand in a row of narrow strips, the open strip shows its photo whole; genres with the same screen number share a row
 const rows = [];
@@ -14,16 +14,16 @@ const strips = (all, name) => `
     ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" aria-expanded="${!k}" style="--x:${x};--y:${y};--i:${k}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75, name)}" alt="${esc(say(alt) || name)}" loading="${name ? 'eager' : 'lazy'}" decoding="async"></button>`).join('')}</div>
   </div>`;
 const lists = { concerts: ACTS, reportage: REPORTS };
-const themes = [...SERIES.map(s => s.id), ...Object.keys(lists)].filter(plate);
-const stage = $('#series');
+const themes = SERIES.map(s => s.id).filter(plate);
+const part = $('#photography'), stage = $('#series', part);
 stage.innerHTML = `${rows.map(r => `<div class="panel" data-themes="${[...new Set(r.all.map(p => p.id))].join(' ')}" hidden>${strips(r.all)}</div>`).join('')}
-  ${Object.keys(lists).map(id => `<section class="panel lineup" data-themes="${id}" hidden><h3></h3><div></div></section>`).join('')}
   <div class="over"><nav class="tabs">${themes.map(id => `<a href="#${id}"></a>`).join('')}</nav></div>`;
+$('.lineup', part).innerHTML = Object.keys(lists).map(id => `<section id="${id}"><h3></h3><div></div></section>`).join('');
 const panels = $$('.panel', stage), panelOf = id => panels.find(p => p.dataset.themes.split(' ').includes(id));
 
 // a photo without copies in sizes/ uses the big file; the strip takes the proportion of the photo once it is known
-stage.addEventListener('error', e => { if (e.target.srcset) e.target.removeAttribute('srcset'); }, true);
-stage.addEventListener('load', e => fit(e.target), true);
+part.addEventListener('error', e => { if (e.target.srcset) e.target.removeAttribute('srcset'); }, true);
+part.addEventListener('load', e => fit(e.target), true);
 function fit(img) {
   const leaf = img.closest('.leaf'), r = +(img.naturalWidth / img.naturalHeight).toFixed(3);
   if (!leaf || !r || Math.abs((leaf.style.getPropertyValue('--r') || .75) - r) < .01) return;
@@ -55,7 +55,7 @@ onWords.push(() => {
   const all = rows.flatMap(r => r.all); $$('.panel>.series img', stage).forEach((m, k) => { m.alt = say(all[k].alt); });
   $('.tabs', stage).setAttribute('aria-label', T.photography[L]); $$('.tabs a', stage).forEach((a, i) => { a.textContent = plate(themes[i]).name[L]; });
   const was = album?.b.dataset.act; album = null; made = {};
-  for (const id in lists) { const p = panelOf(id); $('h3', p).textContent = T[id][L]; $('div', p).innerHTML = lineup(lists[id]); }
+  for (const id in lists) { const p = $('#' + id); $('h3', p).textContent = T[id][L]; $('div', p).innerHTML = lineup(lists[id]); }
   if (was) unroll($(`[data-act="${was}"]`));
 });
 
@@ -108,9 +108,7 @@ function show(leaf) {
 }
 theme = id => {   // tells the page if there is such a theme
   const panel = panelOf(id); if (!panel) return false;
-  const leaf = $(`.leaf[data-genre="${id}"]`, panel);
-  if (leaf) show(leaf); else { reveal(panel); mark(id); }
-  return true;
+  show($(`.leaf[data-genre="${id}"]`, panel)); return true;
 };
 theme(themes[0]);
 
@@ -130,25 +128,25 @@ stage.addEventListener('click', e => {
   e.preventDefault(); calmDown(); theme(a.hash.slice(1)); history.replaceState(history.state, '', a.hash);
   const off = stage.getBoundingClientRect().top; if (Math.abs(off) > 2) scrollBy({ top: off, behavior: calm.matches ? 'instant' : 'smooth' });
 });
-function step(d) {   // to the neighbouring photo, at the end of a row to the next theme
-  const panel = panels.find(p => !p.hidden), row = album && panel.contains(album.e) ? album.e : panel, all = $$(row === panel ? '.panel>.series .leaf' : '.leaf', row === panel ? stage : row);
-  const next = all[all.findIndex(l => l.getAttribute('aria-expanded') === 'true' && row.contains(l)) + d];
-  if (!next || !$('.leaf', row)) return false;
-  show(next); return true;
+const opened = row => $('.leaf[aria-expanded=true]', row === stage ? panels.find(p => !p.hidden) : row);
+function step(d, row) {   // to the neighbouring photo, in the gallery also to the next theme
+  const all = $$('.leaf', row), next = all[all.indexOf(opened(row)) + d];
+  if (next) show(next); return next;
 }
 document.addEventListener('keydown', e => {
-  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]') || Math.abs(stage.getBoundingClientRect().top) > H * .5) return;
-  const inside = document.activeElement?.matches('.leaf'); if (!step(d)) return;
-  e.preventDefault(); if (inside) $('.panel:not([hidden]) .leaf[aria-expanded=true]', stage).focus({ preventScroll: true });
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]')) return;
+  const row = [stage, album?.e].find(r => { const b = r?.getBoundingClientRect(); return b && b.top < H * .5 && b.bottom > H * .5; });   // the one in the middle of the window
+  const inside = document.activeElement?.matches('.leaf'), next = row && step(d, row); if (!next) return;
+  e.preventDefault(); if (inside) next.focus({ preventScroll: true });
 });
 let swipe = null;
-stage.addEventListener('touchstart', e => { swipe = e.touches.length === 1 && e.target.closest('.leaf') ? e.touches[0] : null; }, { passive: true });
-stage.addEventListener('touchend', e => {
+part.addEventListener('touchstart', e => { swipe = e.touches.length === 1 && e.target.closest('.leaf') ? e.touches[0] : null; }, { passive: true });
+part.addEventListener('touchend', e => {
   const a = swipe, b = e.changedTouches[0]; swipe = null; if (!a) return;
-  const x = b.clientX - a.clientX, y = b.clientY - a.clientY; if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 2) step(x < 0 ? 1 : -1);
+  const x = b.clientX - a.clientX, y = b.clientY - a.clientY; if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 2) step(x < 0 ? 1 : -1, e.target.closest('.album') || stage);
 }, { passive: true });
 let rest = 0, way = 99;   // how far the hand moved inside this strip, and since the last strip opened
-stage.addEventListener('pointermove', e => {   // a strip opens when the hand crosses into it, not when it slides under a resting pointer
+part.addEventListener('pointermove', e => {   // a strip opens when the hand crosses into it, not when it slides under a resting pointer
   if (e.pointerType !== 'mouse') return;
   const leaf = e.target.closest('.leaf'), step = Math.abs(e.movementX) + Math.abs(e.movementY);
   way += step;
@@ -158,8 +156,8 @@ stage.addEventListener('pointermove', e => {   // a strip opens when the hand cr
   rest = crossed ? 0 : rest + step;
   if (crossed && way > 14 || rest > 40) { rest = way = 0; show(leaf); }
 });
-stage.addEventListener('click', e => { const leaf = e.target.closest('.leaf'); if (leaf) show(leaf); });
-stage.addEventListener('focusin', e => { if (e.target.matches('.leaf:focus-visible')) show(e.target); });
+part.addEventListener('click', e => { const leaf = e.target.closest('.leaf'); if (leaf) show(leaf); });
+part.addEventListener('focusin', e => { if (e.target.matches('.leaf:focus-visible')) show(e.target); });
 
 /* ---------- saving a photo: a right click, a drag or a long press shows who made it instead of the menu ---------- */
 const credit = $('#credit');
@@ -176,15 +174,15 @@ async function byline(leaf, x, y) {
   credit.style.left = clamp(x - w / 2, g, innerWidth - w - g) + 'px'; credit.style.top = clamp(y - t - 24, g + 50, innerHeight - t - g) + 'px';
   gone = setTimeout(unsay, 7000);
 }
-for (const type of ['contextmenu', 'dragstart']) stage.addEventListener(type, e => {
+for (const type of ['contextmenu', 'dragstart']) part.addEventListener(type, e => {
   const leaf = e.target.closest('.leaf'); if (!leaf) return;
   e.preventDefault(); byline(leaf, e.clientX, e.clientY);
 });
-stage.addEventListener('touchstart', e => {   // an iPhone has no contextmenu event
+part.addEventListener('touchstart', e => {   // an iPhone has no contextmenu event
   const leaf = e.target.closest('.leaf'), p = e.touches[0]; clearTimeout(press); if (!leaf || e.touches.length > 1) return;
   spot = [p.clientX, p.clientY]; press = setTimeout(() => byline(leaf, ...spot), 550);
 }, { passive: true });
-stage.addEventListener('touchmove', e => { if (spot && Math.hypot(e.touches[0].clientX - spot[0], e.touches[0].clientY - spot[1]) > 10) clearTimeout(press); }, { passive: true });
-for (const type of ['touchend', 'touchcancel']) stage.addEventListener(type, () => clearTimeout(press));
+part.addEventListener('touchmove', e => { if (spot && Math.hypot(e.touches[0].clientX - spot[0], e.touches[0].clientY - spot[1]) > 10) clearTimeout(press); }, { passive: true });
+for (const type of ['touchend', 'touchcancel']) part.addEventListener(type, () => clearTimeout(press));
 for (const type of ['pointerdown', 'scroll', 'keydown']) addEventListener(type, unsay, { capture: true, passive: true });
 }

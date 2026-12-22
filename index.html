@@ -20,10 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&family=Unbounded:wght@200..900&display=swap">
-<link rel="stylesheet" href="style.css?v=29">
-<link rel="preload" href="common.js?v=29" as="script">
-<link rel="preload" href="gallery.js?v=29" as="script">
-<link rel="preload" href="app.js?v=29" as="script">
+<link rel="stylesheet" href="style.css?v=30">
+<link rel="preload" href="common.js?v=30" as="script">
+<link rel="preload" href="gallery.js?v=30" as="script">
+<link rel="preload" href="app.js?v=30" as="script">
 </head>
 <body>
 <a class="skip" href="#work" data-t="skip">Skip to work</a>
@@ -39,14 +39,15 @@
       <a href="#about" data-t="about">About</a>
       <a href="#contact" data-t="contact">Contact</a>
     </nav>
-    <div class="plate langs" role="group" aria-label="Language">
-      <button type="button" data-l="0" aria-label="English">EN</button>
-      <button type="button" data-l="1" aria-label="Nederlands">NL</button>
-      <button type="button" data-l="2" aria-label="Русский">RU</button>
-    </div>
+    <button class="plate" id="lang" type="button" popovertarget="langs">EN</button>
     <button class="plate" id="menu" type="button" popovertarget="sheet" data-t="menu">Menu</button>
   </div>
 </header>
+<div id="langs" class="plate" popover>
+  <button type="button" data-l="0" aria-label="English">EN</button>
+  <button type="button" data-l="1" aria-label="Nederlands">NL</button>
+  <button type="button" data-l="2" aria-label="Русский">RU</button>
+</div>
 <div id="sheet" popover>
   <button class="plate" type="button" popovertarget="sheet" popovertargetaction="hide" data-t="close">Close</button>
   <a href="#work" data-t="work">Work</a>
@@ -68,6 +69,7 @@
   <section id="photography">
     <h2 class="sr" data-t="photography">Photography</h2>
     <div id="series" class="gallery"></div>
+    <div class="lineup"></div>
   </section>
 
   <div id="self">
@@ -84,7 +86,7 @@
       <a class="mail" href="mailto:inf_sp@icloud.com" aria-label="inf_sp@icloud.com"><span class="mark"><span>inf</span><i class="gap"></i><span>sp</span></span><span class="host">@icloud.com</span></a>
     </div>
   </section>
-  <div class="stand"><img id="me" src="img/me-large.webp" width="1400" height="1483" data-alt="portrait" alt="Portrait of Dmitry in a grey T-shirt"></div>
+  <div class="stand"><img id="me" src="me/500.webp" loading="lazy" width="500" height="530" data-alt="portrait" alt="Portrait of Dmitry in a grey T-shirt"></div>
   </div>
 </main>
 
@@ -92,6 +94,6 @@
 
 <div id="credit" popover="manual" role="status"></div>
 
-<script src="content.js?v=29"></script>
+<script src="content.js?v=30"></script>
 </body>
 </html>

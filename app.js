@@ -8,7 +8,7 @@ $('#work').innerHTML = PROJECTS.map((p, i) => `
     <div class="cap"><p></p><button class="btn" type="button" data-case="${i}"></button></div>
   </div></article>`).join('');
 
-const bar = $('#bar'), me = $('#me');
+const bar = $('#bar'), me = $('#me'), ME = [200, 240, 280, 320, 360, 400, 440, 480, 500, 540, 580, 624, 660, 700, 750, 800, 850, 900, 950, 1000, 1060, 1120, 1250, 1400, 1500];
 
 $('#about').innerHTML = ABOUT.map(b => `<div class="row"><h2></h2><p></p><p class="kit">${esc(b.kit)}</p></div>`).join('');
 
@@ -78,10 +78,13 @@ onMeasure.push(() => {
     return { fs, y: r.top + scrollY + r.height / 2, all: all.map(e => { const b = e.getBoundingClientRect(); return { e, x: b.left + b.width / 2, v: 0 }; }) };
   });
   const last = $('#contact .pin'), text = $('.intro', last), note = text.offsetTop + text.offsetHeight, foot = $('.mail', last).offsetTop + 40;
-  const pw = narrow ? Math.min(inner * .74, (foot - note - 24) * 836 / 886) : Math.min(W * .34, 500, H * .6), ph = pw * 886 / 836;
+  let pw = narrow ? Math.min(inner * .74, (foot - note - 24) * 836 / 886) : Math.min(W * .34, 500, H * .6);
+  const px = devicePixelRatio || 1, size = ME.findLast(w => w <= pw * px) || ME[0], ph = 2 * Math.round(size * 1023 / 1932) / px; pw = size / px;   // the portrait has a file for every size, one pixel of the file is one pixel of the screen
   lift = narrow ? marks[1].h * 7.4 : 0; end0 = top(last); headroom = narrow ? 0 : H - ph - edge - 70;
-  const css = $('#self').style;
-  css.setProperty('--ph', ph + 'px'); css.setProperty('--pw', pw + 'px'); css.setProperty('--foot', foot + 'px'); css.setProperty('--cx', (narrow ? W / 2 : W - edge - pw / 2) + 'px');
+  const self = $('#self'), css = self.style; css.marginTop = css.minHeight = ''; const at = self.getBoundingClientRect(), whole = v => Math.ceil(v * px - .02) / px, y0 = at.top + scrollY;
+  css.marginTop = whole(y0) - y0 + 'px'; css.minHeight = whole(at.height) + 'px';   // the block starts and ends on a whole pixel, between two pixels the portrait gets soft
+  css.setProperty('--ph', ph + 'px'); css.setProperty('--pw', pw + 'px'); css.setProperty('--foot', foot + 'px'); css.setProperty('--left', Math.round((narrow ? (W - pw) / 2 : W - edge - pw) * px) / px + 'px');
+  if (!me.src.endsWith(`me/${size}.webp`)) me.src = `me/${size}.webp`;
   marks[1].roof = Math.max(marks[1].roof, narrow ? foot - ph * .38 + lift : edge + 70 + ph * .78);
   hook();
   areas = [{ top: -1e6, fill: FILL.top }, ...$$('.project').map((e, i) => ({ top: top(e), fill: PROJECTS[i].fill })),
@@ -208,7 +211,7 @@ function frame(ms) {
 
   // the tide covers the lower part of the portrait and carries it up
   const wet = areas.length - 1, tide = level(wet), up = clamp(H - tide - me.offsetHeight * .22, 0, headroom);
-  me.style.transform = up ? `translateY(${-up.toFixed(1)}px)` : '';
+  const px = devicePixelRatio || 1; me.style.transform = up ? `translateY(${-Math.round(up * px) / px}px)` : '';
   let clip = 'none';
   if (end) {
     const b = me.getBoundingClientRect();
@@ -239,8 +242,9 @@ function frame(ms) {
 function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
 translate();
-const go = () => { const id = location.hash.slice(1); (theme(id) ? $('#photography') : document.getElementById(id))?.scrollIntoView({ behavior: 'instant' }); };   // #nature opens the gallery on that theme
-theme(location.hash.slice(1)); arrive(go); addEventListener('hashchange', () => { if (theme(location.hash.slice(1))) go(); });
+const spot = id => theme(id) ? $('#photography') : document.getElementById(id)?.closest('.lineup');   // #nature opens the gallery on that theme, #concerts the screen with the lists
+const go = () => { const id = location.hash.slice(1); (spot(id) || document.getElementById(id))?.scrollIntoView({ behavior: 'instant' }); };
+spot(location.hash.slice(1)); arrive(go); addEventListener('hashchange', () => { if (spot(location.hash.slice(1))) go(); });
 new ResizeObserver(measure).observe($('main'));
 addEventListener('resize', measure); document.addEventListener('visibilitychange', kick);
 }

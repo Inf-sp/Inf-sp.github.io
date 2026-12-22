@@ -19,11 +19,15 @@ function translate() {
   document.documentElement.lang = LANGS[L];
   $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][L]);
   $$('[data-alt]').forEach(e => e.alt = T[e.dataset.alt][L]);
-  $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === L));
+  $$('[data-l]').forEach(b => { const on = +b.dataset.l === L; b.setAttribute('aria-pressed', on); if (on) { $('#lang').textContent = b.textContent; $('#lang').ariaLabel = `${b.textContent}, language: ${b.ariaLabel}`; } });
   words();
 }
-$('.langs').onclick = e => {
+const langs = $('#langs');
+langs.addEventListener('beforetoggle', () => { const b = $('#lang').getBoundingClientRect(); langs.style.cssText = `left:${b.left}px;top:${b.bottom}px;width:${b.width}px;font-size:${getComputedStyle($('#lang')).fontSize}`; });
+addEventListener('resize', () => { if (langs.matches(':popover-open')) langs.hidePopover(); });
+langs.onclick = e => {
   const b = e.target.closest('[data-l]'); if (!b) return;
+  langs.hidePopover();
   L = +b.dataset.l; try { localStorage.setItem('lang', L); } catch {}
   translate();
 };

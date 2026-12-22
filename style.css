@@ -21,10 +21,13 @@ header{position:fixed;inset:var(--g) var(--g) auto;z-index:5;display:flex;justif
 .plate{background:#fff;color:#000;pointer-events:auto}
 header a,header button{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;text-decoration:none;background:none;border:0}
 .tools{display:flex;gap:8px;pointer-events:none}
-nav,.langs{display:flex}
-.langs button{padding:0 9px;min-width:44px;justify-content:center}
-.langs [aria-pressed=true]{background:#000;color:#fff;box-shadow:inset 0 0 0 4px #fff}
-nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color:#fff}
+nav{display:flex}
+/* the language button; the other two languages open under it */
+#lang{min-width:48px;justify-content:center}
+#langs{position:fixed;inset:auto;margin:0;border:0;padding:0;overflow:visible;font-weight:600}
+#langs button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0;border:0;background:none;font-weight:600}
+#langs [aria-pressed=true]{display:none}
+nav a:hover,header>a:hover,#menu:hover,#lang:hover,#langs button:hover,:root:has(#langs:popover-open) #lang,#sheet button:hover{background:#000;color:#fff}
 #menu{display:none}
 #sheet{border:0;margin:0;padding:var(--g);width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
 #sheet:popover-open{display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
@@ -59,7 +62,7 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 #photography{position:relative}
 /* a screen of photos: one row of narrow strips as high as the window; --now = proportion of the open photo, --k = its number.
    The open photo is always as high as the window, a very wide one gives up some of its sides. The more photos, the narrower the strips; a row that is still too long slides */
-.gallery{--t:clamp(50px,4.3vw,84px);display:grid}
+.gallery{--t:clamp(50px,3.6vw,70px);display:grid}
 .gallery>*{grid-area:1/1}
 .panel[hidden]{display:none}
 .series{--now:.75;--h:100svh;--most:86vw;--gap:clamp(4px,72px/var(--n),8px);--part:20px;--thin:16px;--room:calc(100vw - var(--parts)*var(--part));
@@ -83,9 +86,10 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 .tabs{position:sticky;bottom:var(--g);display:flex;align-items:center;justify-content:safe center;gap:8px;height:var(--t);box-sizing:border-box;flex:none;padding:0 var(--g);overflow:auto hidden;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs>*{flex:none;display:flex;align-items:center;height:max(26px,calc(var(--t) - 12px));padding:0 .5em;background:#fff;color:#000;font:800 calc(var(--t)*.5)/1 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none;pointer-events:auto}
-.tabs a[aria-current=true],.tabs a:hover{background:#000;color:#fff;box-shadow:inset 0 0 0 4px #fff}
-/* concerts and shows: names instead of strips */
-.lineup{position:relative;color:#fff;box-sizing:border-box;min-height:100svh;padding:clamp(96px,8vw,136px) var(--g) calc(var(--t) + 2*var(--g))}
+.tabs a[aria-current=true],.tabs a:hover{background:#000;color:#fff}
+/* the next screen, concerts and reportage: names instead of strips */
+.lineup{position:relative;color:#fff;box-sizing:border-box;min-height:100svh;padding:clamp(96px,8vw,136px) var(--g) calc(2*var(--g))}
+.lineup>section+section{margin-top:clamp(30px,5svh,64px)}
 .lineup h3{margin:0;font-size:clamp(20px,1.9vw,28px);font-weight:600;padding-bottom:clamp(16px,2vw,36px)}
 .year{display:grid;grid-template-columns:clamp(90px,13vw,210px) minmax(0,1fr);padding-block:clamp(10px,1.1vw,20px)}
 .year h4{margin:0;font-size:clamp(20px,1.9vw,28px);line-height:1;font-weight:600;padding-top:.5em}
@@ -119,7 +123,7 @@ button.act{padding:0;border:0;background:none;color:inherit;letter-spacing:inher
 .row p{max-width:44ch;margin-top:clamp(14px,1.4vw,24px);font-size:clamp(18px,1.5vw,23px);line-height:1.4;font-weight:500;text-wrap:pretty}
 .row .kit{margin-top:10px;font-weight:700}
 .stand{position:absolute;inset:0;z-index:1;pointer-events:none}
-#me{position:sticky;top:calc(100dvh - var(--ph));height:var(--ph);width:var(--pw);max-width:none;margin:calc(100svh - var(--ph)) 0 0 calc(var(--cx) - var(--pw)/2)}
+#me{position:sticky;top:calc(100dvh - var(--ph));height:var(--ph);width:var(--pw);max-width:none;margin:calc(100svh - var(--ph)) 0 0 var(--left)}
 dl{margin-top:44px!important;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 28px}
 dt{font-weight:700}
 
