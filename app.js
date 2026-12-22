@@ -151,6 +151,8 @@ function measure() {
     h.style.fontSize = '100px';
     h.style.fontSize = Math.min(100 * inner / h.scrollWidth, H * (narrow ? .16 : h.closest('.project') ? .42 : .3)) + 'px';
   });
+  const tabs = $('.tabs'), size = $('#series').style; size.removeProperty('--t');   // on a computer all the tabs fit into the window
+  if (!narrow && tabs.scrollWidth > tabs.clientWidth) size.setProperty('--t', Math.max(40, (tabs.offsetHeight - 28) * (tabs.clientWidth - 2 * edge) / (tabs.scrollWidth - 2 * edge) - 1) + 'px');
   const pin = $('#photography .pin'), title = $('h2', pin);
   $('.lead').style.top = title.offsetTop + title.offsetHeight + 20 + 'px';
   sea = top(pin); shore = pin.offsetHeight * (narrow ? .6 : .66);

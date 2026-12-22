@@ -458,5 +458,145 @@
     },
     "x": 59,
     "y": 55
+  },
+  {
+    "image": "img/animals-1-1.webp",
+    "alt": {
+      "en": "A young owl looks out of a tree hollow",
+      "nl": "Een jonge uil kijkt uit een boomholte",
+      "ru": "Совёнок выглядывает из дупла"
+    },
+    "x": 63,
+    "y": 38
+  },
+  {
+    "image": "img/animals-1-2.webp",
+    "alt": {
+      "en": "A hedgehog in bright green grass",
+      "nl": "Een egel in felgroen gras",
+      "ru": "Ёж в ярко-зелёной траве"
+    },
+    "x": 50,
+    "y": 46
+  },
+  {
+    "image": "img/animals-1-3.webp",
+    "alt": {
+      "en": "A ginger cat licks its lips against a blue sky",
+      "nl": "Een rode kat likt zijn lippen tegen een blauwe lucht",
+      "ru": "Рыжий кот облизывается на фоне синего неба"
+    },
+    "x": 48,
+    "y": 41
+  },
+  {
+    "image": "img/animals-1-4.webp",
+    "alt": {
+      "en": "A ginger cat stretches its paw over a pile of hay",
+      "nl": "Een rode kat strekt zijn poot uit over een berg hooi",
+      "ru": "Рыжий кот тянет лапу на стоге сена"
+    },
+    "x": 43,
+    "y": 44
+  },
+  {
+    "image": "img/animals-1-5.webp",
+    "alt": {
+      "en": "Portrait of a ginger cat with amber eyes",
+      "nl": "Portret van een rode kat met amberkleurige ogen",
+      "ru": "Портрет рыжего кота с янтарными глазами"
+    },
+    "x": 37,
+    "y": 50
+  },
+  {
+    "image": "img/animals-1-6.webp",
+    "alt": {
+      "en": "Hundreds of bees inside a hollow log",
+      "nl": "Honderden bijen in een holle boomstam",
+      "ru": "Сотни пчёл внутри полого бревна"
+    },
+    "x": 48,
+    "y": 50
+  },
+  {
+    "image": "img/animals-1-7.webp",
+    "alt": {
+      "en": "A gull in front of snowy red roofs of an old town",
+      "nl": "Een meeuw voor de besneeuwde rode daken van een oude stad",
+      "ru": "Чайка на фоне заснеженных красных крыш старого города"
+    },
+    "x": 70,
+    "y": 30
+  },
+  {
+    "image": "img/animals-1-8.webp",
+    "alt": {
+      "en": "A tabby kitten stretches on a grey sofa in the sun",
+      "nl": "Een cypers katje rekt zich uit op een grijze bank in de zon",
+      "ru": "Полосатый котёнок потягивается на сером диване на солнце"
+    },
+    "x": 26,
+    "y": 37
+  },
+  {
+    "image": "img/animals-1-9.webp",
+    "alt": {
+      "en": "A tabby kitten lies on a sofa and looks into the camera",
+      "nl": "Een cypers katje ligt op een bank en kijkt in de camera",
+      "ru": "Полосатый котёнок лежит на диване и смотрит в камеру"
+    },
+    "x": 36,
+    "y": 31
+  },
+  {
+    "image": "img/animals-1-10.webp",
+    "alt": {
+      "en": "A cat on a wall shelf in the evening sun",
+      "nl": "Een kat op een wandplank in de avondzon",
+      "ru": "Кошка на настенной полке в вечернем солнце"
+    },
+    "x": 59,
+    "y": 35
+  },
+  {
+    "image": "img/animals-1-11.webp",
+    "alt": {
+      "en": "A sleepy cat with its white paws towards the camera",
+      "nl": "Een slaperige kat met witte pootjes naar de camera",
+      "ru": "Сонная кошка, белые лапы тянутся к камере"
+    },
+    "x": 49,
+    "y": 48
+  },
+  {
+    "image": "img/animals-1-12.webp",
+    "alt": {
+      "en": "Two brown calves on a green hill",
+      "nl": "Twee bruine kalfjes op een groene heuvel",
+      "ru": "Два рыжих телёнка на зелёном холме"
+    },
+    "x": 42,
+    "y": 43
+  },
+  {
+    "image": "img/animals-1-13.webp",
+    "alt": {
+      "en": "A calf at a fallen tree, another one behind it",
+      "nl": "Een kalf bij een omgevallen boom, een ander erachter",
+      "ru": "Телёнок у поваленного дерева, второй позади"
+    },
+    "x": 47,
+    "y": 67
+  },
+  {
+    "image": "img/cities-2-8.webp",
+    "alt": {
+      "en": "A red and white barrier with a no entry sign in the snow",
+      "nl": "Een rood-witte slagboom met een bord verboden toegang in de sneeuw",
+      "ru": "Красно-белый шлагбаум со знаком «Въезд воспрещён» в снегу"
+    },
+    "x": 65,
+    "y": 51
   }
 ]

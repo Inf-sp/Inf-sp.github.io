@@ -130,7 +130,8 @@
       "img/cities-2-4.webp",
       "img/cities-2-5.webp",
       "img/cities-2-6.webp",
-      "img/cities-2-7.webp"
+      "img/cities-2-7.webp",
+      "img/cities-2-8.webp"
     ]
   },
   {
@@ -161,9 +162,24 @@
       "ru": "Животные"
     },
     "id": "animals",
+    "screen": 5,
     "color": "#c58bff",
     "link": "https://drive.google.com/drive/folders/1T1yyjXYZf3ClzPepfCjDHTeZ72hFWAYg",
-    "photos": []
+    "photos": [
+      "img/animals-1-1.webp",
+      "img/animals-1-2.webp",
+      "img/animals-1-3.webp",
+      "img/animals-1-4.webp",
+      "img/animals-1-5.webp",
+      "img/animals-1-6.webp",
+      "img/animals-1-7.webp",
+      "img/animals-1-8.webp",
+      "img/animals-1-9.webp",
+      "img/animals-1-10.webp",
+      "img/animals-1-11.webp",
+      "img/animals-1-12.webp",
+      "img/animals-1-13.webp"
+    ]
   },
   {
     "name": {

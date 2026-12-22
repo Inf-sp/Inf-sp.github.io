@@ -67,7 +67,6 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 /* a screen of photos: one row of narrow strips as high as the window; --now = proportion of the open photo, --k = its number.
    The open photo is whole: a wide one is lower than the window. The more photos, the narrower the strips; a row that is still too long slides */
 .gallery{--t:clamp(50px,4.3vw,84px);display:grid}
-:lang(ru) .gallery{--t:clamp(50px,3.7vw,72px)}
 .gallery>*{grid-area:1/1}
 .series{--now:.75;--h:100svh;--most:78vw;--gap:clamp(4px,72px/var(--n),8px);--part:20px;--thin:16px;--room:calc(100vw - var(--parts)*var(--part));
   --open:min(var(--h)*var(--now),var(--most));--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.3);
