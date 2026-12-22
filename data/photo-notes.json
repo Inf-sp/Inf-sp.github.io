@@ -280,56 +280,6 @@
     "y": 26
   },
   {
-    "image": "img/portrait-6-1.webp",
-    "alt": {
-      "en": "Man in a beanie on a boulevard at night, lights out of focus behind him",
-      "nl": "Man met muts op een boulevard bij nacht, onscherpe lichtjes achter hem",
-      "ru": "Мужчина в шапке на ночном бульваре, сзади размытые огни"
-    },
-    "x": 37,
-    "y": 42
-  },
-  {
-    "image": "img/portrait-6-2.webp",
-    "alt": {
-      "en": "The same frame mirrored",
-      "nl": "Hetzelfde beeld gespiegeld",
-      "ru": "Тот же кадр в зеркальном отражении"
-    },
-    "x": 63,
-    "y": 42
-  },
-  {
-    "image": "img/portrait-6-3.webp",
-    "alt": {
-      "en": "He stands on the lit pavement, rubbing his hands",
-      "nl": "Hij staat op de verlichte stoep en wrijft in zijn handen",
-      "ru": "Он стоит на освещённом тротуаре, потирает руки"
-    },
-    "x": 62,
-    "y": 40
-  },
-  {
-    "image": "img/portrait-6-4.webp",
-    "alt": {
-      "en": "Hands in his pockets, trees and cars behind him",
-      "nl": "Handen in zijn zakken, bomen en auto’s achter hem",
-      "ru": "Руки в карманах, сзади деревья и машины"
-    },
-    "x": 58,
-    "y": 42
-  },
-  {
-    "image": "img/portrait-6-5.webp",
-    "alt": {
-      "en": "He looks aside down the street",
-      "nl": "Hij kijkt opzij de straat in",
-      "ru": "Он смотрит в сторону вдоль улицы"
-    },
-    "x": 66,
-    "y": 30
-  },
-  {
     "image": "img/cities-1-1.webp",
     "alt": {
       "en": "Pink and yellow sunset over the snowy roofs of a city",
