@@ -20,12 +20,18 @@ $('#work').innerHTML = PROJECTS.map((p, i) => `
   </div></article>`).join('');
 
 // one genre = one row of narrow strips, the open strip shows its photo whole; the genres are tabs at the bottom of the window
+// neighbours with up to 6 photos together share a row, so that it fills the window
+const screens = [];
+for (const { id, photos } of SERIES) {
+  const last = screens.at(-1), own = photos.map((p, i) => ({ ...p, id, first: !i }));
+  if (last && last.length + own.length <= 6) last.push(...own); else screens.push(own);
+}
 const plate = id => GENRES.find(g => g.url === '#' + id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
 const room = r => `(max-aspect-ratio:1/1) min(100vw,${Math.round(80 * r)}vh),min(72vw,${Math.round(100 * r)}vh)`;   // how wide an open photo gets
-$('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + SERIES.map(({ id, photos }) => `
-  <section id="${id}"><h3 class="sr"></h3><div class="series" style="--n:${photos.length};--gaps:${Math.max(1, photos.length - 1)}"><div class="fan">${photos.map(({ file, x, y }, i) => `
-    <button class="leaf" type="button" aria-expanded="${!i}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div>
+$('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + screens.map(all => `
+  <section class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}">${all.map(({ id, first }, k) => first ? `<span class="spot" id="${id}" style="--at:${k}"></span>` : '').join('')}<div class="fan">${all.map(({ id, first, file, x, y }, k) => `
+    ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id}" aria-expanded="${!k}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
   </section>`).join('') + '</div>';
 
 // a photo without copies in sizes/ uses the big file; the strip takes the proportion of the photo once it is known
@@ -66,7 +72,7 @@ function words() {
   });
   $('#about').setAttribute('aria-label', T.about[L]);
   $('#plates').innerHTML = GENRES.map(g => `<li style="--c:${g.color}">${tag(g.url, 'genre', esc(g.name[L]), '')}</li>`).join('');
-  $$('#series section').forEach((e, i) => { $('h3', e).textContent = plate(e.id).name[L]; $$('img', e).forEach((m, k) => { m.alt = say(SERIES[i].photos[k].alt); }); });
+  $$('.fan h3').forEach(e => { e.textContent = plate(e.dataset.genre).name[L]; }); $$('.leaf img').forEach((m, k) => { m.alt = say(screens.flat()[k].alt); });
   $('.tabs').setAttribute('aria-label', T.photography[L]); $$('.tabs a').forEach((a, i) => { a.textContent = plate(SERIES[i].id).name[L]; });
   $('#acts').innerHTML = lineup(ACTS); $('#reports').innerHTML = lineup(REPORTS);
   $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === L));
@@ -142,7 +148,7 @@ function measure() {
     { top: sea, fill: FILL.photography }, { top: sea + shore, fill: FILL.concerts },
     { top: top($('#about')), fill: FILL.contact }];
   areas.push({ top: 1e9, fill: FILL.tide });   // the surface under the address
-  fans = $$('.series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, all: $$('.leaf', e), genre: e.closest('section').id, step: -1 }));
+  fans = $$('.series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, all: $$('.leaf', e), step: -1 }));
   works = $$('.work').filter(e => e !== hang?.e).map(e => ({ e, mid: top(e.closest('.pin')) + H / 2 }));
   dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(cv.clientHeight * dpr); cv.style.width = W + 'px';
@@ -178,26 +184,30 @@ function pour(y, [deep, light], seed) {   // everything below y takes the colour
   ctx.lineTo(W + step, cv.clientHeight + 2); ctx.fill();
 }
 
-/* ---------- photo series: scrolling opens the strips of a genre one by one, a pointer or a tap opens any of them ---------- */
-const show = leaf => $$('.leaf', leaf.parentNode).forEach((e, i) => { e.setAttribute('aria-expanded', e === leaf); if (e === leaf) e.closest('.series').style.setProperty('--k', i); });
+/* ---------- photo series: scrolling opens the strips of a row one by one, a pointer or a tap opens any of them ---------- */
+const show = leaf => {
+  $$('.leaf', leaf.parentNode).forEach((e, i) => { e.setAttribute('aria-expanded', e === leaf); if (e === leaf) e.closest('.series').style.setProperty('--k', i); });
+  mark();
+};
 function unfold(y) {
-  let genre;
   for (const f of fans) {
-    if (!genre || f.top <= y + H * .5) genre = f.genre;
     if (!f.run || Math.abs(y - f.top) > f.run + H * 1.5) continue;
     const step = clamp(Math.floor((y - f.top) / f.run * f.all.length), 0, f.all.length - 1);
     if (step !== f.step) { if (f.step >= 0 || step) show(f.all[step]); f.step = step; }
   }
-  const tab = $(`.tabs a[href="#${genre}"]`);
-  if (tab?.getAttribute('aria-current') === 'true') return;
-  $$('.tabs a').forEach(a => a.toggleAttribute('aria-current', false)); tab?.setAttribute('aria-current', 'true');
-  if (tab) $('.tabs').scrollTo({ left: tab.offsetLeft - edge, behavior: calm.matches ? 'instant' : 'smooth' });
+  mark();
+}
+function mark() {   // the tab of the genre that the open strip belongs to
+  const f = fans.findLast(f => f.top <= scrollY + H * .5) || fans[0], tab = f && $(`.tabs a[href="#${f.all.find(e => e.getAttribute('aria-expanded') === 'true').dataset.genre}"]`);
+  if (!tab || tab.getAttribute('aria-current') === 'true') return;
+  $$('.tabs a').forEach(a => a.toggleAttribute('aria-current', false)); tab.setAttribute('aria-current', 'true');
+  $('.tabs').scrollTo({ left: tab.offsetLeft - edge, behavior: calm.matches ? 'instant' : 'smooth' });
 }
 document.addEventListener('click', e => {   // a plate or a tab switches to its genre at once, without running past the others
   const a = e.target.closest?.('a[href^="#"]'), to = a && SERIES.some(s => '#' + s.id === a.getAttribute('href')) && $(a.getAttribute('href'));
   if (!to || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
-  const jump = () => { scrollTo({ top: areaTop(to), behavior: 'instant' }); unfold(scrollY); };
+  const jump = () => { scrollTo({ top: areaTop(to), behavior: 'instant' }); unfold(scrollY); show($(`.leaf[data-genre="${to.id}"]`)); };
   if (document.startViewTransition && !calm.matches) document.startViewTransition(jump); else jump();
   history.replaceState(null, '', a.getAttribute('href'));
 });
