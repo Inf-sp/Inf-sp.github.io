@@ -1128,5 +1128,95 @@
     },
     "x": 68,
     "y": 32
+  },
+  {
+    "image": "img/grachtenparade-2026-1.webp",
+    "alt": {
+      "en": "A giant soap bubble above a boat full of pink outfits",
+      "nl": "Een reuzenzeepbel boven een boot vol roze outfits",
+      "ru": "Огромный мыльный пузырь над лодкой с людьми в розовом"
+    },
+    "x": 50,
+    "y": 41
+  },
+  {
+    "image": "img/grachtenparade-2026-2.webp",
+    "alt": {
+      "en": "A drag artist in leopard print and orange feathers shouts into the camera",
+      "nl": "Een dragartiest in luipaardprint en oranje veren roept in de camera",
+      "ru": "Дрэг-артист в леопардовом наряде с оранжевыми перьями кричит в камеру"
+    },
+    "x": 49,
+    "y": 37
+  },
+  {
+    "image": "img/grachtenparade-2026-3.webp",
+    "alt": {
+      "en": "A drag queen in a red sequin dress with a red and white tulle cape",
+      "nl": "Een dragqueen in een rode paillettenjurk met een cape van rode en witte tule",
+      "ru": "Дрэг-квин в красном платье с пайетками и накидке из красного и белого тюля"
+    },
+    "x": 40,
+    "y": 36
+  },
+  {
+    "image": "img/grachtenparade-2026-4.webp",
+    "alt": {
+      "en": "The bridge is open, boats with balloons pass, the Waag tower behind",
+      "nl": "De brug staat open, boten met ballonnen varen door, achter de Waagtoren",
+      "ru": "Мост разведён, лодки с шарами проходят под ним, позади башня Ваах"
+    },
+    "x": 39,
+    "y": 55
+  },
+  {
+    "image": "img/grachtenparade-2026-5.webp",
+    "alt": {
+      "en": "Boats with purple balloons gather by the windmill",
+      "nl": "Boten met paarse ballonnen verzamelen bij de molen",
+      "ru": "Лодки с фиолетовыми шарами собираются у мельницы"
+    },
+    "x": 69,
+    "y": 69
+  },
+  {
+    "image": "img/grachtenparade-2026-6.webp",
+    "alt": {
+      "en": "Friends laugh in a boat, the public waves from the quay",
+      "nl": "Vrienden lachen in een boot, het publiek zwaait vanaf de kade",
+      "ru": "Друзья смеются в лодке, зрители машут с набережной"
+    },
+    "x": 37,
+    "y": 54
+  },
+  {
+    "image": "img/grachtenparade-2026-7.webp",
+    "alt": {
+      "en": "A singer on the stage next to a column of balloons",
+      "nl": "Een zanger op het podium naast een zuil van ballonnen",
+      "ru": "Певец на сцене рядом с колонной из шаров"
+    },
+    "x": 59,
+    "y": 39
+  },
+  {
+    "image": "img/grachtenparade-2026-8.webp",
+    "alt": {
+      "en": "Orange feathers and leopard print in the crowd on the square",
+      "nl": "Oranje veren en luipaardprint in de menigte op het plein",
+      "ru": "Оранжевые перья и леопардовый наряд в толпе на площади"
+    },
+    "x": 62,
+    "y": 41
+  },
+  {
+    "image": "img/grachtenparade-2026-9.webp",
+    "alt": {
+      "en": "The winners hold the Alkmaar Pride 2026 cup",
+      "nl": "De winnaars met de beker van Alkmaar Pride 2026",
+      "ru": "Победители с кубком Alkmaar Pride 2026"
+    },
+    "x": 48,
+    "y": 38
   }
 ]
