@@ -180,7 +180,6 @@ content:
           - { name: open, label: 'Смотреть проект', component: words }
           - { name: gallery, label: 'Открыть галерею', component: words }
           - { name: close, label: 'Закрыть', component: words }
-          - { name: back, label: 'Назад к списку', component: words }
           - { name: role, label: 'Роль', component: words }
           - { name: tools, label: 'Инструменты', component: words }
           - { name: site, label: 'Сайт', component: words }

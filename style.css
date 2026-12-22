@@ -85,10 +85,10 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 .leaf.next{margin-left:var(--part)}
 .leaf img{--w:calc(100cqh*var(--r));display:block;width:100%;height:100%;object-fit:cover;object-position:clamp(100cqw - var(--w),50cqw - var(--x)*var(--w),0px) 0}
 /* shown instead of the menu that saves a photo: who made it */
-.leaf img,.tile img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.leaf img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #credit{position:fixed;inset:auto;margin:0;border:0;box-sizing:border-box;width:max-content;max-width:min(360px,calc(100vw - 2*var(--g)));padding:16px 20px 18px;background:var(--c);color:#000;font-size:16px;line-height:1.4;pointer-events:none;rotate:-3deg;animation:shake .45s}
 #credit b{display:block;margin-bottom:6px;font:800 21px/1.1 var(--display);letter-spacing:-.035em;white-space:nowrap}
-.leaf:focus-visible,.tile:focus-visible{outline-offset:-6px;box-shadow:none}
+.leaf:focus-visible{outline-offset:-6px;box-shadow:none}
 /* the genres stay at the bottom of the window while their photos pass */
 .over{z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g) 0;pointer-events:none}
 /* 14px above and below: room for the corners of a tilted tab */
@@ -111,6 +111,12 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 /* these names open photos on the site */
 button.act{padding:0;border:0;background:none;color:var(--c);letter-spacing:inherit;text-align:left}
 .act:focus-visible{outline-offset:4px}
+.act[aria-expanded=true]{color:#000;background:var(--c);box-shadow:0 0 0 .14em var(--c);rotate:-2deg}
+/* the photos of one concert unroll under its name: a low row, because the files are small */
+.album{grid-column:1/-1;container-type:inline-size;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.6,0,.15,1)}
+.album.on{grid-template-rows:1fr}
+.album .series{--h:clamp(220px,40svh,420px);--room:100cqw;--most:70cqw;--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.6);height:auto;min-height:0;overflow:hidden}
+.album .fan{position:static;height:var(--h);margin-top:clamp(18px,2vw,34px);justify-content:flex-start}
 @keyframes shake{15%{transform:rotate(-2.5deg) translateX(-4px)}30%{transform:rotate(2deg) translateX(5px)}45%{transform:rotate(-1.6deg) translateX(-4px)}60%{transform:rotate(1.2deg) translateX(3px)}80%{transform:rotate(-.6deg)}}
 /* justified rows: each picture grows by its own proportion, so nothing is cropped */
 .rows{display:flex;flex-wrap:wrap;gap:12px}
@@ -151,32 +157,14 @@ dialog::backdrop{background:none}
 .exit{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--g) calc(var(--g) + 40px);color:#fff}
 .exit .btn:hover{background:#fff;border-color:#fff;color:#000}
 /* the gallery stops at whole screens */
-@media(hover:hover) and (min-width:801px){.photos.ready{scroll-snap-type:y proximity}.photos .series,.lineup{scroll-snap-align:start}}
+@media(hover:hover) and (min-width:801px){.photos.ready{scroll-snap-type:y proximity}.photos .gallery .series,.lineup{scroll-snap-align:start}.photos.ready:has(.album){scroll-snap-type:none}}
 header nav a[aria-current]{background:#000;color:#fff;box-shadow:inset 0 0 0 4px #fff}
-/* the screen of one artist */
-.act-screen{background:#000;color:#fff}
-.act-screen #cbody{padding:0}
-.act-screen .ctop{justify-content:flex-start;padding:0 var(--g);margin-bottom:auto}
-.act-screen .btn{pointer-events:auto}
-/* tiles instead of strips: every photo of the concert at once, small enough to stay sharp; places and sizes come from gallery.js */
-.wall{position:relative;overflow:hidden}
-.wall>*{position:absolute;box-sizing:border-box;overflow:hidden;transition:.6s cubic-bezier(.6,0,.15,1);transition-property:left,top,width,height}
-.wall.still>*{transition:none}
-.tile{padding:0;border:0;background:#111;cursor:pointer}
-.tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:calc(var(--x)*100%) calc(var(--y)*100%);opacity:0;transition:opacity .4s}
-.tile img.in{opacity:1}
-.sign{background:var(--c);color:#000;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:var(--g)}
-.sign h2{margin:0;font-family:var(--alt,var(--display));font-weight:800;font-stretch:100%;line-height:.92;letter-spacing:-.04em}
-.sign h2{white-space:nowrap}
-.sign h2:not(.line) span{display:block;width:max-content}
-.sign time{font-weight:600;font-size:17px;line-height:1}
 .chead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(28px,5vw,96px);padding:8px 0 clamp(36px,5vw,72px)}
 .chead h2{grid-column:1/-1;font:800 clamp(44px,10vw,180px)/.9 var(--display);font-stretch:115%;letter-spacing:-.035em;margin-bottom:20px;overflow-wrap:break-word}
 .chead p{font-size:clamp(19px,1.7vw,25px);line-height:1.4;max-width:44ch}
 .chead dl{margin-top:4px!important;align-content:start}
 .chead a{font-weight:600}
 
-@media(max-height:500px){.sign time{display:none}}
 @media(max-width:1000px){nav{display:none}#menu{display:block;border:0;min-height:44px;padding:0 13px;font-weight:600}}
 @media(max-width:800px),(max-aspect-ratio:1/1){
   header{font-size:15px}
@@ -194,8 +182,11 @@ header nav a[aria-current]{background:#000;color:#fff;box-shadow:inset 0 0 0 4px
   .leaf[aria-expanded=true]{width:var(--h);height:min(var(--h)/var(--r),92svh)}
   .leaf.next{margin:var(--part) 0 0}
   .leaf img{--w:calc(100cqw/var(--r));object-position:0 clamp(100cqh - var(--w),50cqh - var(--y)*var(--w),0px)}
-  .year{grid-template-columns:minmax(0,1fr);gap:12px}
-  .year h4{padding:0;opacity:.75}
+  .album .series{--h:100cqw;--open:min(var(--h)/var(--now),62svh);--strip:40px;--slide:0px}
+  .album .fan{height:auto}
+  .album .leaf[aria-expanded=true]{height:min(var(--h)/var(--r),62svh)}
+  .year{grid-template-columns:minmax(0,1fr)}
+  .year h4{padding:0 0 12px;opacity:.75}
   .year ul{line-height:1.04;row-gap:.3em}
   .year .act time{padding-top:.5em}
   .row p{font-size:18px}
@@ -203,4 +194,4 @@ header nav a[aria-current]{background:#000;color:#fff;box-shadow:inset 0 0 0 4px
   #me{position:static;margin-top:calc(var(--foot) - var(--ph))}
   .chead{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.series{height:auto}.spot{top:0}.fan{position:relative}.leaf,.wall>*{transition:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}
+@media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.series{height:auto}.spot{top:0}.fan{position:relative}.leaf,.album{transition:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}

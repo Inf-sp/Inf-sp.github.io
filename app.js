@@ -26,7 +26,16 @@ words = () => {
   bar.setAttribute('aria-label', T.bar[L]);
   measure();
 };
-wake = () => kick();
+const box = $('#case');   // the window of one project
+function raise() {
+  document.documentElement.style.overflow = 'hidden';
+  box.showModal(); box.scrollTop = 0;
+  $('#shut').onclick = () => box.close();
+  history.pushState({ box: 1 }, '');   // the back button of the browser closes the window too
+}
+box.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (history.state?.box) history.back(); kick(); });
+addEventListener('popstate', () => { if (box.open && !history.state?.box) box.close(); });
+if (history.state?.box) history.replaceState(null, '');
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-case]'); if (!b) return;
   const p = PROJECTS[+b.dataset.case];

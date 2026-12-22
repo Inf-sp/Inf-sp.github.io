@@ -1,4 +1,4 @@
-// What the main page (app.js) and the gallery (gallery.js) share: language, menu, the window that opens over the page.
+// What the main page (app.js) and the gallery (gallery.js) share: language, menu, the place on the page.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -12,8 +12,7 @@ try { L = +(localStorage.getItem('lang') ?? LANGS.indexOf(navigator.language.sli
 if (!LANGS[L]) L = 0;
 const tag = (url, cls, inner, style) => url ? `<a class="${cls}" href="${esc(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''} draggable="false" style="${style}">${inner}</a>` : `<span class="${cls}" style="${style}">${inner}</span>`;
 
-const box = $('#case');
-let words, measure, wake = () => {};   // each page fills in its own texts and goes on with its own work when the window closes
+let words, measure;   // each page fills in its own
 function translate() {
   document.documentElement.lang = LANGS[L];
   $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][L]);
@@ -27,17 +26,6 @@ $('.langs').onclick = e => {
   translate();
 };
 $('#sheet').onclick = e => { if (e.target.closest('a')) $('#sheet').hidePopover(); };
-
-function raise(look = '') {
-  box.className = look;
-  document.documentElement.style.overflow = 'hidden';
-  box.showModal(); box.scrollTop = 0;
-  $('#shut').onclick = () => box.close();
-  history.pushState({ box: 1 }, '');   // the back button of the browser closes the window too
-}
-box.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (history.state?.box) history.back(); wake(); });
-addEventListener('popstate', () => { if (box.open && !history.state?.box) box.close(); });
-if (history.state?.box) history.replaceState(null, '');
 
 // the page is built after loading, so the browser cannot find the old place or the address after # by itself
 const placeKey = 'y:' + location.pathname;

@@ -370,6 +370,16 @@
     "y": 48
   },
   {
+    "image": "img/nature-2-8.webp",
+    "alt": {
+      "en": "Turquoise waves roll onto a sandy beach",
+      "nl": "Turquoise golven rollen op een zandstrand",
+      "ru": "Бирюзовые волны накатывают на песчаный берег"
+    },
+    "x": 47,
+    "y": 58
+  },
+  {
     "image": "img/cities-2-1.webp",
     "alt": {
       "en": "The arch of the General Staff on Palace Square at night",
