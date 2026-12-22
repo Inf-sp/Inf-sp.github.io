@@ -51,7 +51,7 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 .vita .work{height:72svh;width:auto;right:9vw;bottom:5svh}
 .planb .work{height:72svh;width:auto;right:13vw;bottom:4svh;rotate:7deg}
 .kadba .work{height:76svh;width:auto;right:8vw;bottom:4svh}
-.dm .work{height:84svh;width:auto;right:9vw;bottom:5svh}
+.dm .work{height:min(84svh,50vw);width:auto;right:6vw;bottom:max(5svh,42svh - 25vw)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid currentColor;background:none;font-weight:600;text-decoration:none}
 .btn:hover{background:#000;border-color:#000;color:#fff}
 
