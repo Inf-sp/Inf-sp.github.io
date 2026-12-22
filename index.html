@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inf_sp, Dmitry M.</title>
+<meta name="description" content="Dmitry M. is a designer and photographer in Alkmaar, the Netherlands. Identity, campaigns, interfaces and photography.">
+<meta name="author" content="Dmitry M.">
+<link rel="canonical" href="https://inf-sp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://inf-sp.github.io/">
+<meta property="og:title" content="inf_sp, Dmitry M.">
+<meta property="og:description" content="Designer and photographer in Alkmaar, the Netherlands. Identity, campaigns, interfaces and photography.">
+<meta property="og:image" content="https://inf-sp.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M6 20h20v5H6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&family=Unbounded:wght@200..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work" data-t="skip">Skip to work</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="bar" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-label="Level"></div>
+
+<header>
+  <a class="plate" href="#top">Dmitry M.</a>
+  <div class="tools">
+    <nav class="plate" aria-label="Main">
+      <a href="#work" data-t="work">Work</a>
+      <a href="#photography" data-t="photography">Photography</a>
+      <a href="#about" data-t="about">About</a>
+      <a href="#contact" data-t="contact">Contact</a>
+    </nav>
+    <div class="plate langs" role="group" aria-label="Language">
+      <button type="button" data-l="0" aria-label="English">EN</button>
+      <button type="button" data-l="1" aria-label="Nederlands">NL</button>
+      <button type="button" data-l="2" aria-label="Русский">RU</button>
+    </div>
+    <button class="plate" id="menu" type="button" popovertarget="sheet" data-t="menu">Menu</button>
+  </div>
+</header>
+<div id="sheet" popover>
+  <button class="plate" type="button" popovertarget="sheet" popovertargetaction="hide" data-t="close">Close</button>
+  <a href="#work" data-t="work">Work</a>
+  <a href="#photography" data-t="photography">Photography</a>
+  <a href="#about" data-t="about">About</a>
+  <a href="#contact" data-t="contact">Contact</a>
+</div>
+
+<main>
+  <section id="top" class="scene">
+    <div class="pin">
+      <p class="intro" data-t="intro"></p>
+      <h1 class="mark" aria-label="inf_sp"><span class="l">inf</span><i class="gap"></i><span class="r">sp</span></h1>
+    </div>
+  </section>
+
+  <div id="work"></div>
+
+  <section id="photography">
+    <div class="pin">
+      <h2 data-t="photography">Photography</h2>
+      <p class="lead" data-t="genres"></p>
+      <ul id="plates"></ul>
+    </div>
+    <div id="concerts">
+      <h3 data-t="concerts"></h3>
+      <div id="acts"></div>
+      <h3 id="reportage" data-t="reportage"></h3>
+      <div id="reports"></div>
+    </div>
+  </section>
+
+  <div id="self">
+  <section id="about" data-label="about"></section>
+
+  <section id="contact" class="scene">
+    <div class="pin">
+      <div class="intro">
+        <p data-t="looking"></p>
+        <p class="acts"><a class="btn" href="mailto:inf_sp@icloud.com" data-t="mail">Send an email</a>
+        <button class="btn" id="copy" type="button" data-t="copy">Copy address</button>
+        <a class="btn" href="https://github.com/Inf-sp">GitHub</a></p>
+      </div>
+      <a class="mail" href="mailto:inf_sp@icloud.com" aria-label="inf_sp@icloud.com"><span class="mark"><span>inf</span><i class="gap"></i><span>sp</span></span><span class="host">@icloud.com</span></a>
+    </div>
+  </section>
+  <div class="stand"><img id="me" src="img/me-large.webp" width="1400" height="1483" data-alt="portrait" alt="Portrait of Dmitry in a grey T-shirt"></div>
+  </div>
+</main>
+
+<dialog id="case" aria-labelledby="ct"><div id="cbody"></div></dialog>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
