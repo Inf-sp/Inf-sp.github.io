@@ -19,20 +19,22 @@ $('#work').innerHTML = PROJECTS.map((p, i) => `
     <div class="cap"><p></p><button class="btn" type="button" data-case="${i}"></button></div>
   </div></article>`).join('');
 
-// a shoot fills the window with three strips, the open strip shows its photo whole; the genres are tabs at the bottom of the window
+// one genre = one row of narrow strips, the open strip shows its photo whole; the genres are tabs at the bottom of the window
 const plate = id => GENRES.find(g => g.url === '#' + id);
-$('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + SERIES.map(s => `
-  <section id="${s.id}"><h3 class="sr"></h3>${s.shoots.map(photos => `
-    <article class="series" style="--m:${Math.max(...photos.map(p => p.r ?? .75))};--n:${photos.length}"><div class="fan">${photos.map(({ file, r = .75, x = .5, y = .35 }, i) => `
-      <button class="leaf" type="button" aria-expanded="${!i}" style="--r:${r};--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${esc(file.replace(/\.\w+$/, '-s.webp'))} 810w, ${esc(file)} 1728w" sizes="(max-width:800px),(max-aspect-ratio:1/1) 100vw, ${Math.round(r * 100)}vh" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></article>`).join('')}
+const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
+$('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + SERIES.map(({ id, photos }) => `
+  <section id="${id}"><h3 class="sr"></h3><div class="series" style="--n:${photos.length};--gaps:${Math.max(1, photos.length - 1)}"><div class="fan">${photos.map(({ file, x, y }, i) => `
+    <button class="leaf" type="button" aria-expanded="${!i}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="(max-aspect-ratio:1/1) min(92vw,45vh),50vh" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div>
   </section>`).join('') + '</div>';
 
-// a photo without a small copy (-s.webp) uses the big one; the strip takes the proportion of the photo once it is known
+// a photo without copies in sizes/ uses the big file; the strip takes the proportion of the photo once it is known
 $('#series').addEventListener('error', e => { if (e.target.srcset) e.target.removeAttribute('srcset'); }, true);
 $('#series').addEventListener('load', e => {
-  const leaf = e.target.closest('.leaf'), r = +(e.target.naturalWidth / e.target.naturalHeight).toFixed(3), own = e => +e.style.getPropertyValue('--r');
-  if (!leaf || !r || Math.abs(own(leaf) - r) < .01) return;
-  leaf.style.setProperty('--r', r); leaf.closest('.series').style.setProperty('--m', Math.max(...$$('.leaf', leaf.parentNode).map(own))); measure();
+  const leaf = e.target.closest('.leaf'), r = +(e.target.naturalWidth / e.target.naturalHeight).toFixed(3);
+  if (!leaf || !r) return;
+  leaf.style.setProperty('--r', r);
+  const all = $$('.leaf', leaf.parentNode).map(e => +e.style.getPropertyValue('--r') || .75), css = leaf.closest('.series').style;
+  css.setProperty('--max', Math.max(...all)); css.setProperty('--min', Math.min(...all));
 }, true);
 
 $('#about').innerHTML = ABOUT.map(b => `<div class="row"><h2></h2><p></p><p class="kit">${esc(b.kit)}</p></div>`).join('');
@@ -63,7 +65,7 @@ function words() {
   });
   $('#about').setAttribute('aria-label', T.about[L]);
   $('#plates').innerHTML = GENRES.map(g => `<li style="--c:${g.color}">${tag(g.url, 'genre', esc(g.name[L]), '')}</li>`).join('');
-  $$('#series section').forEach((e, i) => { $('h3', e).textContent = plate(e.id).name[L]; $$('img', e).forEach((m, k) => { m.alt = say(SERIES[i].shoots.flat()[k].alt); }); });
+  $$('#series section').forEach((e, i) => { $('h3', e).textContent = plate(e.id).name[L]; $$('img', e).forEach((m, k) => { m.alt = say(SERIES[i].photos[k].alt); }); });
   $('.tabs').setAttribute('aria-label', T.photography[L]); $$('.tabs a').forEach((a, i) => { a.textContent = plate(SERIES[i].id).name[L]; });
   $('#acts').innerHTML = lineup(ACTS); $('#reports').innerHTML = lineup(REPORTS);
   $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === L));
@@ -139,7 +141,7 @@ function measure() {
     { top: sea, fill: FILL.photography }, { top: sea + shore, fill: FILL.concerts },
     { top: top($('#about')), fill: FILL.contact }];
   areas.push({ top: 1e9, fill: FILL.tide });   // the surface under the address
-  fans = $$('.series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, all: $$('.leaf', e), genre: e.parentNode.id, step: -1 }));
+  fans = $$('.series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, all: $$('.leaf', e), genre: e.closest('section').id, step: -1 }));
   works = $$('.work').filter(e => e !== hang?.e).map(e => ({ e, mid: top(e.closest('.pin')) + H / 2 }));
   dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(cv.clientHeight * dpr); cv.style.width = W + 'px';
@@ -175,14 +177,14 @@ function pour(y, [deep, light], seed) {   // everything below y takes the colour
   ctx.lineTo(W + step, cv.clientHeight + 2); ctx.fill();
 }
 
-/* ---------- photo series: scrolling opens the strips of a shoot one by one, a pointer or a tap opens any of them ---------- */
-const show = leaf => $$('.leaf', leaf.parentNode).forEach(e => e.setAttribute('aria-expanded', e === leaf));
+/* ---------- photo series: scrolling opens the strips of a genre one by one, a pointer or a tap opens any of them ---------- */
+const show = leaf => $$('.leaf', leaf.parentNode).forEach((e, i) => { e.setAttribute('aria-expanded', e === leaf); if (e === leaf) e.closest('.series').style.setProperty('--k', i); });
 function unfold(y) {
   let genre;
   for (const f of fans) {
     if (!genre || f.top <= y + H * .5) genre = f.genre;
-    if (Math.abs(y - f.top) > f.run + H * 1.5) continue;
-    const step = clamp(Math.floor((y - f.top) / (f.run || 1) * f.all.length), 0, f.all.length - 1);
+    if (!f.run || Math.abs(y - f.top) > f.run + H * 1.5) continue;
+    const step = clamp(Math.floor((y - f.top) / f.run * f.all.length), 0, f.all.length - 1);
     if (step !== f.step) { if (f.step >= 0 || step) show(f.all[step]); f.step = step; }
   }
   const tab = $(`.tabs a[href="#${genre}"]`);
