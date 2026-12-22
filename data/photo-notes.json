@@ -1192,9 +1192,9 @@
   {
     "image": "img/grachtenparade-2026-7.webp",
     "alt": {
-      "en": "A singer on the stage next to a column of balloons",
-      "nl": "Een zanger op het podium naast een zuil van ballonnen",
-      "ru": "Певец на сцене рядом с колонной из шаров"
+      "en": "An artist on the stage next to a column of balloons",
+      "nl": "Een artiest op het podium naast een zuil van ballonnen",
+      "ru": "Артист на сцене рядом с колонной из шаров"
     },
     "x": 59,
     "y": 39
@@ -1218,5 +1218,85 @@
     },
     "x": 48,
     "y": 38
+  },
+  {
+    "image": "img/queer-markt-2026-1.webp",
+    "alt": {
+      "en": "A drag host with a microphone on the Alkmaar Pride stage",
+      "nl": "Een draghost met een microfoon op het podium van Alkmaar Pride",
+      "ru": "Дрэг-ведущий с микрофоном на сцене Alkmaar Pride"
+    },
+    "x": 61,
+    "y": 33
+  },
+  {
+    "image": "img/queer-markt-2026-2.webp",
+    "alt": {
+      "en": "An artist in turquoise sings on the stage",
+      "nl": "Een artiest in het turquoise zingt op het podium",
+      "ru": "Артист в бирюзовом костюме поёт на сцене"
+    },
+    "x": 51,
+    "y": 18
+  },
+  {
+    "image": "img/queer-markt-2026-3.webp",
+    "alt": {
+      "en": "A coffee van on the grass by the water",
+      "nl": "Een koffiewagen op het gras aan het water",
+      "ru": "Фургон с кофе на траве у воды"
+    },
+    "x": 37,
+    "y": 69
+  },
+  {
+    "image": "img/queer-markt-2026-4.webp",
+    "alt": {
+      "en": "A radio interview, one of the two in a rainbow hat",
+      "nl": "Een radio-interview, een van de twee met een regenbooghoed",
+      "ru": "Интервью для радио, один из двоих в радужной шляпе"
+    },
+    "x": 64,
+    "y": 46
+  },
+  {
+    "image": "img/queer-markt-2026-5.webp",
+    "alt": {
+      "en": "A hand-drawn sign: Queer is natuurlijk",
+      "nl": "Een zelfgetekend bord: Queer is natuurlijk",
+      "ru": "Нарисованный вручную плакат: Queer is natuurlijk"
+    },
+    "x": 61,
+    "y": 36
+  },
+  {
+    "image": "img/queer-markt-2026-6.webp",
+    "alt": {
+      "en": "A laugh and sunscreen on the roof of the DJ tuk-tuk",
+      "nl": "Een lach en zonnebrand op het dak van de dj-tuktuk",
+      "ru": "Смех и солнцезащитный крем на крыше диджейского тук-тука"
+    },
+    "x": 43,
+    "y": 41
+  },
+  {
+    "image": "img/queer-markt-2026-7.webp",
+    "alt": {
+      "en": "The march carries a huge flag through the old town",
+      "nl": "De optocht draagt een enorme vlag door de binnenstad",
+      "ru": "Шествие несёт огромный флаг по старому городу"
+    },
+    "x": 50,
+    "y": 68
+  },
+  {
+    "image": "img/queer-markt-2026-8.webp",
+    "alt": {
+      "en": "The orange tuk-tuk leads the march, a drag artist blows a kiss",
+      "nl": "De oranje tuktuk rijdt voorop, een dragartiest geeft een kushand",
+      "ru": "Оранжевый тук-тук ведёт шествие, дрэг-артист посылает поцелуй"
+    },
+    "x": 33,
+    "y": 36
   }
 ]

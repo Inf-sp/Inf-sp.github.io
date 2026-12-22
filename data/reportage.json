@@ -18,7 +18,17 @@
   {
     "name": "Alkmaar Pride Queer Markt",
     "date": "2026-05-23",
-    "link": "https://drive.google.com/drive/folders/1lASnRM_f-SHWOe6gBxF91CbCgmbmq6M8"
+    "link": "https://drive.google.com/drive/folders/1lASnRM_f-SHWOe6gBxF91CbCgmbmq6M8",
+    "photos": [
+      "img/queer-markt-2026-1.webp",
+      "img/queer-markt-2026-2.webp",
+      "img/queer-markt-2026-3.webp",
+      "img/queer-markt-2026-4.webp",
+      "img/queer-markt-2026-5.webp",
+      "img/queer-markt-2026-6.webp",
+      "img/queer-markt-2026-7.webp",
+      "img/queer-markt-2026-8.webp"
+    ]
   },
   {
     "name": "Alkmaar Pride Grachtenparade",
@@ -33,11 +43,6 @@
       "img/grachtenparade-2025-6.webp",
       "img/grachtenparade-2025-7.webp"
     ]
-  },
-  {
-    "name": "Alkmaar Pride Queer Markt",
-    "date": "2025-05-24",
-    "link": "https://drive.google.com/drive/folders/18PFZ1S3KTYHm0uqNUA-2tw38J-60UfmU"
   },
   {
     "name": "Pride and Sport",
