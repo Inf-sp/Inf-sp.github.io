@@ -18,11 +18,13 @@ $('#work').innerHTML = PROJECTS.map((p, i) => `
     <div class="cap"><p></p><button class="btn" type="button" data-case="${i}"></button></div>
   </div></article>`).join('');
 
-// a series fills the window with four strips; the open strip shows its photo whole
-$('#series').innerHTML = SERIES.map(s => `
-  <article class="series"${s.id ? ` id="${s.id}"` : ''} style="--m:${Math.max(...s.photos.map(p => p[1]))}"><div class="fan">${s.photos.map(([file, r, x, y], i) => `
-    <button class="leaf" type="button" aria-expanded="${!i}" style="--r:${r};--x:${x};--y:${y}"><img src="img/${file}.webp" srcset="img/${file}-s.webp ${Math.round(1080 * Math.min(r, 1))}w, img/${file}.webp ${Math.round(2304 * Math.min(r, 1))}w" sizes="(max-width:800px),(max-aspect-ratio:1/1) 100vw, ${Math.round(r * 100)}vh" alt="" loading="lazy" decoding="async"></button>`).join('')}
-    <h3 style="--c:${GENRES[s.genre].color}"></h3></div></article>`).join('');
+// a shoot fills the window with three strips, the open strip shows its photo whole; the genres are tabs at the bottom of the window
+const plate = id => GENRES.find(g => g.url === '#' + id);
+$('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + SERIES.map(s => `
+  <section id="${s.id}"><h3 class="sr"></h3>${s.shoots.map(photos => `
+    <article class="series" style="--m:${Math.max(...photos.map(p => p.r ?? .75))};--n:${photos.length}"><div class="fan">${photos.map(({ file, r = .75, x = .5, y = .35 }, i) => `
+      <button class="leaf" type="button" aria-expanded="${!i}" style="--r:${r};--x:${x};--y:${y}"><img src="img/${file}.webp" srcset="img/${file}-s.webp ${Math.round(1080 * Math.min(r, 1))}w, img/${file}.webp ${Math.round(2304 * Math.min(r, 1))}w" sizes="(max-width:800px),(max-aspect-ratio:1/1) 100vw, ${Math.round(r * 100)}vh" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></article>`).join('')}
+  </section>`).join('') + '</div>';
 
 $('#about').innerHTML = ABOUT.map(b => `<div class="row"><h2></h2><p></p><p class="kit">${b.kit}</p></div>`).join('');
 
@@ -52,7 +54,8 @@ function words() {
   });
   $('#about').setAttribute('aria-label', T.about[L]);
   $('#plates').innerHTML = GENRES.map(g => `<li style="--c:${g.color}">${tag(g.url, 'genre', g.name[L], '')}</li>`).join('');
-  $$('.series').forEach((e, i) => { const s = SERIES[i]; $('h3', e).textContent = GENRES[s.genre].name[L]; $$('img', e).forEach((m, k) => { m.alt = s.photos[k][4][L]; }); });
+  $$('#series section').forEach((e, i) => { $('h3', e).textContent = plate(e.id).name[L]; $$('img', e).forEach((m, k) => { m.alt = say(SERIES[i].shoots.flat()[k].alt); }); });
+  $('.tabs').setAttribute('aria-label', T.photography[L]); $$('.tabs a').forEach((a, i) => { a.textContent = plate(SERIES[i].id).name[L]; });
   $('#acts').innerHTML = lineup(ACTS); $('#reports').innerHTML = lineup(REPORTS);
   $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === L));
   bar.setAttribute('aria-label', T.bar[L]);
@@ -126,7 +129,7 @@ function measure() {
     { top: sea, fill: FILL.photography }, { top: sea + shore, fill: FILL.concerts },
     { top: top($('#about')), fill: FILL.contact }];
   areas.push({ top: 1e9, fill: FILL.tide });   // the surface under the address
-  fans = $$('.series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, step: -1 }));
+  fans = $$('.series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, all: $$('.leaf', e), genre: e.parentNode.id, step: -1 }));
   works = $$('.work').filter(e => e !== hang?.e).map(e => ({ e, mid: top(e.closest('.pin')) + H / 2 }));
   dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(cv.clientHeight * dpr); cv.style.width = W + 'px';
@@ -162,15 +165,29 @@ function pour(y, [deep, light], seed) {   // everything below y takes the colour
   ctx.lineTo(W + step, cv.clientHeight + 2); ctx.fill();
 }
 
-/* ---------- photo series: scrolling opens the four strips one by one, a pointer or a tap opens any of them ---------- */
+/* ---------- photo series: scrolling opens the strips of a shoot one by one, a pointer or a tap opens any of them ---------- */
 const show = leaf => $$('.leaf', leaf.parentNode).forEach(e => e.setAttribute('aria-expanded', e === leaf));
 function unfold(y) {
+  let genre;
   for (const f of fans) {
+    if (!genre || f.top <= y + H * .5) genre = f.genre;
     if (Math.abs(y - f.top) > f.run + H * 1.5) continue;
-    const step = clamp(Math.floor((y - f.top) / f.run * 4), 0, 3);
-    if (step !== f.step) { if (f.step >= 0 || step) show($$('.leaf', f.e)[step]); f.step = step; }
+    const step = clamp(Math.floor((y - f.top) / (f.run || 1) * f.all.length), 0, f.all.length - 1);
+    if (step !== f.step) { if (f.step >= 0 || step) show(f.all[step]); f.step = step; }
   }
+  const tab = $(`.tabs a[href="#${genre}"]`);
+  if (tab?.getAttribute('aria-current') === 'true') return;
+  $$('.tabs a').forEach(a => a.toggleAttribute('aria-current', false)); tab?.setAttribute('aria-current', 'true');
+  if (tab) $('.tabs').scrollTo({ left: tab.offsetLeft - edge, behavior: calm.matches ? 'instant' : 'smooth' });
 }
+document.addEventListener('click', e => {   // a plate or a tab switches to its genre at once, without running past the others
+  const a = e.target.closest?.('a[href^="#"]'), to = a && SERIES.some(s => '#' + s.id === a.getAttribute('href')) && $(a.getAttribute('href'));
+  if (!to || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const jump = () => { scrollTo({ top: areaTop(to), behavior: 'instant' }); unfold(scrollY); };
+  if (document.startViewTransition && !calm.matches) document.startViewTransition(jump); else jump();
+  history.replaceState(null, '', a.getAttribute('href'));
+});
 $('#series').addEventListener('pointermove', e => {   // only a hand on the mouse counts, not a strip that slides under a resting pointer
   const leaf = e.target.closest('.leaf');
   if (leaf && e.pointerType === 'mouse' && (e.movementX || e.movementY) && leaf.getAttribute('aria-expanded') !== 'true') show(leaf);

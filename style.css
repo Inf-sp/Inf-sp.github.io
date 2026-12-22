@@ -64,14 +64,22 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 :lang(ru) #plates li{font-size:calc(clamp(25px,3.5vw,64px)*var(--z,1))}
 #plates li:active{cursor:grabbing}
 #plates li>*{display:block;padding:.42em .5em .46em;text-decoration:none;-webkit-user-drag:none}
-/* a photo series: four strips across the window, the open one is as wide as its photo */
-.series{--h:min(100svh,70vw/var(--m));height:220svh}
-.fan{position:sticky;top:calc((100svh - var(--h))/2);height:var(--h);display:flex;overflow:clip}
-.leaf{flex:1 1 0;padding:0;border:0;background:#111;container-type:size;cursor:pointer;transition:flex-grow .8s cubic-bezier(.65,0,.15,1),flex-basis .8s cubic-bezier(.65,0,.15,1)}
+/* a shoot: three strips across the window, the open one is as wide as its photo */
+#series{display:grid}
+#series>*{grid-area:1/1}
+.series{--h:min(100svh,76vw/var(--m));height:calc(100svh + var(--n)*28svh)}
+.fan{position:sticky;top:calc((100svh - var(--h))/2);height:var(--h);display:flex;justify-content:center;overflow:clip}
+.leaf{flex:1 1 0;max-width:calc(var(--h)*var(--r));padding:0;border:0;background:#111;container-type:size;cursor:pointer;transition:flex-grow .8s cubic-bezier(.65,0,.15,1),flex-basis .8s cubic-bezier(.65,0,.15,1)}
 .leaf[aria-expanded=true]{flex:0 0 calc(var(--h)*var(--r));cursor:default}
 .leaf img{--w:calc(var(--h)*var(--r));width:calc(100% + 1px);height:calc(100% + 1px);max-width:none;object-fit:cover;object-position:clamp(100cqw - var(--w),50cqw - var(--x)*var(--w),0px) 0}
 .leaf:focus-visible{outline-offset:-6px;box-shadow:none;z-index:1}
-.fan h3{position:absolute;left:var(--g);bottom:calc(var(--g) + 6px);margin:0;padding:.42em .5em .46em;background:var(--c);color:#000;font:800 clamp(30px,4.3vw,78px)/1 var(--alt,var(--display));letter-spacing:-.035em;rotate:-4deg;pointer-events:none}
+/* the genres stay at the bottom of the window while their photos pass */
+.over{z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g) 0;pointer-events:none}
+.tabs{--t:clamp(50px,4.6vw,84px);position:sticky;bottom:var(--g);display:flex;align-items:center;gap:8px;height:var(--t);flex:none;padding:0 var(--g);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;height:calc(var(--t) - 12px);padding:0 .5em;background:#fff;color:#000;font:800 calc(var(--t)*.5)/1 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none;pointer-events:auto;transition:rotate .4s cubic-bezier(.3,1.8,.5,1)}
+.tabs a[aria-current=true],.tabs a:hover{background:var(--c)}
+.tabs a[aria-current=true]{rotate:-3deg}
 #concerts{position:relative;color:#fff;padding:clamp(80px,9vw,150px) var(--g) clamp(120px,13vw,220px);scroll-margin-top:90px}
 #concerts h3{margin:0;font-size:clamp(20px,1.9vw,28px);font-weight:600;padding-bottom:clamp(28px,3.4vw,56px)}
 #reportage{padding-top:clamp(80px,9vw,150px);scroll-margin-top:0}
@@ -139,7 +147,8 @@ dialog::backdrop{background:none}
   .dm .work{height:min(56svh,102vw)}
   .series{--h:100svh}
   .fan{flex-direction:column}
-  .leaf[aria-expanded=true]{flex-basis:min(100vw/var(--r),67svh)}
+  .leaf{max-width:none}
+  .leaf[aria-expanded=true]{flex-basis:min(100vw/var(--r),74svh)}
   .leaf img{--w:calc(100vw/var(--r));object-position:0 clamp(100cqh - var(--w),50cqh - var(--y)*var(--w),0px)}
   .year{grid-template-columns:minmax(0,1fr);gap:12px}
   .year h4{padding:0;opacity:.75}

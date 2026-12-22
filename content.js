@@ -108,25 +108,29 @@ const GENRES = [
   { name: ['Macro', 'Macro', 'Макро'], color: '#d6f24b', url: 'https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84' },
   { name: ['Courtyard wells', 'Lichthoven', 'Дворы-колодцы'], color: '#ffb3a0', url: 'https://drive.google.com/drive/folders/1RubsjbSZn17BZIxmhl2vPskO64yIO-QF' },
   { name: ['Portrait', 'Portret', 'Портрет'], color: '#ffd000', url: '#portrait' },
+  { name: ['Wedding', 'Bruiloft', 'Свадьба'], color: '#ff4b3e', url: '#wedding' },
   { name: ['Product', 'Product', 'Предметка'], color: '#6b8bff', url: '' },
 ];
 
-// Photo series: four pictures of one shoot. genre is the number of its plate in GENRES, the first series of a genre gets the id the plate links to.
-// photos: [file in img without .webp, width / height, where the face is from the left and from the top (0 to 1), alt]
+// Photo series by genre. id is the link of the genre's plate in GENRES without the #. A shoot is three photos, a genre can have several shoots.
+// file: name in img/ without .webp (a small copy lies next to it as <file>-s.webp). r: width / height, .75 when left out.
+// x, y: where the face is, from the left and from the top, 0 to 1. A closed strip keeps this point in view.
 const SERIES = [
-  { genre: 7, id: 'portrait', photos: [
-    ['portrait-1-1', .75, .43, .40, ['Close-up of a woman with long red hair, one hand behind her head', 'Close-up van een vrouw met lang rood haar, één hand achter haar hoofd', 'Крупный план: девушка с длинными рыжими волосами, рука за головой']],
-    ['portrait-1-2', .75, .53, .38, ['The same woman against a pale plaster wall, hand at her chin', 'Dezelfde vrouw voor een lichte gestucte muur, hand bij haar kin', 'Она же у светлой оштукатуренной стены, рука у подбородка']],
-    ['portrait-1-3', .75, .47, .20, ['Full length in white, looking back over a monstera', 'Ten voeten uit in het wit, naast een monstera', 'В полный рост в белом, рядом монстера']],
-    ['portrait-1-4', .75, .51, .24, ['Full length beside a tall mirror and palms', 'Ten voeten uit naast een hoge spiegel en palmen', 'В полный рост у высокого зеркала и пальм']]] },
-  { genre: 7, photos: [
-    ['portrait-2-1', .75, .47, .40, ['Woman with dark curls in a beige jumper, leaning on a wooden table', 'Vrouw met donkere krullen in een beige trui, leunend op een houten tafel', 'Девушка с тёмными локонами в бежевом свитере у деревянного стола']],
-    ['portrait-2-2', .75, .57, .31, ['She sits on a chair in a black leather jacket', 'Ze zit op een stoel in een zwart leren jack', 'Она сидит на стуле в чёрной кожаной куртке']],
-    ['portrait-2-3', .75, .48, .28, ['She stands by the table with dried grasses in a gold can', 'Ze staat bij de tafel met gedroogd gras in een gouden bus', 'Она стоит у стола, на нём сухие травы в золотом бидоне']],
-    ['portrait-2-4', .75, .49, .41, ['She leans against a dark brown wall', 'Ze leunt tegen een donkerbruine muur', 'Она прислонилась к тёмно-коричневой стене']]] },
+  { id: 'portrait', shoots: [
+    [{ file: 'portrait-1-1', x: .43, y: .40, alt: ['Close-up of a woman with long red hair, one hand behind her head', 'Close-up van een vrouw met lang rood haar, één hand achter haar hoofd', 'Крупный план: девушка с длинными рыжими волосами, рука за головой'] },
+     { file: 'portrait-1-2', x: .53, y: .38, alt: ['The same woman against a pale plaster wall, hand at her chin', 'Dezelfde vrouw voor een lichte gestucte muur, hand bij haar kin', 'Она же у светлой оштукатуренной стены, рука у подбородка'] },
+     { file: 'portrait-1-4', x: .51, y: .24, alt: ['Full length beside a tall mirror and palms', 'Ten voeten uit naast een hoge spiegel en palmen', 'В полный рост у высокого зеркала и пальм'] }],
+    [{ file: 'portrait-2-1', x: .47, y: .40, alt: ['Woman with dark curls in a beige jumper, leaning on a wooden table', 'Vrouw met donkere krullen in een beige trui, leunend op een houten tafel', 'Девушка с тёмными локонами в бежевом свитере у деревянного стола'] },
+     { file: 'portrait-2-2', x: .57, y: .31, alt: ['She sits on a chair in a black leather jacket', 'Ze zit op een stoel in een zwart leren jack', 'Она сидит на стуле в чёрной кожаной куртке'] },
+     { file: 'portrait-2-3', x: .48, y: .28, alt: ['She stands by the table with dried grasses in a gold can', 'Ze staat bij de tafel met gedroogd gras in een gouden bus', 'Она стоит у стола, на нём сухие травы в золотом бидоне'] }],
+  ] },
+  { id: 'wedding', shoots: [
+    [{ file: 'wedding-1-1', x: .60, y: .24, alt: ['Bride in a white dress and red trainers on a roof, face behind a bouquet', 'Bruid in een witte jurk en rode sneakers op een dak, haar gezicht achter een boeket', 'Невеста в белом платье и красных кедах на крыше, лицо за букетом'] },
+     { file: 'wedding-1-2', x: .57, y: .42, alt: ['The couple from behind, looking out over the city roofs', 'Het paar van achteren, uitkijkend over de daken van de stad', 'Пара со спины смотрит на городские крыши'] },
+     { file: 'wedding-1-3', x: .45, y: .45, alt: ['The couple laughing on the roof, a church spire behind them', 'Het paar lacht op het dak, met een torenspits achter hen', 'Пара смеётся на крыше, за ними шпиль собора'] }],
+  ] },
 ];
 
-// Concerts: [name, name in Latin letters or '', date as dd.mm.yyyy or '', album link or '']
 const ACTS = [
   ['Trancemission', '', '14.02.2020', 'https://drive.google.com/drive/folders/1G9OeO2KnQ_2v4ekP6qMyb2Z8taCSrYMo'],
   ['Полина Гагарина', 'Polina Gagarina', '25.12.2019', 'https://drive.google.com/drive/folders/1XJYw0J4DsjxAFBl8KMYtB9Km5jZJUZNw'],
