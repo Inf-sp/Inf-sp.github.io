@@ -202,6 +202,51 @@
   },
   {
     "name": {
+      "en": "Love story",
+      "nl": "Loveshoot",
+      "ru": "Love story"
+    },
+    "id": "love-story",
+    "color": "#ff9ed8",
+    "shoots": [
+      {
+        "photos": [
+          {
+            "image": "img/love-1-1.webp",
+            "alt": {
+              "en": "A couple kissing on the grass among fallen yellow leaves",
+              "nl": "Een stel kust op het gras tussen gevallen gele bladeren",
+              "ru": "Пара целуется на траве среди жёлтых листьев"
+            },
+            "x": 57,
+            "y": 47
+          },
+          {
+            "image": "img/love-1-2.webp",
+            "alt": {
+              "en": "He holds her in his arms, their faces almost touching, autumn trees behind",
+              "nl": "Hij tilt haar op, hun gezichten raken elkaar bijna, herfstbomen erachter",
+              "ru": "Он держит её на руках, лица почти касаются, сзади осенние деревья"
+            },
+            "x": 54,
+            "y": 47
+          },
+          {
+            "image": "img/love-1-3.webp",
+            "alt": {
+              "en": "A kiss by the pond, a white rotunda on the far bank",
+              "nl": "Een kus bij de vijver, een witte rotonde aan de overkant",
+              "ru": "Поцелуй у пруда, на другом берегу белая ротонда"
+            },
+            "x": 47,
+            "y": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": {
       "en": "Product",
       "nl": "Product",
       "ru": "Предметка"
