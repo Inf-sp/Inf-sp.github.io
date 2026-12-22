@@ -92,6 +92,7 @@ onMeasure.push(() => {
   W = document.documentElement.clientWidth; H = innerHeight; edge = $('header').getBoundingClientRect().left;
   const nav = $('.tabs', stage), size = stage.style; size.removeProperty('--t');   // on a computer all the tabs fit into the window
   for (let i = 0; W > 800 && W > H && i < 3 && nav.scrollWidth > nav.clientWidth; i++) size.setProperty('--t', Math.max(30, nav.offsetHeight * (nav.clientWidth - 2 * edge) / (nav.scrollWidth - 2 * edge) - 1) + 'px');
+  const now = $('[aria-current=true]', nav); if (now) nav.scrollTo({ left: now.offsetLeft - edge, behavior: 'instant' });   // the names change their width with the language and the font
 });
 function reveal(panel) { if (panel?.hidden) for (const p of panels) p.hidden = p !== panel; }
 function mark(id) {
