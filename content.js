@@ -1,9 +1,9 @@
 // Texts, projects, photos and concerts live in data/*.json and are edited at https://app.pagescms.org (forms: .pages.yml).
-// This file loads them, turns every text into [English, Dutch, Russian] and starts common.js and the script of the page.
+// This file loads them, turns every text into [English, Dutch, Russian] and starts the scripts of the page.
 
 // Page colours: [deep, near the surface]
 const FILL = {
-  top: ['#000', '#000'], photography: ['#fff', '#fff'], concerts: ['#000', '#000'],
+  top: ['#000', '#000'], photography: ['#000', '#000'],
   contact: ['#bfc3bc', '#bfc3bc'], tide: ['#000', '#000'],
 };
 
@@ -11,7 +11,6 @@ const FILL = {
 // [letter, distance from its left edge in font sizes, minus = from its right edge]
 const HANG = { 'pride-hang': { width: 1076, hands: [[110, 238], [899, 222]], hold: [[1, .2], [3, -.37]] } };
 
-const PAGE = document.currentScript.dataset.page;
 let T, ABOUT, PROJECTS, GENRES, SERIES, ACTS, REPORTS;
 {
   const get = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(`${name}: ${r.status}`)));
@@ -35,6 +34,6 @@ let T, ABOUT, PROJECTS, GENRES, SERIES, ACTS, REPORTS;
     SERIES = photos.filter(g => shots(g).length).map(g => ({ id: g.id, screen: g.screen || Infinity, photos: shots(g).map(look) })).sort((a, b) => a.screen - b.screen || 0);
     const album = a => [a.name, a.latin || '', (a.date || '').split('-').reverse().join('.'), a.link || '', shots(a).map(look)];
     ACTS = concerts.map(album); REPORTS = reportage.map(album);
-    for (const src of ['common.js?v=27', PAGE]) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
+    for (const src of ['common.js?v=28', 'gallery.js?v=28', 'app.js?v=28']) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
   });
 }

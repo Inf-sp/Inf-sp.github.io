@@ -1,4 +1,4 @@
-// What the main page (app.js) and the gallery (gallery.js) share: language, menu, the place on the page.
+// What the gallery (gallery.js) and the rest of the page (app.js) share: language, menu, the place on the page.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -12,7 +12,9 @@ try { L = +(localStorage.getItem('lang') ?? LANGS.indexOf(navigator.language.sli
 if (!LANGS[L]) L = 0;
 const tag = (url, cls, inner, style) => url ? `<a class="${cls}" href="${esc(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''} draggable="false" style="${style}">${inner}</a>` : `<span class="${cls}" style="${style}">${inner}</span>`;
 
-let words, measure;   // each page fills in its own
+const onWords = [], onMeasure = [];   // gallery.js and app.js add their own
+const measure = () => onMeasure.forEach(run => run()), words = () => { onWords.forEach(run => run()); measure(); };
+let theme = () => false;   // shows a theme of the gallery, comes from gallery.js
 function translate() {
   document.documentElement.lang = LANGS[L];
   $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][L]);

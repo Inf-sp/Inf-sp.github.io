@@ -20,9 +20,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&family=Unbounded:wght@200..900&display=swap">
-<link rel="stylesheet" href="style.css?v=27">
-<link rel="preload" href="common.js?v=27" as="script">
-<link rel="preload" href="app.js?v=27" as="script">
+<link rel="stylesheet" href="style.css?v=28">
+<link rel="preload" href="common.js?v=28" as="script">
+<link rel="preload" href="gallery.js?v=28" as="script">
+<link rel="preload" href="app.js?v=28" as="script">
 </head>
 <body>
 <a class="skip" href="#work" data-t="skip">Skip to work</a>
@@ -34,7 +35,7 @@
   <div class="tools">
     <nav class="plate" aria-label="Main">
       <a href="#work" data-t="work">Work</a>
-      <a href="photography.html" data-t="photography">Photography</a>
+      <a href="#photography" data-t="photography">Photography</a>
       <a href="#about" data-t="about">About</a>
       <a href="#contact" data-t="contact">Contact</a>
     </nav>
@@ -49,7 +50,7 @@
 <div id="sheet" popover>
   <button class="plate" type="button" popovertarget="sheet" popovertargetaction="hide" data-t="close">Close</button>
   <a href="#work" data-t="work">Work</a>
-  <a href="photography.html" data-t="photography">Photography</a>
+  <a href="#photography" data-t="photography">Photography</a>
   <a href="#about" data-t="about">About</a>
   <a href="#contact" data-t="contact">Contact</a>
 </div>
@@ -65,11 +66,8 @@
   <div id="work"></div>
 
   <section id="photography">
-    <div class="pin">
-      <h2 data-t="photography">Photography</h2>
-      <div class="lead"><p data-t="genres"></p><a class="btn" href="photography.html" data-t="gallery">Open the gallery</a></div>
-      <ul id="plates"></ul>
-    </div>
+    <h2 class="sr" data-t="photography">Photography</h2>
+    <div id="series" class="gallery"></div>
   </section>
 
   <div id="self">
@@ -92,6 +90,8 @@
 
 <dialog id="case" aria-labelledby="ct"><div id="cbody"></div></dialog>
 
-<script src="content.js?v=27" data-page="app.js?v=27"></script>
+<div id="credit" popover="manual" role="status"></div>
+
+<script src="content.js?v=28"></script>
 </body>
 </html>

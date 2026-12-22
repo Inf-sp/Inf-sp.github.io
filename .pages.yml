@@ -160,7 +160,6 @@ content:
         fields:
           - { name: intro, label: 'Первый экран', component: story }
           - { name: looking, label: 'Контакты: что ищу', component: story }
-          - { name: genres, label: 'Под заголовком «Фотография»', component: words }
           - { name: concerts, label: 'Над списком концертов', component: words }
           - { name: reportage, label: 'Над списком репортажей', component: words }
           - { name: portrait, label: 'Описание портрета', component: words }
@@ -178,7 +177,6 @@ content:
           - { name: about, label: 'Обо мне', component: words }
           - { name: contact, label: 'Контакты', component: words }
           - { name: open, label: 'Смотреть проект', component: words }
-          - { name: gallery, label: 'Открыть галерею', component: words }
           - { name: close, label: 'Закрыть', component: words }
           - { name: role, label: 'Роль', component: words }
           - { name: tools, label: 'Инструменты', component: words }

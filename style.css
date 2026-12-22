@@ -56,67 +56,53 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid currentColor;background:none;font-weight:600;text-decoration:none}
 .btn:hover{background:#000;border-color:#000;color:#fff}
 
-/* photography: plates float on black, the line-up sits under the surface */
 #photography{position:relative}
-#photography h2{position:absolute;left:var(--g);top:calc(var(--g) + 82px);width:max-content;font-family:var(--alt,var(--display));font-weight:800;font-stretch:112%;line-height:.9;letter-spacing:-.04em;white-space:nowrap}
-.lead{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;position:absolute;left:var(--g);font-size:clamp(20px,1.9vw,28px);line-height:1.3;font-weight:600;max-width:calc(100% - 2*var(--g))}
-/* a floating plate never covers the button */
-.lead{z-index:2;pointer-events:none}
-.lead .btn{pointer-events:auto;background:#000;border-color:#000;color:#fff;font-size:17px}
-.lead .btn:hover{background:#fff;color:#000}
-#plates{list-style:none;margin:0;padding:0}
-#plates li{position:absolute;left:0;top:0;background:var(--c);color:#000;font:800 calc(clamp(30px,4.3vw,78px)*var(--z,1))/1 var(--alt,var(--display));letter-spacing:-.035em;white-space:nowrap;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;will-change:transform}
-:lang(ru) #plates li{font-size:calc(clamp(25px,3.5vw,64px)*var(--z,1))}
-#plates li:active{cursor:grabbing}
-#plates li>*{display:block;padding:.42em .5em .46em;text-decoration:none;-webkit-user-drag:none}
 /* a screen of photos: one row of narrow strips as high as the window; --now = proportion of the open photo, --k = its number.
    The open photo is always as high as the window, a very wide one gives up some of its sides. The more photos, the narrower the strips; a row that is still too long slides */
 .gallery{--t:clamp(50px,4.3vw,84px);display:grid}
 .gallery>*{grid-area:1/1}
+.panel[hidden]{display:none}
 .series{--now:.75;--h:100svh;--most:86vw;--gap:clamp(4px,72px/var(--n),8px);--part:20px;--thin:16px;--room:calc(100vw - var(--parts)*var(--part));
   --open:min(var(--h)*var(--now),var(--most));--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.3);
-  --slide:calc(var(--k,0)/var(--gaps)*min(0px,var(--room) - var(--open) - var(--gaps)*(var(--strip) + var(--gap))));
-  --run:0px;position:relative;height:calc(100svh + var(--run))}
-/* where the first strip of a genre opens: links and tabs lead here */
-.spot{position:absolute;top:calc(var(--at)*var(--run)/var(--n) + min(var(--at)*1px,var(--run)))}
-.fan{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:safe center;gap:var(--gap);overflow:clip}
+  --slide:calc(var(--k,0)/var(--gaps)*min(0px,var(--room) - var(--open) - var(--gaps)*(var(--strip) + var(--gap))));}
+.fan{height:100svh;box-sizing:border-box;touch-action:pan-y;display:flex;align-items:center;justify-content:safe center;gap:var(--gap);overflow:clip}
 .leaf{--r:.75;flex:none;width:var(--strip);height:var(--h);padding:0;border:0;background:#111;container-type:size;cursor:pointer;translate:var(--slide) 0;transition:width .7s cubic-bezier(.6,0,.15,1),height .7s cubic-bezier(.6,0,.15,1),translate .7s cubic-bezier(.6,0,.15,1)}
 .leaf[aria-expanded=true]{width:min(var(--h)*var(--r),var(--most));cursor:default}
 .leaf.next{margin-left:var(--part)}
+/* a new theme: its strips rise one after another */
+.panel>.series .leaf{--from:100% 0 0;animation:rise .55s cubic-bezier(.2,.7,.1,1) calc(var(--i)*16ms) backwards}
+@keyframes rise{from{clip-path:inset(var(--from))}to{clip-path:inset(0)}}
 .leaf img{--w:calc(100cqh*var(--r));display:block;width:100%;height:100%;object-fit:cover;object-position:clamp(100cqw - var(--w),50cqw - var(--x)*var(--w),0px) 0}
 /* shown instead of the menu that saves a photo: who made it */
 .leaf img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #credit{position:fixed;inset:auto;margin:0;border:0;box-sizing:border-box;width:max-content;max-width:min(360px,calc(100vw - 2*var(--g)));padding:16px 20px 18px;background:var(--c);color:#000;font-size:16px;line-height:1.4;pointer-events:none;rotate:-3deg;animation:shake .45s}
 #credit b{display:block;margin-bottom:6px;font:800 21px/1.1 var(--display);letter-spacing:-.035em;white-space:nowrap}
 .leaf:focus-visible{outline-offset:-6px;box-shadow:none}
-/* the genres stay at the bottom of the window while their photos pass */
+/* the themes stay at the bottom of the window */
 .over{z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g) 0;pointer-events:none}
-/* 14px above and below: room for the corners of a tilted tab */
-.tabs{position:sticky;bottom:calc(var(--g) - 14px);margin:-14px 0;display:flex;align-items:center;justify-content:safe center;gap:8px;height:calc(var(--t) + 28px);box-sizing:border-box;flex:none;padding:0 var(--g);overflow:auto hidden;scrollbar-width:none}
+.tabs{position:sticky;bottom:var(--g);display:flex;align-items:center;justify-content:safe center;gap:8px;height:var(--t);box-sizing:border-box;flex:none;padding:0 var(--g);overflow:auto hidden;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs>*{flex:none;display:flex;align-items:center;height:max(26px,calc(var(--t) - 12px));padding:0 .5em;background:#fff;color:#000;font:800 calc(var(--t)*.5)/1 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none;pointer-events:auto;transition:rotate .4s cubic-bezier(.3,1.8,.5,1)}
-.tabs a[aria-current=true],.tabs a:hover{background:var(--c)}
-.tabs a[aria-current=true]{rotate:-3deg}
-/* concerts and shows: a screen each */
-.lineup{position:relative;color:#fff;box-sizing:border-box;min-height:100svh;padding:clamp(80px,9vw,150px) var(--g)}
-#reportage{padding-bottom:clamp(120px,13vw,220px)}
-.lineup h2{margin:0;font-size:clamp(20px,1.9vw,28px);font-weight:600;padding-bottom:clamp(28px,3.4vw,56px)}
-.year{display:grid;grid-template-columns:clamp(90px,13vw,210px) minmax(0,1fr);padding-block:clamp(18px,2vw,32px)}
+.tabs>*{flex:none;display:flex;align-items:center;height:max(26px,calc(var(--t) - 12px));padding:0 .5em;background:#fff;color:#000;font:800 calc(var(--t)*.5)/1 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none;pointer-events:auto}
+.tabs a[aria-current=true],.tabs a:hover{background:#000;color:#fff;box-shadow:inset 0 0 0 4px #fff}
+/* concerts and shows: names instead of strips */
+.lineup{position:relative;color:#fff;box-sizing:border-box;min-height:100svh;padding:clamp(96px,8vw,136px) var(--g) calc(var(--t) + 2*var(--g))}
+.lineup h3{margin:0;font-size:clamp(20px,1.9vw,28px);font-weight:600;padding-bottom:clamp(16px,2vw,36px)}
+.year{display:grid;grid-template-columns:clamp(90px,13vw,210px) minmax(0,1fr);padding-block:clamp(10px,1.1vw,20px)}
 .year h4{margin:0;font-size:clamp(20px,1.9vw,28px);line-height:1;font-weight:600;padding-top:.5em}
-.year ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.06em .55em;font:800 clamp(26px,3.3vw,62px)/1.16 var(--alt,var(--display));font-stretch:100%;letter-spacing:-.035em}
-:lang(ru) .year ul{font-size:clamp(22px,2.7vw,50px)}
+.year ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.06em .55em;font:800 clamp(26px,min(3.3vw,5.2svh),62px)/1.16 var(--alt,var(--display));font-stretch:100%;letter-spacing:-.035em}
+:lang(ru) .year ul{font-size:clamp(22px,min(2.7vw,4.4svh),50px)}
 .act{display:inline-flex;align-items:flex-start;gap:.14em;text-decoration:none;transform-origin:50% 60%}
 .act time{flex:none;white-space:nowrap;font:500 15px/1 var(--body);letter-spacing:0;padding-top:.75em;opacity:.75}
 @media(hover:hover){.act:hover{color:var(--c);animation:shake .45s}.act:hover time{opacity:1}}
 /* these names open photos on the site */
-button.act{padding:0;border:0;background:none;color:var(--c);letter-spacing:inherit;text-align:left}
+button.act{padding:0;border:0;background:none;color:inherit;letter-spacing:inherit;text-align:left}
 .act:focus-visible{outline-offset:4px}
-.act[aria-expanded=true]{color:#000;background:var(--c);box-shadow:0 0 0 .14em var(--c);rotate:-2deg}
+.act[aria-expanded=true]{color:var(--c)}
 /* the photos of one concert unroll under its name: a low row, because the files are small */
 .album{grid-column:1/-1;container-type:inline-size;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.6,0,.15,1)}
 .album.on{grid-template-rows:1fr}
 .album .series{--h:clamp(220px,40svh,420px);--room:100cqw;--most:70cqw;--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.6);height:auto;min-height:0;overflow:hidden}
-.album .fan{position:static;height:var(--h);margin-top:clamp(18px,2vw,34px);justify-content:flex-start}
+.album .fan{height:var(--h);margin-top:clamp(18px,2vw,34px);justify-content:flex-start}
 @keyframes shake{15%{transform:rotate(-2.5deg) translateX(-4px)}30%{transform:rotate(2deg) translateX(5px)}45%{transform:rotate(-1.6deg) translateX(-4px)}60%{transform:rotate(1.2deg) translateX(3px)}80%{transform:rotate(-.6deg)}}
 /* justified rows: each picture grows by its own proportion, so nothing is cropped */
 .rows{display:flex;flex-wrap:wrap;gap:12px}
@@ -154,11 +140,6 @@ dialog::backdrop{background:none}
 .ctop{position:sticky;top:var(--g);z-index:2;display:flex;justify-content:flex-end}
 .ctop .btn{background:#fff;color:#000;border-color:#fff}
 .ctop .btn:hover{background:#000;color:#fff;border-color:#000}
-.exit{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--g) calc(var(--g) + 40px);color:#fff}
-.exit .btn:hover{background:#fff;border-color:#fff;color:#000}
-/* the gallery stops at whole screens */
-@media(hover:hover) and (min-width:801px){.photos.ready{scroll-snap-type:y proximity}.photos .gallery .series,.lineup{scroll-snap-align:start}.photos.ready:has(.album){scroll-snap-type:none}}
-header nav a[aria-current]{background:#000;color:#fff;box-shadow:inset 0 0 0 4px #fff}
 .chead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(28px,5vw,96px);padding:8px 0 clamp(36px,5vw,72px)}
 .chead h2{grid-column:1/-1;font:800 clamp(44px,10vw,180px)/.9 var(--display);font-stretch:115%;letter-spacing:-.035em;margin-bottom:20px;overflow-wrap:break-word}
 .chead p{font-size:clamp(19px,1.7vw,25px);line-height:1.4;max-width:44ch}
@@ -172,18 +153,19 @@ header nav a[aria-current]{background:#000;color:#fff;box-shadow:inset 0 0 0 4px
   .gap{width:.5em}
   .project .cap{width:auto;right:var(--g)}
   .project p{margin-bottom:14px}
-  .project h2,#photography h2{top:calc(var(--g) + 74px)}
+  .project h2{top:calc(var(--g) + 74px)}
   .pride-hang h2 span{display:block;width:max-content}
   .project:not(.pride-hang) .work{height:min(50svh,92vw);right:50%;translate:50% 0;bottom:190px}
   .project.dm .work{height:min(56svh,102vw)}
-  .series{--run:min(var(--n)*8svh,120svh);--h:min(100vw,60svh);--part:10px;--thin:clamp(44px,340px/var(--n),56px);--room:calc(100svh - var(--parts)*var(--part));--open:min(var(--h)/var(--now),92svh);--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.4)}
-  .fan{flex-direction:column}
+  .series{--h:min(100vw,60svh);--part:10px;--thin:clamp(44px,340px/var(--n),56px);--room:calc(100svh - var(--parts)*var(--part) - var(--t) - 1.5*var(--g));--open:min(var(--h)/var(--now),92svh);--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.4)}
+  .fan{flex-direction:column;padding-bottom:calc(var(--t) + 1.5*var(--g))}
+  .panel>.series .leaf{--from:0 100% 0 0}
   .leaf{width:var(--h);height:var(--strip);translate:0 var(--slide)}
   .leaf[aria-expanded=true]{width:var(--h);height:min(var(--h)/var(--r),92svh)}
   .leaf.next{margin:var(--part) 0 0}
   .leaf img{--w:calc(100cqw/var(--r));object-position:0 clamp(100cqh - var(--w),50cqh - var(--y)*var(--w),0px)}
   .album .series{--h:100cqw;--open:min(var(--h)/var(--now),62svh);--strip:40px;--slide:0px}
-  .album .fan{height:auto}
+  .album .fan{height:auto;padding:0}
   .album .leaf[aria-expanded=true]{height:min(var(--h)/var(--r),62svh)}
   .year{grid-template-columns:minmax(0,1fr)}
   .year h4{padding:0 0 12px;opacity:.75}
@@ -194,4 +176,4 @@ header nav a[aria-current]{background:#000;color:#fff;box-shadow:inset 0 0 0 4px
   #me{position:static;margin-top:calc(var(--foot) - var(--ph))}
   .chead{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.series{height:auto}.spot{top:0}.fan{position:relative}.leaf,.album{transition:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}
+@media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.leaf,.album{transition:none}.panel>.series .leaf{animation:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}

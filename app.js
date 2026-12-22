@@ -1,6 +1,4 @@
 {
-const GALLERY = 'photography.html';
-if (GENRES.some(g => g.url && g.url === location.hash)) location.replace(GALLERY + location.hash);   // the genres used to live on this page
 const pics = a => `<div class="rows">${a.map(([src, alt]) => `<figure style="--r:1.4"><img src="${esc(src)}" alt="${esc(say(alt))}"></figure>`).join('')}</div>`;
 
 $('#work').innerHTML = PROJECTS.map((p, i) => `
@@ -14,7 +12,7 @@ const bar = $('#bar'), me = $('#me');
 
 $('#about').innerHTML = ABOUT.map(b => `<div class="row"><h2></h2><p></p><p class="kit">${esc(b.kit)}</p></div>`).join('');
 
-words = () => {
+onWords.push(() => {
   $$('.project').forEach((a, i) => { const p = PROJECTS[i]; $('p', a).textContent = p.line[L]; $('.btn', a).textContent = T.open[L]; $('.work', a).alt = p.alt[L]; });
   $$('.row').forEach((e, i) => {
     const b = ABOUT[i], h = $('h2', e); h.setAttribute('aria-label', b.line[L]);
@@ -22,10 +20,8 @@ words = () => {
     $('p', e).textContent = b.text[L];
   });
   $('#about').setAttribute('aria-label', T.about[L]);
-  $('#plates').innerHTML = GENRES.map(g => `<li style="--c:${g.color}">${tag(g.url[0] === '#' ? GALLERY + g.url : g.url, 'genre', esc(g.name[L]), '')}</li>`).join('');
   bar.setAttribute('aria-label', T.bar[L]);
-  measure();
-};
+});
 const box = $('#case');   // the window of one project
 function raise() {
   document.documentElement.style.overflow = 'hidden';
@@ -55,8 +51,8 @@ $('#copy').onclick = async e => {
 
 /* ---------- layout ---------- */
 const cv = $('#stage'), ctx = cv.getContext('2d', { alpha: false });
-let W = 0, H = 0, dpr = 1, edge = 16, marks = [], areas = [], works = [], plates = [], sea = 0, shore = 0, lift = 0, end0 = 0, headroom = 0, lines = [], hang = null;
-measure = () => {
+let W = 0, H = 0, dpr = 1, edge = 16, marks = [], areas = [], works = [], lift = 0, end0 = 0, headroom = 0, lines = [], hang = null;
+onMeasure.push(() => {
   W = document.documentElement.clientWidth; H = innerHeight; edge = $('header').getBoundingClientRect().left;
   const inner = W - 2 * edge, narrow = W <= 800 || W <= H, top = e => e.getBoundingClientRect().top + scrollY;
   marks = $$('.mark').map(m => {   // as wide as the page, but never into the text above it
@@ -69,14 +65,10 @@ measure = () => {
     const r = $('.gap', m).getBoundingClientRect();
     return { m, x: r.left + r.width * .06, w: r.width * .88, h: size * .115, base: r.bottom + scrollY, roof: note.offsetTop + note.offsetHeight + size * .06 + 24 };
   });
-  $$('.project h2, #photography h2').forEach(h => {
+  $$('.project h2').forEach(h => {
     h.style.fontSize = '100px';
-    h.style.fontSize = Math.min(100 * inner / h.scrollWidth, H * (narrow ? .16 : h.closest('.project') ? .42 : .3)) + 'px';
+    h.style.fontSize = Math.min(100 * inner / h.scrollWidth, H * (narrow ? .16 : .42)) + 'px';
   });
-  const pin = $('#photography .pin'), title = $('h2', pin);
-  $('.lead').style.top = title.offsetTop + title.offsetHeight + 20 + 'px';
-  sea = top(pin); shore = pin.offsetHeight * (narrow ? .6 : .66);
-  dock(inner, $('.lead').offsetTop + $('.lead').offsetHeight, pin.offsetHeight);
   // about: every line fills the column; the portrait stands at the bottom of the window, on a phone above the address
   const col = narrow ? inner : W * .57;
   lines = $$('.row h2').map(h => {
@@ -93,14 +85,13 @@ measure = () => {
   marks[1].roof = Math.max(marks[1].roof, narrow ? foot - ph * .38 + lift : edge + 70 + ph * .78);
   hook();
   areas = [{ top: -1e6, fill: FILL.top }, ...$$('.project').map((e, i) => ({ top: top(e), fill: PROJECTS[i].fill })),
-    { top: sea, fill: FILL.photography }, { top: sea + shore, fill: FILL.concerts },
-    { top: top($('#about')), fill: FILL.contact }];
+    { top: top($('#photography')), fill: FILL.photography }, { top: top($('#about')), fill: FILL.contact }];
   areas.push({ top: 1e9, fill: FILL.tide });   // the surface under the address
   works = $$('.work').filter(e => e !== hang?.e).map(e => ({ e, mid: top(e.closest('.pin')) + H / 2 }));
   dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(cv.clientHeight * dpr); cv.style.width = W + 'px';
   kick();
-};
+});
 
 /* ---------- the surface: a row of springs that the underscore floats on ---------- */
 const N = 90, h = new Float32Array(N), v = new Float32Array(N);
@@ -170,96 +161,6 @@ function letters(y) {
   });
 }
 
-/* ---------- genre plates: they float, bump into each other, and can be thrown ---------- */
-let grip = null, dropped = false, beat = 0;
-function dock(inner, roof, floor) {   // a place for each plate along the shore; what does not fit goes one row deeper
-  const box = $('#plates'), els = $$('li', box), fresh = plates.length !== els.length || plates[0]?.e !== els[0];
-  let list, rows, h, low, step;
-  for (let z = 1; z > .5; z -= .06) {   // in a low window the plates get smaller until the rows stop touching
-    box.style.setProperty('--z', z); rows = []; h = els[0].offsetHeight; low = floor - h * .95;
-    list = els.map((e, i) => { const w = e.offsetWidth; let k = rows.findIndex(r => r + w + 10 <= inner); if (k < 0) k = rows.push(0) - 1; rows[k] += w + 10; return { e, w, h, row: k, x: i }; });
-    step = Math.min(h * 1.65, (low - roof - h) / Math.max(1, rows.length - 1));
-    if (step >= h * 1.3) break;
-  }
-  shore = Math.min(shore, low - (rows.length - 1) * step);
-  for (const p of list) p.deep = p.row * step - h * .1;
-  berth(list, inner);
-  plates = list.map((p, i) => Object.assign(p, !fresh || plates[i] ? { x: p.home, y: plates[i].y, vx: 0, vy: 0, a: 0, va: 0, wet: plates[i].wet } : { x: p.home, y: shore + p.deep, vx: 0, vy: 0, a: 0, va: 0, wet: true }));
-}
-function berth(list, inner = W - 2 * edge) {   // whoever ends up further left gets the place on the left
-  for (const k of new Set(list.map(p => p.row))) {
-    const row = list.filter(p => p.row === k).sort((a, b) => a.x - b.x), gap = (inner - row.reduce((a, p) => a + p.w, 0)) / (row.length + 1);
-    let x = edge;
-    for (const p of row) { x += gap; p.home = x + p.w / 2; x += p.w; }
-  }
-}
-const SEED = (PROJECTS.length + 2) * 1.7;   // the fill of the concerts, plates must ride the same wave
-function floatPlates(dt, y) {
-  const off = sea - y;
-  if (off > H || off < -H) return;
-  if (calm.matches) { for (const p of plates) { p.x = p.home; p.y = shore + p.deep; p.a = 0; place(p); } return; }
-  if (!dropped && off < H * .55) { dropped = true; plates.forEach((p, i) => { p.y = -p.h * (1 + i * 1.4); p.a = (i % 2 ? 1 : -1) * .35; p.wet = false; }); }
-  if (!dropped) { for (const p of plates) { p.y = -p.h * 2; place(p); } return; }
-  if (now > beat) {   // the bass: every now and then something kicks a plate from below
-    beat = now + .35 + Math.random() * .7;
-    const p = plates[Math.random() * plates.length | 0];
-    if (p !== grip?.p && p.wet) { p.vy -= 150; p.va += (Math.random() < .5 ? -1 : 1) * (2 + Math.random() * 3) * Math.min(1, (W < 800 ? 1.8 : 3) * p.h / p.w); push(p.x, 230, 4); }
-  }
-  berth(plates);
-  const s = dt / 2;
-  for (let n = 0; n < 2; n++) {
-    for (const p of plates) {
-      if (grip?.p === p && grip.moved) continue;
-      const ride = 1 / (1 + p.row * .7), tilt = Math.atan2(wave(p.x + p.w / 2, SEED) - wave(p.x - p.w / 2, SEED), p.w);   // the deeper, the calmer
-      const want = shore + wave(p.x, SEED) * ride + p.deep, slope = clamp(tilt * ride, -.4, .4);
-      if (p.y < want - p.h * .55) { p.vy += H * 3.2 * s; p.wet = false; }
-      else {
-        if (!p.wet) { p.wet = true; push(p.x, clamp(p.vy, 0, 1500) * .3, 6); }
-        p.vy += ((want - p.y) * 70 - p.vy * 5.5) * s;
-        p.va += ((slope * .9 - p.a) * 90 - p.va * 5) * s;
-      }
-      p.vx += ((p.home - p.x) * 5 - p.vx * 2.2) * s;
-      p.x += p.vx * s; p.y += p.vy * s; p.a += p.va * s;
-      const side = p.w / 2 + 4;
-      if (p.x < side || p.x > W - side) { p.x = clamp(p.x, side, W - side); p.vx *= -.6; }
-    }
-    for (let i = 0; i < plates.length; i++) for (let j = i + 1; j < plates.length; j++) {
-      const a = plates[i], b = plates[j], dx = b.x - a.x, lap = (a.w + b.w) / 2 + 8 - Math.abs(dx);
-      if (lap <= 0 || Math.abs(a.y - b.y) > (a.h + b.h) * .42) continue;
-      const d = dx < 0 ? -1 : 1, fa = grip?.p === a ? 0 : grip?.p === b ? 1 : .5, hit = (a.vx - b.vx) * d;
-      a.x -= d * lap * fa * .5; b.x += d * lap * (1 - fa) * .5;
-      if (hit > 0) { a.vx -= d * hit * fa * 1.5; b.vx += d * hit * (1 - fa) * 1.5; a.va -= hit * .004; b.va += hit * .004; }
-    }
-  }
-  for (const p of plates) place(p);
-}
-const place = p => p.e.style.transform = `translate(${(p.x - p.w / 2).toFixed(1)}px,${(p.y - p.h / 2).toFixed(1)}px) rotate(${p.a.toFixed(4)}rad)`;
-$('#plates').addEventListener('pointerdown', e => {
-  const p = plates.find(p => p.e.contains(e.target)); if (!p || e.button || calm.matches) return;
-  grip = { p, id: e.pointerId, x: e.clientX, y: e.clientY, dx: p.x - e.clientX, dy: p.y - e.clientY, t: e.timeStamp, moved: false };
-});
-addEventListener('pointermove', e => {
-  if (grip?.id !== e.pointerId) return;
-  if (!grip.moved && Math.hypot(e.clientX - grip.x, e.clientY - grip.y) < 6) return;
-  const p = grip.p, dt = Math.max(.004, (e.timeStamp - grip.t) / 1000), x = e.clientX + grip.dx, y = clamp(e.clientY + grip.dy, p.h / 2, shore + Math.max(...plates.map(q => q.deep)) + p.h * .6);
-  if (grip.moved) { p.vx = p.vx * .6 + .4 * (x - p.x) / dt; p.vy = p.vy * .6 + .4 * (y - p.y) / dt; }
-  if (Math.abs(y - shore) < p.h) push(x, clamp(y - p.y, -40, 40) * 9, 5);
-  p.a = clamp(p.vx * .0002, -.35, .35); p.x = x; p.y = y; grip.t = e.timeStamp; grip.moved = true; kick();
-});
-const drop = e => {
-  if (grip?.id !== e.pointerId) return;
-  const { p, moved } = grip;
-  if (moved) { p.vx = clamp(p.vx, -2600, 2600); p.vy = clamp(p.vy, -1900, 1900); p.wet = p.y > shore - p.h * .5; p.e.dataset.thrown = 1; setTimeout(() => delete p.e.dataset.thrown); }
-  grip = null; kick();
-};
-addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
-$('#plates').addEventListener('click', e => {
-  const li = e.target.closest('li'), p = plates.find(p => p.e === li); if (!p) return;
-  if (li.dataset.thrown) return e.preventDefault();
-  if (calm.matches) return;
-  p.vy = -H * 1.15; p.va = (Math.random() < .5 ? -1 : 1) * 5; push(p.x, 520, 5); kick();
-});
-
 let line = -1, held = null, mouse = null, mouseX = 0, begun = 0, running = false, last = 0, seenY = scrollY;
 addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
@@ -282,8 +183,6 @@ function frame(ms) {
   const y = scrollY, moved = clamp(y - seenY, -120, 120); seenY = y;
   if (moved && !calm.matches) { push(W * (.5 + .45 * Math.sin(now * 2.3)), -moved * 3.2, 11); }
   if (!calm.matches) swell(dt);
-
-  floatPlates(dt, y);
 
   // the level follows the pointer on the first and last screen
   const lastTop = end0, end = y > lastTop - H * .6, m = marks[end ? 1 : 0], shift = end ? lastTop - y : -y;
@@ -340,7 +239,8 @@ function frame(ms) {
 function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
 translate();
-arrive(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
+const go = () => { const id = location.hash.slice(1); (theme(id) ? $('#photography') : document.getElementById(id))?.scrollIntoView({ behavior: 'instant' }); };   // #nature opens the gallery on that theme
+theme(location.hash.slice(1)); arrive(go); addEventListener('hashchange', () => { if (theme(location.hash.slice(1))) go(); });
 new ResizeObserver(measure).observe($('main'));
 addEventListener('resize', measure); document.addEventListener('visibilitychange', kick);
 }

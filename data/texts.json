@@ -5,11 +5,6 @@
       "nl": "Ontwerper en fotograaf in Alkmaar. Huisstijlen, campagnes, interfaces en foto's.",
       "ru": "Дизайнер и фотограф из Алкмара, Нидерланды. Айдентика, кампании, интерфейсы и фото."
     },
-    "genres": {
-      "en": "Stages, landscapes, faces and products.",
-      "nl": "Podia, landschappen, gezichten en producten.",
-      "ru": "Сцена, пейзажи, лица и предметы."
-    },
     "concerts": {
       "en": "Concerts I photographed. Each name opens its photos.",
       "nl": "Concerten die ik fotografeerde. Elke naam opent de foto's.",
@@ -81,11 +76,6 @@
       "en": "See the project",
       "nl": "Bekijk het project",
       "ru": "Смотреть проект"
-    },
-    "gallery": {
-      "en": "Open the gallery",
-      "nl": "Open de galerij",
-      "ru": "Открыть галерею"
     },
     "close": {
       "en": "Close",
