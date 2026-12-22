@@ -69,7 +69,7 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 .fan{position:sticky;top:calc((100svh - var(--h))/2);height:var(--h);display:flex;overflow:clip}
 .leaf{flex:1 1 0;padding:0;border:0;background:#111;container-type:size;cursor:pointer;transition:flex-grow .8s cubic-bezier(.65,0,.15,1),flex-basis .8s cubic-bezier(.65,0,.15,1)}
 .leaf[aria-expanded=true]{flex:0 0 calc(var(--h)*var(--r));cursor:default}
-.leaf img{--w:calc(var(--h)*var(--r));width:100%;height:100%;object-fit:cover;object-position:clamp(100cqw - var(--w),50cqw - var(--x)*var(--w),0px) 0}
+.leaf img{--w:calc(var(--h)*var(--r));width:calc(100% + 1px);height:calc(100% + 1px);max-width:none;object-fit:cover;object-position:clamp(100cqw - var(--w),50cqw - var(--x)*var(--w),0px) 0}
 .leaf:focus-visible{outline-offset:-6px;box-shadow:none;z-index:1}
 .fan h3{position:absolute;left:var(--g);bottom:calc(var(--g) + 6px);margin:0;padding:.42em .5em .46em;background:var(--c);color:#000;font:800 clamp(30px,4.3vw,78px)/1 var(--alt,var(--display));letter-spacing:-.035em;rotate:-4deg;pointer-events:none}
 #concerts{position:relative;color:#fff;padding:clamp(80px,9vw,150px) var(--g) clamp(120px,13vw,220px);scroll-margin-top:90px}
