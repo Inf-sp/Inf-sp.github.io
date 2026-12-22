@@ -39,7 +39,8 @@ function lineup(list) {   // albums by year, newest first; the ones without a da
   }
   let n = 0;
   return [...years].map(([y, acts]) => `<section class="year"><h4>${y || T.undated[L]}</h4><ul>${acts.map(a => {
-    const inner = esc(called(a)) + when(a), style = `--c:${GENRES[n++ % GENRES.length].color}`;
+    const inner = esc(called(a)).replace(/-/g, '-\u2060') + when(a),   // no line break inside "90-x"
+      style = `--c:${GENRES[n++ % GENRES.length].color}`;
     return `<li>${a[4].length ? `<button class="act" type="button" data-act="${[...ACTS, ...REPORTS].indexOf(a)}" aria-expanded="false" style="${style}">${inner}</button>` : tag(a[3], 'act', inner, style)}</li>`;
   }).join('')}</ul></section>`).join('');
 }

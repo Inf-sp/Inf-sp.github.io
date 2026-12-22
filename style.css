@@ -174,7 +174,8 @@ dialog::backdrop{background:none}
   .year{grid-template-columns:minmax(0,1fr)}
   .year h4{padding:0 0 12px;opacity:.75}
   .year ul{line-height:1.04;row-gap:.3em}
-  .year .act time{padding-top:.5em}
+  .year .act{display:inline-block}   /* the date follows the last word of a name in two lines */
+  .year .act time{padding:0;margin-left:4px}
   .row p{font-size:18px}
   .stand{top:auto;height:100svh}
   #me{position:static;margin-top:calc(var(--foot) - var(--ph))}
