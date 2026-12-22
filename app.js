@@ -18,14 +18,19 @@ $('#work').innerHTML = PROJECTS.map((p, i) => `
     <div class="cap"><p></p><button class="btn" type="button" data-case="${i}"></button></div>
   </div></article>`).join('');
 
+// a series fills the window with four strips; the open strip shows its photo whole
+$('#series').innerHTML = SERIES.map(s => `
+  <article class="series"${s.id ? ` id="${s.id}"` : ''} style="--m:${Math.max(...s.photos.map(p => p[1]))}"><div class="fan">${s.photos.map(([file, r, x, y], i) => `
+    <button class="leaf" type="button" aria-expanded="${!i}" style="--r:${r};--x:${x};--y:${y}"><img src="img/${file}.webp" srcset="img/${file}-s.webp ${Math.round(1080 * Math.min(r, 1))}w, img/${file}.webp ${Math.round(2304 * Math.min(r, 1))}w" sizes="(max-width:800px),(max-aspect-ratio:1/1) 100vw, ${Math.round(r * 100)}vh" alt="" loading="lazy" decoding="async"></button>`).join('')}
+    <h3 style="--c:${GENRES[s.genre].color}"></h3></div></article>`).join('');
+
 $('#about').innerHTML = ABOUT.map(b => `<div class="row"><h2></h2><p></p><p class="kit">${b.kit}</p></div>`).join('');
 
 const bar = $('#bar'), box = $('#case'), me = $('#me');
 const tag = (url, cls, inner, style) => url ? `<a class="${cls}" href="${url}"${url[0] === '#' ? '' : ' target="_blank" rel="noopener"'} draggable="false" style="${style}">${inner}</a>` : `<span class="${cls}" style="${style}">${inner}</span>`;
-const stamp = (date, dash = '') => date.split('.').reverse().join(dash);   // 23.05.2026 is 20260523
 function lineup(list) {   // albums by year, newest first; the ones without a date close the list
-  const years = new Map();
-  for (const [name, latin, date, url] of [...list].sort((a, b) => stamp(b[2]).localeCompare(stamp(a[2])))) {
+  const years = new Map(), day0 = a => a[2].split('.').reverse().join('');
+  for (const [name, latin, date, url] of [...list].sort((a, b) => day0(b).localeCompare(day0(a)))) {
     const [d, m, y = ''] = date.split('.');
     if (!years.has(y)) years.set(y, []);
     years.get(y).push({ name: L < 2 && latin || name, url, iso: y && `${y}-${m}-${d}` });
@@ -47,6 +52,7 @@ function words() {
   });
   $('#about').setAttribute('aria-label', T.about[L]);
   $('#plates').innerHTML = GENRES.map(g => `<li style="--c:${g.color}">${tag(g.url, 'genre', g.name[L], '')}</li>`).join('');
+  $$('.series').forEach((e, i) => { const s = SERIES[i]; $('h3', e).textContent = GENRES[s.genre].name[L]; $$('img', e).forEach((m, k) => { m.alt = s.photos[k][4][L]; }); });
   $('#acts').innerHTML = lineup(ACTS); $('#reports').innerHTML = lineup(REPORTS);
   $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === L));
   bar.setAttribute('aria-label', T.bar[L]);
@@ -79,7 +85,7 @@ $('#copy').onclick = async e => {
 
 /* ---------- layout ---------- */
 const cv = $('#stage'), ctx = cv.getContext('2d', { alpha: false });
-let W = 0, H = 0, dpr = 1, edge = 16, marks = [], areas = [], works = [], plates = [], sea = 0, shore = 0, lift = 0, end0 = 0, headroom = 0, lines = [], hang = null;
+let W = 0, H = 0, dpr = 1, edge = 16, marks = [], areas = [], works = [], plates = [], sea = 0, shore = 0, lift = 0, end0 = 0, headroom = 0, lines = [], hang = null, fans = [];
 function measure() {
   W = document.documentElement.clientWidth; H = innerHeight; edge = $('header').getBoundingClientRect().left;
   const inner = W - 2 * edge, narrow = W <= 800 || W <= H, top = e => e.getBoundingClientRect().top + scrollY;
@@ -120,6 +126,7 @@ function measure() {
     { top: sea, fill: FILL.photography }, { top: sea + shore, fill: FILL.concerts },
     { top: top($('#about')), fill: FILL.contact }];
   areas.push({ top: 1e9, fill: FILL.tide });   // the surface under the address
+  fans = $$('.series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, step: -1 }));
   works = $$('.work').filter(e => e !== hang?.e).map(e => ({ e, mid: top(e.closest('.pin')) + H / 2 }));
   dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(cv.clientHeight * dpr); cv.style.width = W + 'px';
@@ -154,6 +161,22 @@ function pour(y, [deep, light], seed) {   // everything below y takes the colour
   for (let x = 0; x <= W + step; x += step) ctx.lineTo(x, y + wave(x, seed));
   ctx.lineTo(W + step, cv.clientHeight + 2); ctx.fill();
 }
+
+/* ---------- photo series: scrolling opens the four strips one by one, a pointer or a tap opens any of them ---------- */
+const show = leaf => $$('.leaf', leaf.parentNode).forEach(e => e.setAttribute('aria-expanded', e === leaf));
+function unfold(y) {
+  for (const f of fans) {
+    if (Math.abs(y - f.top) > f.run + H * 1.5) continue;
+    const step = clamp(Math.floor((y - f.top) / f.run * 4), 0, 3);
+    if (step !== f.step) { if (f.step >= 0 || step) show($$('.leaf', f.e)[step]); f.step = step; }
+  }
+}
+$('#series').addEventListener('pointermove', e => {   // only a hand on the mouse counts, not a strip that slides under a resting pointer
+  const leaf = e.target.closest('.leaf');
+  if (leaf && e.pointerType === 'mouse' && (e.movementX || e.movementY) && leaf.getAttribute('aria-expanded') !== 'true') show(leaf);
+});
+$('#series').addEventListener('click', e => { const leaf = e.target.closest('.leaf'); if (leaf) show(leaf); });
+$('#series').addEventListener('focusin', e => { if (e.target.matches('.leaf:focus-visible')) show(e.target); });
 
 /* ---------- the mascot hangs from the title by both hands and swings ---------- */
 function hook() {
@@ -301,13 +324,14 @@ addEventListener('scroll', () => { if (Math.abs(scrollY - seenY) > 2) held = nul
 
 function frame(ms) {
   running = false;
-  if (box.open || album.open || document.hidden) return;
+  if (box.open || document.hidden) return;
   const dt = clamp((ms - last) / 1000 || .016, .001, .04); last = ms; now = ms / 1000;
   const y = scrollY, moved = clamp(y - seenY, -120, 120); seenY = y;
   if (moved && !calm.matches) { push(W * (.5 + .45 * Math.sin(now * 2.3)), -moved * 3.2, 11); }
   if (!calm.matches) swell(dt);
 
   floatPlates(dt, y);
+  unfold(y);
 
   // the level follows the pointer on the first and last screen
   const lastTop = end0, end = y > lastTop - H * .6, m = marks[end ? 1 : 0], shift = end ? lastTop - y : -y;
@@ -363,128 +387,7 @@ function frame(ms) {
 }
 function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
-/* ---------- albums: justified rows on white, one photo at a time on black ----------
-   the address holds the state: #/<album> and #/<album>/<photo>, so Back works and every photo has its own link */
-const PREVIEW = new URLSearchParams(location.search).has('gallery');   // the names open albums here only with ?gallery in the address
-const album = $('#album'), shot = $('#shot'), strip = $('#strip');
-const folder = url => url?.match(/folders\/([\w-]+)/)?.[1];
-const ALBUMS = [ACTS, REPORTS, GENRES.filter(g => folder(g.url)).map(g => [g.name, '', '', g.url])].flatMap(list => {
-  const byId = new Map();   // two evenings can share one folder
-  for (const [name, latin, date, url] of [...list].sort((a, b) => stamp(b[2]).localeCompare(stamp(a[2])))) {
-    const id = folder(url), a = byId.get(id);
-    if (a) a.dates.unshift(date); else byId.set(id, { id, url, name, latin, dates: date ? [date] : [] });
-  }
-  const all = [...byId.values()];
-  return all.map((a, i) => ({ ...a, next: all[(i + 1) % all.length] }));
-});
-const title = a => Array.isArray(a.name) ? a.name[L] : L < 2 && a.latin || a.name;
-const wide = a => /[а-яё]/i.test(title(a)) ? ' cyr' : '';   // Cyrillic has no condensed cut
-const photo = (id, size) => `https://lh3.googleusercontent.com/d/${id}=${size}-rw`;
-const thumb = id => photo(id, 'h' + (devicePixelRatio > 1.2 ? 480 : 300));
-let set = null, at = 0, resting = 0, folding = false;   // the open album, the photo on screen
-
-function go(hash) { history.pushState({ in: 1 }, '', hash); route(); }
-function away(hash = '') {   // one level up: back, or in place when the visitor came by a direct link
-  if (history.state?.in) return history.back();
-  history.replaceState(null, '', hash || location.pathname + location.search); route();
-}
-async function route() {
-  const [, id, n] = location.hash.match(/^#\/([\w-]{20,})(?:\/(\d+))?$/) || [], a = ALBUMS.find(x => x.id === id);
-  if (!a) { if (shot.open) shot.close(); if (album.open) album.close(); return; }
-  if (set?.a !== a) {
-    const mine = set = { a, list: null };
-    const day = new Intl.DateTimeFormat(L ? LANGS[L] : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-    album.innerHTML = `<div class="ctop"><button class="btn" type="button" id="leave">${T.close[L]}</button></div>
-      <div class="ahead"><h2 id="at" class="tall${wide(a)}">${title(a)}</h2>${a.dates.length ? `<p>${a.dates.map(d => day.format(new Date(stamp(d, '-'))).replace(' г.', '')).join(', ')}</p>` : ''}</div>
-      <div class="shots"></div>
-      <div class="afoot"><a class="more" href="#/${a.next.id}"><span>${T.next[L]}</span><b class="tall${wide(a.next)}">${title(a.next)}</b></a><a href="${a.url}" target="_blank" rel="noopener">${T.drive[L]}</a></div>`;
-    document.documentElement.style.overflow = 'hidden';
-    if (shot.open) shot.close();
-    if (!album.open) album.showModal();
-    album.scrollTop = 0; $('#leave').onclick = () => away();
-    try {
-      const r = await fetch(`albums/${id}.json`); if (!r.ok) throw r.status;
-      const list = await r.json(); if (set !== mine) return;
-      set.list = list;
-      $('.shots', album).innerHTML = list.map(([p, r], i) => `<a href="#/${id}/${i + 1}" style="--r:${r}"><img src="${thumb(p)}" alt="${T.photo[L]} ${i + 1}" loading="lazy" decoding="async"></a>`).join('');
-    } catch { if (set === mine) $('.shots', album).innerHTML = `<p>${T.lost[L]}</p>`; return; }
-  }
-  if (!set.list) return;
-  const i = n ? clamp(n - 1, 0, set.list.length - 1) : -1;
-  if (i < 0) { if (shot.open) fold(); } else if (!shot.open) unfold(i); else if (i !== at) slide(i, false);
-}
-
-function unfold(i) {
-  strip.innerHTML = set.list.map(([, r]) => `<figure style="--r:${r}"><img alt=""></figure>`).join('');
-  $$('.flip', shot).forEach(b => b.setAttribute('aria-label', T[b.dataset.d > 0 ? 'after' : 'prev'][L]));
-  shot.setAttribute('aria-label', title(set.a)); $('#back').textContent = T.close[L];
-  at = -1; shot.showModal(); slide(i, false); grow(1);
-}
-async function fold() {
-  if (folding) return; folding = true;
-  shot.classList.add('out'); await grow(-1); shot.classList.remove('out'); folding = false;
-  shot.close(); strip.innerHTML = ''; $$('.shots a', album)[at]?.focus({ preventScroll: true });
-}
-function slide(i, smooth = !calm.matches) {
-  strip.scrollTo({ left: i * strip.clientWidth, behavior: smooth ? 'smooth' : 'instant' });
-  if (!smooth) turned(i);
-}
-function turned(i) {
-  if (i === at || !set?.list?.[i]) return;
-  at = i; $('#count').textContent = `${i + 1} / ${set.list.length}`;
-  const need = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2), size = 's' + clamp(Math.ceil(need / 400) * 400, 800, 2400);
-  const all = $$('figure img', strip);
-  for (const j of [i, i + 1, i - 1, i + 2]) {   // the neighbours load before they are asked for
-    const m = all[j]; if (!m || m.src) continue;
-    const [p] = set.list[j];
-    m.style.backgroundImage = `url("${thumb(p)}")`; m.src = photo(p, size); m.alt = `${T.photo[L]} ${j + 1}`;
-  }
-  $$('.flip', shot).forEach(b => { b.hidden = !set.list[i + +b.dataset.d]; });
-  const hash = `#/${set.a.id}/${i + 1}`;
-  if (location.hash !== hash) history.replaceState(history.state, '', hash);
-}
-function grow(way) {   // the photo grows out of its place in the rows and returns there
-  const small = $$('.shots a', album)[at], big = $$('figure img', strip)[at];
-  if (way < 0) small?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-  if (calm.matches || !small || !big) return;
-  const s = small.getBoundingClientRect(), b = big.getBoundingClientRect();
-  const put = { transform: `translate(${s.left + s.width / 2 - b.left - b.width / 2}px,${s.top + s.height / 2 - b.top - b.height / 2}px) scale(${s.width / b.width})` };
-  const move = { duration: 340, easing: 'cubic-bezier(.3,0,.1,1)', fill: 'both' }, steps = a => way < 0 ? a.reverse() : a;
-  const all = [shot.animate(steps([{ backgroundColor: 'rgb(0 0 0/0)' }, { backgroundColor: '#000' }]), move), big.animate(steps([put, { transform: 'none' }]), move)];
-  const done = Promise.all(all.map(a => a.finished)).catch(() => {});
-  return way < 0 ? done : done.then(() => all.forEach(a => a.cancel()));
-}
-
-// a photo that is refused the first time is asked for once more at its other address
-function again({ target: m }) { const id = m.src?.match(/\/d\/([\w-]+)=/)?.[1]; if (id) setTimeout(() => { m.src = `https://drive.google.com/thumbnail?id=${id}&sz=w1600`; }, 700); }
-for (const e of [album, strip]) e.addEventListener('error', again, true);
-album.addEventListener('load', e => e.target.classList.add('in'), true);
-strip.addEventListener('scroll', () => { clearTimeout(resting); resting = setTimeout(() => { if (shot.open && !folding) turned(Math.round(strip.scrollLeft / strip.clientWidth)); }, 90); }, { passive: true });
-shot.addEventListener('click', e => {
-  const b = e.target.closest('.flip');
-  if (b) slide(clamp(at + +b.dataset.d, 0, set.list.length - 1));
-  else if (e.target.closest('#back')) away(`#/${set.a.id}`);
-});
-shot.addEventListener('keydown', e => {
-  const i = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: set.list.length - 1 }[e.key];
-  if (i === undefined) return;
-  e.preventDefault(); if (set.list[i]) slide(i, false);
-});
-shot.addEventListener('cancel', e => { e.preventDefault(); away(`#/${set.a.id}`); });
-album.addEventListener('cancel', e => { e.preventDefault(); away(); });
-album.addEventListener('close', () => { document.documentElement.style.overflow = ''; set = null; kick(); });
-document.addEventListener('click', e => {
-  const a = e.target.closest?.('a[href]');
-  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.parentNode.className === 'afoot' && a.target) return;
-  const href = a.getAttribute('href'), id = folder(href);
-  if (a.className === 'more') { e.preventDefault(); history.replaceState(history.state, '', href); route(); }
-  else if (href.startsWith('#/')) { e.preventDefault(); go(href); }
-  else if (PREVIEW && ALBUMS.some(x => x.id === id)) { e.preventDefault(); go(`#/${id}`); }
-});
-addEventListener('popstate', route);
-addEventListener('resize', () => { if (shot.open) strip.scrollTo({ left: at * strip.clientWidth, behavior: 'instant' }); });
-
-words(); measure(); route();
+words(); measure();
 document.fonts?.ready.then(measure);
 new ResizeObserver(measure).observe($('main'));
 addEventListener('resize', measure); document.addEventListener('visibilitychange', kick);

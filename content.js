@@ -26,12 +26,6 @@ const T = {
   copied: ['Address copied', 'Adres gekopieerd', 'Адрес скопирован'],
   undated: ['Also', 'En ook', 'И ещё'],
   portrait: ['Portrait of Dmitry in a grey T-shirt', 'Portret van Dmitry in een grijs T-shirt', 'Портрет Дмитрия в серой футболке'],
-  next: ['Next album', 'Volgend album', 'Следующий альбом'],
-  prev: ['Previous photo', 'Vorige foto', 'Предыдущее фото'],
-  after: ['Next photo', 'Volgende foto', 'Следующее фото'],
-  photo: ['Photo', 'Foto', 'Фото'],
-  drive: ['Open in Google Drive', 'Openen in Google Drive', 'Открыть в Google Диске'],
-  lost: ['The photos did not load.', 'De foto\'s zijn niet geladen.', 'Фото не загрузились.'],
   bar: ['Level of the colour', 'Hoogte van de kleur', 'Уровень заливки'],
 };
 
@@ -113,8 +107,23 @@ const GENRES = [
   { name: ['Cities', 'Steden', 'Города'], color: '#3fd0ff', url: 'https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd' },
   { name: ['Macro', 'Macro', 'Макро'], color: '#d6f24b', url: 'https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84' },
   { name: ['Courtyard wells', 'Lichthoven', 'Дворы-колодцы'], color: '#ffb3a0', url: 'https://drive.google.com/drive/folders/1RubsjbSZn17BZIxmhl2vPskO64yIO-QF' },
-  { name: ['Portrait', 'Portret', 'Портрет'], color: '#ffd000', url: '' },
+  { name: ['Portrait', 'Portret', 'Портрет'], color: '#ffd000', url: '#portrait' },
   { name: ['Product', 'Product', 'Предметка'], color: '#6b8bff', url: '' },
+];
+
+// Photo series: four pictures of one shoot. genre is the number of its plate in GENRES, the first series of a genre gets the id the plate links to.
+// photos: [file in img without .webp, width / height, where the face is from the left and from the top (0 to 1), alt]
+const SERIES = [
+  { genre: 7, id: 'portrait', photos: [
+    ['portrait-1-1', .75, .43, .40, ['Close-up of a woman with long red hair, one hand behind her head', 'Close-up van een vrouw met lang rood haar, één hand achter haar hoofd', 'Крупный план: девушка с длинными рыжими волосами, рука за головой']],
+    ['portrait-1-2', .75, .53, .38, ['The same woman against a pale plaster wall, hand at her chin', 'Dezelfde vrouw voor een lichte gestucte muur, hand bij haar kin', 'Она же у светлой оштукатуренной стены, рука у подбородка']],
+    ['portrait-1-3', .75, .47, .20, ['Full length in white, looking back over a monstera', 'Ten voeten uit in het wit, naast een monstera', 'В полный рост в белом, рядом монстера']],
+    ['portrait-1-4', .75, .51, .24, ['Full length beside a tall mirror and palms', 'Ten voeten uit naast een hoge spiegel en palmen', 'В полный рост у высокого зеркала и пальм']]] },
+  { genre: 7, photos: [
+    ['portrait-2-1', .75, .47, .40, ['Woman with dark curls in a beige jumper, leaning on a wooden table', 'Vrouw met donkere krullen in een beige trui, leunend op een houten tafel', 'Девушка с тёмными локонами в бежевом свитере у деревянного стола']],
+    ['portrait-2-2', .75, .57, .31, ['She sits on a chair in a black leather jacket', 'Ze zit op een stoel in een zwart leren jack', 'Она сидит на стуле в чёрной кожаной куртке']],
+    ['portrait-2-3', .75, .48, .28, ['She stands by the table with dried grasses in a gold can', 'Ze staat bij de tafel met gedroogd gras in een gouden bus', 'Она стоит у стола, на нём сухие травы в золотом бидоне']],
+    ['portrait-2-4', .75, .49, .41, ['She leans against a dark brown wall', 'Ze leunt tegen een donkerbruine muur', 'Она прислонилась к тёмно-коричневой стене']]] },
 ];
 
 // Concerts: [name, name in Latin letters or '', date as dd.mm.yyyy or '', album link or '']
