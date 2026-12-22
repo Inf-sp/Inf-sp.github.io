@@ -708,5 +708,115 @@
     },
     "x": 47,
     "y": 35
+  },
+  {
+    "image": "img/arch-enemy-1.webp",
+    "alt": {
+      "en": "The singer in red light, a fist raised",
+      "nl": "De zangeres in rood licht, vuist omhoog",
+      "ru": "Вокалистка в красном свете, кулак поднят"
+    },
+    "x": 58,
+    "y": 30
+  },
+  {
+    "image": "img/arch-enemy-2.webp",
+    "alt": {
+      "en": "The singer with blue hair leans into the microphone",
+      "nl": "De zangeres met blauw haar buigt naar de microfoon",
+      "ru": "Вокалистка с синими волосами наклонилась к микрофону"
+    },
+    "x": 32,
+    "y": 23
+  },
+  {
+    "image": "img/arch-enemy-3.webp",
+    "alt": {
+      "en": "The singer screams into the microphone, a white spotlight behind her",
+      "nl": "De zangeres schreeuwt in de microfoon, een witte spot achter haar",
+      "ru": "Вокалистка кричит в микрофон, за ней белый прожектор"
+    },
+    "x": 31,
+    "y": 32
+  },
+  {
+    "image": "img/arch-enemy-4.webp",
+    "alt": {
+      "en": "The singer smiles with open arms between bass and guitar",
+      "nl": "De zangeres lacht met open armen tussen bas en gitaar",
+      "ru": "Вокалистка улыбается, раскинув руки, по бокам бас и гитара"
+    },
+    "x": 54,
+    "y": 40
+  },
+  {
+    "image": "img/arch-enemy-5.webp",
+    "alt": {
+      "en": "The singer looks up, the whole stage is red",
+      "nl": "De zangeres kijkt omhoog, het hele podium is rood",
+      "ru": "Вокалистка смотрит вверх, вся сцена красная"
+    },
+    "x": 55,
+    "y": 29
+  },
+  {
+    "image": "img/arch-enemy-6.webp",
+    "alt": {
+      "en": "The singer in green smoke",
+      "nl": "De zangeres in groene rook",
+      "ru": "Вокалистка в зеленом дыму"
+    },
+    "x": 50,
+    "y": 24
+  },
+  {
+    "image": "img/arch-enemy-7.webp",
+    "alt": {
+      "en": "The singer with one foot on the monitor",
+      "nl": "De zangeres met één voet op de monitor",
+      "ru": "Вокалистка поставила ногу на монитор"
+    },
+    "x": 54,
+    "y": 21
+  },
+  {
+    "image": "img/arch-enemy-8.webp",
+    "alt": {
+      "en": "A hand on a guitar painted with red splashes",
+      "nl": "Een hand op een gitaar met rode spatten",
+      "ru": "Рука на гитаре с красными брызгами"
+    },
+    "x": 44,
+    "y": 57
+  },
+  {
+    "image": "img/arch-enemy-9.webp",
+    "alt": {
+      "en": "Hair flies in red light, the guitarist bends over",
+      "nl": "Haar vliegt in rood licht, de gitarist buigt voorover",
+      "ru": "Волосы летят в красном свете, гитарист согнулся"
+    },
+    "x": 58,
+    "y": 25
+  },
+  {
+    "image": "img/arch-enemy-10.webp",
+    "alt": {
+      "en": "The band seen from the crowd in blue beams",
+      "nl": "De band vanuit het publiek in blauwe bundels",
+      "ru": "Группа из зала в синих лучах"
+    },
+    "x": 60,
+    "y": 50
+  },
+  {
+    "image": "img/arch-enemy-11.webp",
+    "alt": {
+      "en": "Raised hands and white beams over the crowd",
+      "nl": "Opgestoken handen en witte bundels boven het publiek",
+      "ru": "Поднятые руки и белые лучи над залом"
+    },
+    "x": 61,
+    "y": 60
   }
 ]
