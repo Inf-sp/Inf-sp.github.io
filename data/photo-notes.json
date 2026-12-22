@@ -1,0 +1,332 @@
+[
+  {
+    "image": "img/portrait-1-1.webp",
+    "alt": {
+      "en": "Close-up of a woman with long red hair, one hand behind her head",
+      "nl": "Close-up van een vrouw met lang rood haar, één hand achter haar hoofd",
+      "ru": "Крупный план: девушка с длинными рыжими волосами, рука за головой"
+    },
+    "x": 43,
+    "y": 40
+  },
+  {
+    "image": "img/portrait-1-2.webp",
+    "alt": {
+      "en": "The same woman against a pale plaster wall, hand at her chin",
+      "nl": "Dezelfde vrouw voor een lichte gestucte muur, hand bij haar kin",
+      "ru": "Она же у светлой оштукатуренной стены, рука у подбородка"
+    },
+    "x": 53,
+    "y": 38
+  },
+  {
+    "image": "img/portrait-1-4.webp",
+    "alt": {
+      "en": "Full length beside a tall mirror and palms",
+      "nl": "Ten voeten uit naast een hoge spiegel en palmen",
+      "ru": "В полный рост у высокого зеркала и пальм"
+    },
+    "x": 51,
+    "y": 24
+  },
+  {
+    "image": "img/portrait-2-1.webp",
+    "alt": {
+      "en": "Woman with dark curls in a beige jumper, leaning on a wooden table",
+      "nl": "Vrouw met donkere krullen in een beige trui, leunend op een houten tafel",
+      "ru": "Девушка с тёмными локонами в бежевом свитере у деревянного стола"
+    },
+    "x": 47,
+    "y": 40
+  },
+  {
+    "image": "img/m4.jpeg",
+    "alt": {
+      "en": "She leans against a rough brown wall in the beige jumper",
+      "nl": "Ze leunt in de beige trui tegen een ruwe bruine muur",
+      "ru": "Она в бежевом свитере у шершавой коричневой стены"
+    },
+    "x": 50,
+    "y": 41
+  },
+  {
+    "image": "img/portrait-2-3.webp",
+    "alt": {
+      "en": "She stands by the table with dried grasses in a gold can",
+      "nl": "Ze staat bij de tafel met gedroogd gras in een gouden bus",
+      "ru": "Она стоит у стола, на нём сухие травы в золотом бидоне"
+    },
+    "x": 48,
+    "y": 28
+  },
+  {
+    "image": "img/wedding-1-1.webp",
+    "alt": {
+      "en": "Bride in a white dress and red trainers on a roof, face behind a bouquet",
+      "nl": "Bruid in een witte jurk en rode sneakers op een dak, haar gezicht achter een boeket",
+      "ru": "Невеста в белом платье и красных кедах на крыше, лицо за букетом"
+    },
+    "x": 60,
+    "y": 24
+  },
+  {
+    "image": "img/wedding-1-2.webp",
+    "alt": {
+      "en": "The couple from behind, looking out over the city roofs",
+      "nl": "Het paar van achteren, uitkijkend over de daken van de stad",
+      "ru": "Пара со спины смотрит на городские крыши"
+    },
+    "x": 57,
+    "y": 42
+  },
+  {
+    "image": "img/wedding-1-3.webp",
+    "alt": {
+      "en": "The couple laughing on the roof, a church spire behind them",
+      "nl": "Het paar lacht op het dak, met een torenspits achter hen",
+      "ru": "Пара смеётся на крыше, за ними шпиль собора"
+    },
+    "x": 45,
+    "y": 45
+  },
+  {
+    "image": "img/love-1-1.webp",
+    "alt": {
+      "en": "A couple kissing on the grass among fallen yellow leaves",
+      "nl": "Een stel kust op het gras tussen gevallen gele bladeren",
+      "ru": "Пара целуется на траве среди жёлтых листьев"
+    },
+    "x": 57,
+    "y": 47
+  },
+  {
+    "image": "img/love-1-2.webp",
+    "alt": {
+      "en": "He holds her in his arms, their faces almost touching, autumn trees behind",
+      "nl": "Hij tilt haar op, hun gezichten raken elkaar bijna, herfstbomen erachter",
+      "ru": "Он держит её на руках, лица почти касаются, сзади осенние деревья"
+    },
+    "x": 54,
+    "y": 47
+  },
+  {
+    "image": "img/love-1-3.webp",
+    "alt": {
+      "en": "A kiss by the pond, a white rotunda on the far bank",
+      "nl": "Een kus bij de vijver, een witte rotonde aan de overkant",
+      "ru": "Поцелуй у пруда, на другом берегу белая ротонда"
+    },
+    "x": 47,
+    "y": 45
+  },
+  {
+    "image": "img/courtyard-1-1.webp",
+    "alt": {
+      "en": "Looking up from a red courtyard, a square of blue sky",
+      "nl": "Omhoog kijkend vanuit een rode binnenplaats, een vierkant blauwe lucht",
+      "ru": "Взгляд вверх из красного двора, квадрат голубого неба"
+    },
+    "x": 49,
+    "y": 49
+  },
+  {
+    "image": "img/courtyard-1-2.webp",
+    "alt": {
+      "en": "A yellow courtyard with a glass lift shaft against the clouds",
+      "nl": "Een gele binnenplaats met een glazen liftschacht tegen de wolken",
+      "ru": "Жёлтый двор со стеклянной шахтой лифта на фоне облаков"
+    },
+    "x": 47,
+    "y": 50
+  },
+  {
+    "image": "img/courtyard-1-3.webp",
+    "alt": {
+      "en": "Pink evening clouds above a courtyard with balconies and a round tower",
+      "nl": "Roze avondwolken boven een binnenplaats met balkons en een ronde toren",
+      "ru": "Розовые вечерние облака над двором с балконами и круглой башней"
+    },
+    "x": 49,
+    "y": 52
+  },
+  {
+    "image": "img/courtyard-1-4.webp",
+    "alt": {
+      "en": "A terracotta courtyard with peeling plaster under a bright sky",
+      "nl": "Een terracotta binnenplaats met afbladderend pleisterwerk onder een heldere lucht",
+      "ru": "Терракотовый двор с облупившейся штукатуркой под ярким небом"
+    },
+    "x": 50,
+    "y": 50
+  },
+  {
+    "image": "img/courtyard-1-5.webp",
+    "alt": {
+      "en": "A courtyard at night, a few windows still lit",
+      "nl": "Een binnenplaats bij nacht, achter een paar ramen brandt nog licht",
+      "ru": "Двор ночью, в нескольких окнах горит свет"
+    },
+    "x": 53,
+    "y": 50
+  },
+  {
+    "image": "img/portrait-3-1.webp",
+    "alt": {
+      "en": "Woman with copper-red hair in a short white dress by a dark wall",
+      "nl": "Vrouw met koperrood haar in een korte witte jurk voor een donkere muur",
+      "ru": "Девушка с медными волосами в коротком белом платье у тёмной стены"
+    },
+    "x": 48,
+    "y": 23
+  },
+  {
+    "image": "img/portrait-3-2.webp",
+    "alt": {
+      "en": "The same woman closer, head slightly tilted",
+      "nl": "Dezelfde vrouw dichterbij, hoofd licht gekanteld",
+      "ru": "Она же ближе, голова чуть наклонена"
+    },
+    "x": 48,
+    "y": 28
+  },
+  {
+    "image": "img/portrait-3-3.webp",
+    "alt": {
+      "en": "Close-up, she looks straight into the camera",
+      "nl": "Close-up, ze kijkt recht in de camera",
+      "ru": "Крупный план, она смотрит прямо в камеру"
+    },
+    "x": 45,
+    "y": 36
+  },
+  {
+    "image": "img/portrait-4-1.webp",
+    "alt": {
+      "en": "Woman in a leather jacket looking down, grey background",
+      "nl": "Vrouw in een leren jack kijkt omlaag, grijze achtergrond",
+      "ru": "Девушка в кожаной куртке смотрит вниз, серый фон"
+    },
+    "x": 53,
+    "y": 36
+  },
+  {
+    "image": "img/portrait-4-2.webp",
+    "alt": {
+      "en": "In a striped shirt, arms crossed, red light on one side",
+      "nl": "In een gestreept overhemd, armen over elkaar, rood licht van één kant",
+      "ru": "В полосатой рубашке, руки скрещены, красный свет сбоку"
+    },
+    "x": 48,
+    "y": 25
+  },
+  {
+    "image": "img/portrait-4-3.webp",
+    "alt": {
+      "en": "Closer, half of her face in red light",
+      "nl": "Dichterbij, de helft van haar gezicht in rood licht",
+      "ru": "Ближе, половина лица в красном свете"
+    },
+    "x": 52,
+    "y": 41
+  },
+  {
+    "image": "img/portrait-4-4.webp",
+    "alt": {
+      "en": "She looks up out of the dark",
+      "nl": "Ze kijkt omhoog vanuit het donker",
+      "ru": "Она смотрит вверх из темноты"
+    },
+    "x": 49,
+    "y": 40
+  },
+  {
+    "image": "img/portrait-5-1.webp",
+    "alt": {
+      "en": "Laughing man with a beard in a black turtleneck",
+      "nl": "Lachende man met baard in een zwarte coltrui",
+      "ru": "Смеющийся мужчина с бородой в чёрной водолазке"
+    },
+    "x": 45,
+    "y": 34
+  },
+  {
+    "image": "img/portrait-5-2.webp",
+    "alt": {
+      "en": "He stands by the bookshelves, arms crossed",
+      "nl": "Hij staat bij de boekenplanken, armen over elkaar",
+      "ru": "Он стоит у книжных полок, руки скрещены"
+    },
+    "x": 52,
+    "y": 38
+  },
+  {
+    "image": "img/portrait-5-3.webp",
+    "alt": {
+      "en": "He stands in front of hanging bulbs",
+      "nl": "Hij staat voor hangende lampjes",
+      "ru": "Он стоит на фоне висящих лампочек"
+    },
+    "x": 50,
+    "y": 41
+  },
+  {
+    "image": "img/portrait-5-4.webp",
+    "alt": {
+      "en": "He leans on a shelf next to a wooden door",
+      "nl": "Hij leunt op een plank naast een houten deur",
+      "ru": "Он опирается на полку у деревянной двери"
+    },
+    "x": 61,
+    "y": 26
+  },
+  {
+    "image": "img/portrait-6-1.webp",
+    "alt": {
+      "en": "Man in a beanie on a boulevard at night, lights out of focus behind him",
+      "nl": "Man met muts op een boulevard bij nacht, onscherpe lichtjes achter hem",
+      "ru": "Мужчина в шапке на ночном бульваре, сзади размытые огни"
+    },
+    "x": 37,
+    "y": 42
+  },
+  {
+    "image": "img/portrait-6-2.webp",
+    "alt": {
+      "en": "The same frame mirrored",
+      "nl": "Hetzelfde beeld gespiegeld",
+      "ru": "Тот же кадр в зеркальном отражении"
+    },
+    "x": 63,
+    "y": 42
+  },
+  {
+    "image": "img/portrait-6-3.webp",
+    "alt": {
+      "en": "He stands on the lit pavement, rubbing his hands",
+      "nl": "Hij staat op de verlichte stoep en wrijft in zijn handen",
+      "ru": "Он стоит на освещённом тротуаре, потирает руки"
+    },
+    "x": 62,
+    "y": 40
+  },
+  {
+    "image": "img/portrait-6-4.webp",
+    "alt": {
+      "en": "Hands in his pockets, trees and cars behind him",
+      "nl": "Handen in zijn zakken, bomen en auto’s achter hem",
+      "ru": "Руки в карманах, сзади деревья и машины"
+    },
+    "x": 58,
+    "y": 42
+  },
+  {
+    "image": "img/portrait-6-5.webp",
+    "alt": {
+      "en": "He looks aside down the street",
+      "nl": "Hij kijkt opzij de straat in",
+      "ru": "Он смотрит в сторону вдоль улицы"
+    },
+    "x": 66,
+    "y": 30
+  }
+]

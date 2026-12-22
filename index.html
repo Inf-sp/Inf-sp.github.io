@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&family=Unbounded:wght@200..900&display=swap">
-<link rel="stylesheet" href="style.css?v=13">
-<link rel="preload" href="app.js?v=13" as="script">
+<link rel="stylesheet" href="style.css?v=14">
+<link rel="preload" href="app.js?v=14" as="script">
 </head>
 <body>
 <a class="skip" href="#work" data-t="skip">Skip to work</a>
@@ -66,13 +66,15 @@
       <p class="lead" data-t="genres"></p>
       <ul id="plates"></ul>
     </div>
-    <div id="series"></div>
-    <div id="concerts">
+    <div id="series" class="gallery"></div>
+    <section id="concerts" class="lineup">
       <h3 data-t="concerts"></h3>
       <div id="acts"></div>
-      <h3 id="reportage" data-t="reportage"></h3>
+    </section>
+    <section id="reportage" class="lineup">
+      <h3 data-t="reportage"></h3>
       <div id="reports"></div>
-    </div>
+    </section>
   </section>
 
   <div id="self">
@@ -94,6 +96,6 @@
 </main>
 
 <dialog id="case" aria-labelledby="ct"><div id="cbody"></div></dialog>
-<script src="content.js?v=13"></script>
+<script src="content.js?v=14"></script>
 </body>
 </html>

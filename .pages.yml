@@ -80,29 +80,34 @@ content:
     list:
       collapsible: { collapsed: true, summary: '{index}. {fields.name.ru}' }
     fields:
+      - name: photos
+        label: Фото
+        description: 'Корзина на миниатюре убирает фото с сайта. Порядок меняется перетаскиванием. Новые можно бросить сюда сразу пачкой, WebP или JPG, длинная сторона от 2300 px'
+        type: image
+        options: { multiple: true, unique: true }
       - { name: name, label: Жанр, component: words }
       - name: id
         label: Адрес
         type: string
         required: true
         pattern: { regex: '^[a-z][a-z0-9-]*$', message: 'Только a-z, 0-9 и дефис' }
+      - { name: screen, label: Экран, description: 'Жанры с одним номером стоят в одном ряду. Пусто - у жанра свой экран', type: number, options: { min: 1, max: 9 } }
       - { name: color, label: Цвет плашки, component: color, required: true, default: '#ffd000' }
-      - { name: link, label: Ссылка с плашки, description: 'Нужна, только если у жанра нет съёмок', type: string }
-      - name: shoots
-        label: Съёмки
-        description: 'Все съёмки жанра стоят на сайте одним рядом'
-        type: object
-        list: { collapsible: { collapsed: true, summary: 'Съёмка {index}' } }
-        fields:
-          - name: photos
-            label: Кадры
-            type: object
-            list: { min: 1, max: 12, collapsible: { collapsed: false, summary: '{index}. {fields.image}' } }
-            fields:
-              - { name: image, label: Фото, description: 'WebP или JPG, длинная сторона около 2300 px', type: image, required: true }
-              - { name: alt, label: Описание, component: words }
-              - { name: x, label: Лицо по горизонтали, description: '0 - левый край, 100 - правый. Пусто - центр', type: number, options: { min: 0, max: 100 } }
-              - { name: y, label: Лицо по вертикали, description: '0 - верх, 100 - низ', type: number, options: { min: 0, max: 100 } }
+      - { name: link, label: Ссылка с плашки, description: 'Нужна, только если у жанра нет фото', type: string }
+
+  - name: photo-notes
+    label: Описания фото
+    icon: Camera01
+    type: file
+    path: data/photo-notes.json
+    description: 'Необязательно. Описание читают поисковики и люди с экранной читалкой. Точка лица решает, какая часть фото видна в узкой полоске'
+    list:
+      collapsible: { collapsed: true, summary: '{fields.alt.ru}' }
+    fields:
+      - { name: image, label: Фото, type: image, required: true }
+      - { name: alt, label: Описание, component: words }
+      - { name: x, label: Лицо по горизонтали, description: '0 - левый край, 100 - правый. Пусто - центр', type: number, options: { min: 0, max: 100 } }
+      - { name: y, label: Лицо по вертикали, description: '0 - верх, 100 - низ', type: number, options: { min: 0, max: 100 } }
 
   - name: concerts
     label: Концерты
@@ -115,7 +120,12 @@ content:
       - { name: name, label: Название, type: string, required: true }
       - { name: latin, label: Название латиницей, description: Для EN и NL, type: string }
       - { name: date, label: Дата, type: date, options: { format: yyyy-MM-dd } }
-      - { name: link, label: Ссылка на альбом, type: string }
+      - { name: link, label: Ссылка на альбом, description: 'Нужна, только если нет своих фото', type: string }
+      - name: photos
+        label: Фото
+        description: 'С фото имя в списке становится цветным и открывает свой экран. Корзина на миниатюре убирает фото, порядок меняется перетаскиванием'
+        type: image
+        options: { multiple: true, unique: true }
 
   - name: reportage
     label: Репортажи
@@ -166,6 +176,7 @@ content:
           - { name: contact, label: 'Контакты', component: words }
           - { name: open, label: 'Смотреть проект', component: words }
           - { name: close, label: 'Закрыть', component: words }
+          - { name: back, label: 'Назад к списку', component: words }
           - { name: role, label: 'Роль', component: words }
           - { name: tools, label: 'Инструменты', component: words }
           - { name: site, label: 'Сайт', component: words }

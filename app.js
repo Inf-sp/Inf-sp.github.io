@@ -19,46 +19,54 @@ $('#work').innerHTML = PROJECTS.map((p, i) => `
     <div class="cap"><p></p><button class="btn" type="button" data-case="${i}"></button></div>
   </div></article>`).join('');
 
-// one genre = one row of narrow strips, the open strip shows its photo whole; the genres are tabs at the bottom of the window
-// neighbours with up to 6 photos together share a row, so that it fills the window
+const bar = $('#bar'), box = $('#case'), me = $('#me');
+// photos stand in rows of narrow strips, the open strip shows its photo whole; genres with the same screen number share a row
 const screens = [];
-for (const { id, photos } of SERIES) {
-  const last = screens.at(-1), own = photos.map((p, i) => ({ ...p, id, first: !i }));
-  if (last && last.length + own.length <= 6) last.push(...own); else screens.push(own);
+for (const { id, screen, photos } of SERIES) {
+  const own = photos.map((p, i) => ({ ...p, id, first: !i })), row = screens.find(s => s.screen === screen && screen < Infinity);
+  if (row) row.all.push(...own); else screens.push({ screen, all: own });
 }
 const plate = id => GENRES.find(g => g.url === '#' + id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
 const room = r => `(max-aspect-ratio:1/1) min(100vw,${Math.round(80 * r)}vh),min(72vw,${Math.round(100 * r)}vh)`;   // how wide an open photo gets
-$('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + screens.map(all => `
-  <section class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}">${all.map(({ id, first }, k) => first ? `<span class="spot" id="${id}" style="--at:${k}"></span>` : '').join('')}<div class="fan">${all.map(({ id, first, file, x, y }, k) => `
-    ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id}" aria-expanded="${!k}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
-  </section>`).join('') + '</div>';
+const strips = (all, name) => `
+  <section class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}">${all.map(({ id, first }, k) => first ? `<span class="spot" id="${id}" style="--at:${k}"></span>` : '').join('')}<div class="fan">${all.map(({ id, first, file, x, y, alt }, k) => `
+    ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" aria-expanded="${!k}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75)}" alt="${esc(say(alt) || name)}" loading="lazy" decoding="async"></button>`).join('')}</div>
+  </section>`;
+$('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>${screens.map(s => strips(s.all)).join('')}</div>`;
 
 // a photo without copies in sizes/ uses the big file; the strip takes the proportion of the photo once it is known
-$('#series').addEventListener('error', e => { if (e.target.srcset) e.target.removeAttribute('srcset'); }, true);
-$('#series').addEventListener('load', e => {
-  const leaf = e.target.closest('.leaf'), r = +(e.target.naturalWidth / e.target.naturalHeight).toFixed(3);
-  if (!leaf || !r || Math.abs((leaf.style.getPropertyValue('--r') || .75) - r) < .01) return;
-  leaf.style.setProperty('--r', r); e.target.sizes = room(r);
-  const all = $$('.leaf', leaf.parentNode).map(e => +e.style.getPropertyValue('--r') || .75), css = leaf.closest('.series').style;
-  css.setProperty('--max', Math.max(...all)); css.setProperty('--min', Math.min(...all));
-}, true);
+for (const root of [$('#series'), box]) {
+  root.addEventListener('error', e => { if (e.target.srcset) e.target.removeAttribute('srcset'); }, true);
+  root.addEventListener('load', e => {
+    const leaf = e.target.closest('.leaf'), r = +(e.target.naturalWidth / e.target.naturalHeight).toFixed(3);
+    if (!leaf || !r || Math.abs((leaf.style.getPropertyValue('--r') || .75) - r) < .01) return;
+    leaf.style.setProperty('--r', r); e.target.sizes = room(r);
+    if (leaf.getAttribute('aria-expanded') === 'true') leaf.closest('.series').style.setProperty('--now', r);
+  }, true);
+}
 
 $('#about').innerHTML = ABOUT.map(b => `<div class="row"><h2></h2><p></p><p class="kit">${esc(b.kit)}</p></div>`).join('');
 
-const bar = $('#bar'), box = $('#case'), me = $('#me');
 const tag = (url, cls, inner, style) => url ? `<a class="${cls}" href="${esc(url)}"${url[0] === '#' ? '' : ' target="_blank" rel="noopener"'} draggable="false" style="${style}">${inner}</a>` : `<span class="${cls}" style="${style}">${inner}</span>`;
 function lineup(list) {   // albums by year, newest first; the ones without a date close the list
   const years = new Map(), day0 = a => a[2].split('.').reverse().join('');
-  for (const [name, latin, date, url] of [...list].sort((a, b) => day0(b).localeCompare(day0(a)))) {
-    const [d, m, y = ''] = date.split('.');
+  for (const a of [...list].sort((a, b) => day0(b).localeCompare(day0(a)))) {
+    const y = a[2].split('.')[2] || '';
     if (!years.has(y)) years.set(y, []);
-    years.get(y).push({ name: L < 2 && latin || name, url, iso: y && `${y}-${m}-${d}` });
+    years.get(y).push(a);
   }
-  const day = new Intl.DateTimeFormat(L ? LANGS[L] : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   let n = 0;
-  return [...years].map(([y, acts]) => `<section class="year"><h4>${y || T.undated[L]}</h4><ul>${acts.map(a => `<li>${
-    tag(a.url, 'act', `${esc(a.name)}${a.iso ? `<time datetime="${a.iso}">${day.format(new Date(a.iso)).replace('.', '')}</time>` : ''}`, `--c:${GENRES[n++ % GENRES.length].color}`)}</li>`).join('')}</ul></section>`).join('');
+  return [...years].map(([y, acts]) => `<section class="year"><h4>${y || T.undated[L]}</h4><ul>${acts.map(a => {
+    const inner = esc(called(a)) + when(a), style = `--c:${GENRES[n++ % GENRES.length].color}`;
+    return `<li>${a[4].length ? `<button class="act" type="button" data-act="${[...ACTS, ...REPORTS].indexOf(a)}" style="${style}">${inner}</button>` : tag(a[3], 'act', inner, style)}</li>`;
+  }).join('')}</ul></section>`).join('');
+}
+const called = a => L < 2 && a[1] || a[0];
+function when(a, year) {
+  const iso = a[2].split('.').reverse().join('-'); if (!iso) return '';
+  const day = new Intl.DateTimeFormat(L ? LANGS[L] : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso)).replace('.', '');
+  return `<time datetime="${iso}">${day}${year ? ' ' + iso.slice(0, 4) : ''}</time>`;
 }
 function words() {
   document.documentElement.lang = LANGS[L];
@@ -72,7 +80,7 @@ function words() {
   });
   $('#about').setAttribute('aria-label', T.about[L]);
   $('#plates').innerHTML = GENRES.map(g => `<li style="--c:${g.color}">${tag(g.url, 'genre', esc(g.name[L]), '')}</li>`).join('');
-  $$('.fan h3').forEach(e => { e.textContent = plate(e.dataset.genre).name[L]; }); $$('.leaf img').forEach((m, k) => { m.alt = say(screens.flat()[k].alt); });
+  $$('.fan h3').forEach(e => { e.textContent = plate(e.dataset.genre).name[L]; }); $$('.leaf img').forEach((m, k) => { m.alt = say(screens.flatMap(s => s.all)[k].alt); });
   $('.tabs').setAttribute('aria-label', T.photography[L]); $$('.tabs a').forEach((a, i) => { a.textContent = plate(SERIES[i].id).name[L]; });
   $('#acts').innerHTML = lineup(ACTS); $('#reports').innerHTML = lineup(REPORTS);
   $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === L));
@@ -93,12 +101,30 @@ document.addEventListener('click', e => {
     <dl>${[[T.role[L], p.role[L]], ...p.extra.map(e => e.map(say)), [T.tools[L], p.tools]].filter(e => e[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}${p.link ? `<dt>${T.site[L]}</dt><dd><a href="${esc(p.link)}">${esc(p.link.replace(/^https?:\/\/(www\.)?|\/$/g, ''))}</a></dd>` : ''}</dl></div>
     ${pics(p.images)}`;
   box.style.setProperty('--c', p.fill[0]); box.style.setProperty('--ink', p.ink); box.style.setProperty('--h', p.row);
+  raise();
+  $$('.rows img', box).forEach(m => m.onload = () => m.parentNode.style.setProperty('--r', (m.naturalWidth / m.naturalHeight).toFixed(3)));
+});
+// a name in the line-up with photos of its own opens them on a separate screen, the same strips as in the genres
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = [...ACTS, ...REPORTS][+b.dataset.act];
+  $('#cbody').innerHTML = `<div class="gallery"><div class="over"><div class="ctop"><button class="btn" type="button" id="shut">${T.back[L]}</button></div>
+    <div class="tabs"><h2 id="ct">${esc(called(a))}${when(a, true)}</h2></div></div>${strips(a[4], called(a))}</div>`;
+  box.style.setProperty('--c', b.style.getPropertyValue('--c'));
+  raise('act-screen');
+});
+function raise(look = '') {
+  box.className = look;
   document.documentElement.style.overflow = 'hidden';
   box.showModal(); box.scrollTop = 0;
-  $$('.rows img', box).forEach(m => m.onload = () => m.parentNode.style.setProperty('--r', (m.naturalWidth / m.naturalHeight).toFixed(3)));
   $('#shut').onclick = () => box.close();
-});
-box.addEventListener('close', () => { document.documentElement.style.overflow = ''; kick(); });
+  history.pushState({ box: 1 }, '');   // the back button of the browser closes the window too
+}
+box.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (history.state?.box) history.back(); kick(); });
+addEventListener('popstate', () => { if (box.open && !history.state?.box) box.close(); });
+if (history.state?.box) history.replaceState(null, '');
+box.addEventListener('scroll', () => { const e = $('.series', box); if (e) turn(act.e === e ? act : act = { e, top: 0, all: $$('.leaf', e), step: 0 }, box.scrollTop); });
+let act = {};
 $('#copy').onclick = async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText('inf_sp@icloud.com'); b.textContent = T.copied[L]; } catch { b.textContent = 'inf_sp@icloud.com'; }
@@ -148,7 +174,7 @@ function measure() {
     { top: sea, fill: FILL.photography }, { top: sea + shore, fill: FILL.concerts },
     { top: top($('#about')), fill: FILL.contact }];
   areas.push({ top: 1e9, fill: FILL.tide });   // the surface under the address
-  fans = $$('.series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, all: $$('.leaf', e), step: -1 }));
+  fans = $$('#series .series').map(e => ({ e, top: top(e), run: e.offsetHeight - $('.fan', e).offsetHeight, all: $$('.leaf', e), step: -1 }));
   works = $$('.work').filter(e => e !== hang?.e).map(e => ({ e, mid: top(e.closest('.pin')) + H / 2 }));
   dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(cv.clientHeight * dpr); cv.style.width = W + 'px';
@@ -186,15 +212,18 @@ function pour(y, [deep, light], seed) {   // everything below y takes the colour
 
 /* ---------- photo series: scrolling opens the strips of a row one by one, a pointer or a tap opens any of them ---------- */
 const show = leaf => {
-  $$('.leaf', leaf.parentNode).forEach((e, i) => { e.setAttribute('aria-expanded', e === leaf); if (e === leaf) e.closest('.series').style.setProperty('--k', i); });
+  const row = leaf.closest('.series').style;
+  $$('.leaf', leaf.parentNode).forEach((e, i) => { e.setAttribute('aria-expanded', e === leaf); if (e === leaf) row.setProperty('--k', i); });
+  row.setProperty('--now', leaf.style.getPropertyValue('--r') || .75);
   mark();
 };
+function turn(f, y) {   // the photo that belongs to this scroll position
+  const run = f.run ?? f.e.offsetHeight - $('.fan', f.e).offsetHeight; if (!run) return;
+  const step = clamp(Math.floor((y - f.top) / run * f.all.length), 0, f.all.length - 1);
+  if (step !== f.step) { if (f.step >= 0 || step) show(f.all[step]); f.step = step; }
+}
 function unfold(y) {
-  for (const f of fans) {
-    if (!f.run || Math.abs(y - f.top) > f.run + H * 1.5) continue;
-    const step = clamp(Math.floor((y - f.top) / f.run * f.all.length), 0, f.all.length - 1);
-    if (step !== f.step) { if (f.step >= 0 || step) show(f.all[step]); f.step = step; }
-  }
+  for (const f of fans) if (f.run && Math.abs(y - f.top) <= f.run + H * 1.5) turn(f, y);
   mark();
 }
 function mark() {   // the tab of the genre that the open strip belongs to
@@ -211,12 +240,21 @@ document.addEventListener('click', e => {   // a plate or a tab switches to its 
   if (document.startViewTransition && !calm.matches) document.startViewTransition(jump); else jump();
   history.replaceState(null, '', a.getAttribute('href'));
 });
-$('#series').addEventListener('pointermove', e => {   // only a hand on the mouse counts, not a strip that slides under a resting pointer
-  const leaf = e.target.closest('.leaf');
-  if (leaf && e.pointerType === 'mouse' && (e.movementX || e.movementY) && leaf.getAttribute('aria-expanded') !== 'true') show(leaf);
-});
-$('#series').addEventListener('click', e => { const leaf = e.target.closest('.leaf'); if (leaf) show(leaf); });
-$('#series').addEventListener('focusin', e => { if (e.target.matches('.leaf:focus-visible')) show(e.target); });
+let rest = 0, way = 99;   // how far the hand moved inside this strip, and since the last strip opened
+for (const root of [$('#series'), box]) {
+  root.addEventListener('pointermove', e => {   // a strip opens when the hand crosses into it, not when it slides under a resting pointer
+    if (e.pointerType !== 'mouse') return;
+    const leaf = e.target.closest('.leaf'), step = Math.abs(e.movementX) + Math.abs(e.movementY);
+    way += step;
+    if (!leaf || !step || leaf.getAttribute('aria-expanded') === 'true') { rest = 0; return; }
+    const b = leaf.getBoundingClientRect(), x = e.clientX - e.movementX, y = e.clientY - e.movementY;
+    const crossed = x < b.left || x > b.right || y < b.top || y > b.bottom;
+    rest = crossed ? 0 : rest + step;
+    if (crossed && way > 14 || rest > 40) { rest = way = 0; show(leaf); }
+  });
+  root.addEventListener('click', e => { const leaf = e.target.closest('.leaf'); if (leaf) show(leaf); });
+  root.addEventListener('focusin', e => { if (e.target.matches('.leaf:focus-visible')) show(e.target); });
+}
 
 /* ---------- the mascot hangs from the title by both hands and swings ---------- */
 function hook() {

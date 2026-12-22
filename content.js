@@ -16,9 +16,8 @@ let T, ABOUT, PROJECTS, GENRES, SERIES, ACTS, REPORTS;
   const get = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(`${name}: ${r.status}`)));
   const tr = t => [t?.en || '', t?.nl || t?.en || '', t?.ru || t?.en || ''];
   const stem = path => path.split('/').pop().replace(/^cut-|\.\w+$/g, '');
-  const album = a => [a.name, a.latin || '', (a.date || '').split('-').reverse().join('.'), a.link || ''];
 
-  Promise.all(['texts', 'about', 'projects', 'photos', 'concerts', 'reportage'].map(get)).then(([texts, about, projects, photos, concerts, reportage]) => {
+  Promise.all(['texts', 'about', 'projects', 'photos', 'photo-notes', 'concerts', 'reportage'].map(get)).then(([texts, about, projects, photos, notes, concerts, reportage]) => {
     T = Object.fromEntries(Object.values(texts).flatMap(Object.entries).map(([k, t]) => [k, tr(t)]));
     ABOUT = about.map(b => ({ line: tr(b.line), text: tr(b.text), kit: b.kit || '' }));
     PROJECTS = projects.filter(p => p.poster).map(p => ({
@@ -28,10 +27,13 @@ let T, ABOUT, PROJECTS, GENRES, SERIES, ACTS, REPORTS;
       extra: (p.extra || []).map(e => [tr(e.label), tr(e.value)]),
       images: (p.images || []).filter(m => m.image).map(m => [m.image, tr(m.alt)]),
     }));
-    const shots = g => (g.shoots || []).flatMap(s => s.photos || []).filter(p => p.image);   // all shoots of a genre stand in one row
+    const known = new Map(notes.map(n => [n.image, n]));   // description and face point of a photo, both optional
+    const look = file => { const n = known.get(file); return { file, x: (n?.x ?? 50) / 100, y: (n?.y ?? 35) / 100, alt: tr(n?.alt) }; };
+    const shots = g => [g.photos, ...(g.shoots || []).map(s => s.photos)].flat().map(p => p?.image || p).filter(Boolean);
     GENRES = photos.map(g => ({ id: g.id, name: tr(g.name), color: g.color, url: shots(g).length ? `#${g.id}` : g.link || '' }));
-    SERIES = photos.filter(g => shots(g).length).map(g => ({ id: g.id, photos: shots(g).map(p => ({ file: p.image, x: (p.x ?? 50) / 100, y: (p.y ?? 35) / 100, alt: tr(p.alt) })) }));
+    SERIES = photos.filter(g => shots(g).length).map(g => ({ id: g.id, screen: g.screen || Infinity, photos: shots(g).map(look) })).sort((a, b) => a.screen - b.screen || 0);
+    const album = a => [a.name, a.latin || '', (a.date || '').split('-').reverse().join('.'), a.link || '', shots(a).map(look)];
     ACTS = concerts.map(album); REPORTS = reportage.map(album);
-    document.head.append(Object.assign(document.createElement('script'), { src: 'app.js?v=13' }));
+    document.head.append(Object.assign(document.createElement('script'), { src: 'app.js?v=14' }));
   });
 }
