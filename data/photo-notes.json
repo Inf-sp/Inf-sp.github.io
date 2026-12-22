@@ -310,6 +310,76 @@
     "y": 82
   },
   {
+    "image": "img/nature-2-1.webp",
+    "alt": {
+      "en": "A quiet forest creek with mist over green water",
+      "nl": "Een stille bosbeek met nevel boven groen water",
+      "ru": "Тихая лесная заводь, туман над зеленой водой"
+    },
+    "x": 43,
+    "y": 46
+  },
+  {
+    "image": "img/nature-2-2.webp",
+    "alt": {
+      "en": "Frosted trees against a bright blue sky",
+      "nl": "Berijpte bomen tegen een helderblauwe lucht",
+      "ru": "Деревья в инее на фоне ярко-синего неба"
+    },
+    "x": 48,
+    "y": 48
+  },
+  {
+    "image": "img/nature-2-3.webp",
+    "alt": {
+      "en": "Dry grass in a field, the sun sets on the horizon",
+      "nl": "Droog gras in een veld, de zon gaat onder aan de horizon",
+      "ru": "Сухая трава в поле, солнце садится за горизонт"
+    },
+    "x": 69,
+    "y": 50
+  },
+  {
+    "image": "img/nature-2-4.webp",
+    "alt": {
+      "en": "Branched lightning in a violet sky over the hills",
+      "nl": "Vertakte bliksem in een paarse lucht boven de heuvels",
+      "ru": "Ветвистая молния в фиолетовом небе над холмами"
+    },
+    "x": 33,
+    "y": 52
+  },
+  {
+    "image": "img/nature-2-5.webp",
+    "alt": {
+      "en": "Pink clouds in a dark blue sky, an orange strip of sunset",
+      "nl": "Roze wolken in een donkerblauwe lucht, een oranje streep avondlicht",
+      "ru": "Розовые облака в темно-синем небе, оранжевая полоса заката"
+    },
+    "x": 58,
+    "y": 46
+  },
+  {
+    "image": "img/nature-2-6.webp",
+    "alt": {
+      "en": "A single bolt of lightning lights up the clouds",
+      "nl": "Eén bliksemschicht verlicht de wolken",
+      "ru": "Одна молния подсвечивает облака"
+    },
+    "x": 66,
+    "y": 38
+  },
+  {
+    "image": "img/nature-2-7.webp",
+    "alt": {
+      "en": "Fallen trunks and ivy over a dark forest creek",
+      "nl": "Omgevallen stammen en klimop boven een donkere bosbeek",
+      "ru": "Упавшие стволы и плющ над темной лесной водой"
+    },
+    "x": 42,
+    "y": 48
+  },
+  {
     "image": "img/cities-2-1.webp",
     "alt": {
       "en": "The arch of the General Staff on Palace Square at night",
