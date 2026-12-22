@@ -7,8 +7,7 @@
     },
     "id": "concerts-list",
     "color": "#ff5c88",
-    "link": "#concerts",
-    "photos": []
+    "link": "#concerts"
   },
   {
     "name": {
@@ -18,10 +17,26 @@
     },
     "id": "reportage-list",
     "color": "#ff9430",
-    "link": "#reportage",
-    "photos": []
+    "link": "#reportage"
   },
   {
+    "photos": [
+      "img/portrait-1-1.webp",
+      "img/portrait-1-2.webp",
+      "img/portrait-5-2.webp",
+      "img/portrait-5-3.webp",
+      "img/portrait-3-1.webp",
+      "img/portrait-3-3.webp",
+      "img/portrait-4-2.webp",
+      "img/portrait-4-3.webp",
+      "img/portrait-7-1.webp",
+      "img/portrait-8-1.webp",
+      "img/portrait-8-2.webp",
+      "img/portrait-6-2.webp",
+      "img/portrait-6-1.webp",
+      "img/m4.jpeg",
+      "img/portrait-2-3.webp"
+    ],
     "name": {
       "en": "Portrait",
       "nl": "Portret",
@@ -29,26 +44,14 @@
     },
     "id": "portrait",
     "screen": 1,
-    "color": "#ffd000",
-    "photos": [
-      "img/portrait-1-1.webp",
-      "img/portrait-1-2.webp",
-      "img/m4.jpeg",
-      "img/portrait-2-3.webp",
-      "img/portrait-3-1.webp",
-      "img/portrait-3-3.webp",
-      "img/portrait-4-2.webp",
-      "img/portrait-4-3.webp",
-      "img/portrait-5-2.webp",
-      "img/portrait-5-3.webp",
-      "img/portrait-6-1.webp",
-      "img/portrait-6-2.webp",
-      "img/portrait-7-1.webp",
-      "img/portrait-8-1.webp",
-      "img/portrait-8-2.webp"
-    ]
+    "color": "#ffd000"
   },
   {
+    "photos": [
+      "img/wedding-1-1.webp",
+      "img/wedding-1-2.webp",
+      "img/wedding-1-3.webp"
+    ],
     "name": {
       "en": "Wedding",
       "nl": "Bruiloft",
@@ -56,14 +59,14 @@
     },
     "id": "wedding",
     "screen": 2,
-    "color": "#ff4b3e",
-    "photos": [
-      "img/wedding-1-1.webp",
-      "img/wedding-1-2.webp",
-      "img/wedding-1-3.webp"
-    ]
+    "color": "#ff4b3e"
   },
   {
+    "photos": [
+      "img/love-1-1.webp",
+      "img/love-1-2.webp",
+      "img/love-1-3.webp"
+    ],
     "name": {
       "en": "Love story",
       "nl": "Loveshoot",
@@ -71,14 +74,16 @@
     },
     "id": "love-story",
     "screen": 2,
-    "color": "#ff9ed8",
-    "photos": [
-      "img/love-1-1.webp",
-      "img/love-1-2.webp",
-      "img/love-1-3.webp"
-    ]
+    "color": "#ff9ed8"
   },
   {
+    "photos": [
+      "img/courtyard-1-1.webp",
+      "img/courtyard-1-2.webp",
+      "img/courtyard-1-3.webp",
+      "img/courtyard-1-4.webp",
+      "img/courtyard-1-5.webp"
+    ],
     "name": {
       "en": "Courtyard wells",
       "nl": "Lichthoven",
@@ -86,25 +91,9 @@
     },
     "id": "courtyard-wells",
     "screen": 3,
-    "color": "#ffb3a0",
-    "photos": [
-      "img/courtyard-1-1.webp",
-      "img/courtyard-1-2.webp",
-      "img/courtyard-1-3.webp",
-      "img/courtyard-1-4.webp",
-      "img/courtyard-1-5.webp"
-    ]
+    "color": "#ffb3a0"
   },
   {
-    "name": {
-      "en": "Cities",
-      "nl": "Steden",
-      "ru": "Города"
-    },
-    "id": "cities",
-    "screen": 3,
-    "color": "#3fd0ff",
-    "link": "https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd",
     "photos": [
       "img/cities-2-1.webp",
       "img/cities-2-2.webp",
@@ -114,18 +103,18 @@
       "img/cities-2-6.webp",
       "img/cities-2-7.webp",
       "img/cities-2-8.webp"
-    ]
+    ],
+    "name": {
+      "en": "Cities",
+      "nl": "Steden",
+      "ru": "Города"
+    },
+    "id": "cities",
+    "screen": 3,
+    "color": "#3fd0ff",
+    "link": "https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd"
   },
   {
-    "name": {
-      "en": "Nature",
-      "nl": "Natuur",
-      "ru": "Природа"
-    },
-    "id": "nature",
-    "screen": 4,
-    "color": "#2fd37a",
-    "link": "https://drive.google.com/drive/folders/1pAVb4SmcFjDklBn2raZo0Z1WFjXCXIKD",
     "photos": [
       "img/nature-2-1.webp",
       "img/nature-2-2.webp",
@@ -138,18 +127,18 @@
       "img/nature-1-1.webp",
       "img/nature-1-2.webp",
       "img/nature-1-3.webp"
-    ]
+    ],
+    "name": {
+      "en": "Nature",
+      "nl": "Natuur",
+      "ru": "Природа"
+    },
+    "id": "nature",
+    "screen": 4,
+    "color": "#2fd37a",
+    "link": "https://drive.google.com/drive/folders/1pAVb4SmcFjDklBn2raZo0Z1WFjXCXIKD"
   },
   {
-    "name": {
-      "en": "Macro",
-      "nl": "Macro",
-      "ru": "Макро"
-    },
-    "id": "macro",
-    "screen": 5,
-    "color": "#d6f24b",
-    "link": "https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84",
     "photos": [
       "img/macro-1-1.webp",
       "img/macro-1-2.webp",
@@ -159,18 +148,18 @@
       "img/macro-1-6.webp",
       "img/macro-1-7.webp",
       "img/macro-1-8.webp"
-    ]
+    ],
+    "name": {
+      "en": "Macro",
+      "nl": "Macro",
+      "ru": "Макро"
+    },
+    "id": "macro",
+    "screen": 5,
+    "color": "#d6f24b",
+    "link": "https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84"
   },
   {
-    "name": {
-      "en": "Animals",
-      "nl": "Dieren",
-      "ru": "Животные"
-    },
-    "id": "animals",
-    "screen": 6,
-    "color": "#c58bff",
-    "link": "https://drive.google.com/drive/folders/1T1yyjXYZf3ClzPepfCjDHTeZ72hFWAYg",
     "photos": [
       "img/animals-1-1.webp",
       "img/animals-1-2.webp",
@@ -185,7 +174,16 @@
       "img/animals-1-11.webp",
       "img/animals-1-12.webp",
       "img/animals-1-13.webp"
-    ]
+    ],
+    "name": {
+      "en": "Animals",
+      "nl": "Dieren",
+      "ru": "Животные"
+    },
+    "id": "animals",
+    "screen": 6,
+    "color": "#c58bff",
+    "link": "https://drive.google.com/drive/folders/1T1yyjXYZf3ClzPepfCjDHTeZ72hFWAYg"
   },
   {
     "name": {
@@ -194,7 +192,6 @@
       "ru": "Предметка"
     },
     "id": "product",
-    "color": "#6b8bff",
-    "photos": []
+    "color": "#6b8bff"
   }
 ]
