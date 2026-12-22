@@ -1,0 +1,41 @@
+[
+  {
+    "line": {
+      "en": "I draw the logo,",
+      "nl": "Ik teken het logo,",
+      "ru": "Рисую логотип,"
+    },
+    "text": {
+      "en": "Identity, print, packaging and campaigns. Since March 2025 I also do this as a volunteer on the media team of Alkmaar Pride.",
+      "nl": "Huisstijl, drukwerk, verpakking en campagnes. Sinds maart 2025 doe ik dat ook als vrijwilliger in het mediateam van Alkmaar Pride.",
+      "ru": "Айдентика, полиграфия, упаковка и кампании. С марта 2025 года делаю это и как волонтёр в медиакоманде Alkmaar Pride."
+    },
+    "kit": "Illustrator, Photoshop, InDesign, Mailchimp"
+  },
+  {
+    "line": {
+      "en": "shoot the product",
+      "nl": "fotografeer het product",
+      "ru": "снимаю продукт"
+    },
+    "text": {
+      "en": "Ten years of experience in design and photography: products, concerts, portraits, nature.",
+      "nl": "Tien jaar ervaring in design en fotografie: producten, concerten, portretten, natuur.",
+      "ru": "Десять лет в дизайне и фотографии: предметка, концерты, портреты, природа."
+    },
+    "kit": "Lightroom, Photoshop"
+  },
+  {
+    "line": {
+      "en": "and build the page.",
+      "nl": "en bouw de pagina.",
+      "ru": "и собираю сайт."
+    },
+    "text": {
+      "en": "UI, UX and front end. My background is ICT engineering, so I like grids and systems that still work when the content changes. On my own time I build DM, a Telegram bot that sorts out my mornings.",
+      "nl": "UI, UX en front-end. Ik heb een achtergrond in ICT-engineering, dus ik hou van grids en systemen die blijven werken als de inhoud verandert. In mijn eigen tijd bouw ik DM, een Telegram-bot die mijn ochtend regelt.",
+      "ru": "UI, UX и фронтенд. По образованию я ИТ-инженер, поэтому люблю сетки и системы, которые не ломаются, когда меняется контент. В свободное время делаю DM - телеграм-бота, который собирает моё утро."
+    },
+    "kit": "Figma, HTML, CSS, JavaScript, SvelteKit, Python"
+  }
+]

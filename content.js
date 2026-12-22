@@ -1,52 +1,5 @@
-// All text, colours, projects, genres and concerts live here.
-// Every text is [English, Dutch, Russian].
-const T = {
-  skip: ['Skip to work', 'Ga naar het werk', 'К работам'],
-  menu: ['Menu', 'Menu', 'Меню'],
-  work: ['Work', 'Werk', 'Работы'],
-  photography: ['Photography', 'Fotografie', 'Фотография'],
-  about: ['About', 'Over mij', 'Обо мне'],
-  contact: ['Contact', 'Contact', 'Контакты'],
-  intro: ['Designer and photographer in Alkmaar, the Netherlands. Identity, campaigns, interfaces and pictures.',
-          'Ontwerper en fotograaf in Alkmaar. Huisstijlen, campagnes, interfaces en foto\'s.',
-          'Дизайнер и фотограф из Алкмара, Нидерланды. Айдентика, кампании, интерфейсы и фото.'],
-  open: ['See the project', 'Bekijk het project', 'Смотреть проект'],
-  close: ['Close', 'Sluiten', 'Закрыть'],
-  role: ['Role', 'Rol', 'Роль'],
-  tools: ['Tools', 'Tools', 'Инструменты'],
-  site: ['Website', 'Website', 'Сайт'],
-  genres: ['Stages, landscapes, faces and products.', 'Podia, landschappen, gezichten en producten.', 'Сцена, пейзажи, лица и предметы.'],
-  concerts: ['Concerts I photographed. Each name opens its album.', 'Concerten die ik fotografeerde. Elke naam opent het album.', 'Концерты, которые я снимал. Имя открывает альбом.'],
-  reportage: ['Reportage from Alkmaar Pride, shows and city events.', 'Reportages van Alkmaar Pride, shows en evenementen in de stad.', 'Репортажи с Alkmaar Pride, шоу и городских событий.'],
-  looking: ['I am looking for a part-time design role in or around Alkmaar. We can talk in Dutch, English or Russian.',
-            'Ik zoek een parttime baan als ontwerper in of rond Alkmaar. We kunnen praten in het Nederlands, Engels of Russisch.',
-            'Ищу работу дизайнером на неполную неделю в Алкмаре или рядом. Говорю на нидерландском, английском и русском.'],
-  mail: ['Send an email', 'Stuur een mail', 'Написать'],
-  copy: ['Copy address', 'Kopieer adres', 'Скопировать адрес'],
-  copied: ['Address copied', 'Adres gekopieerd', 'Адрес скопирован'],
-  undated: ['Also', 'En ook', 'И ещё'],
-  portrait: ['Portrait of Dmitry in a grey T-shirt', 'Portret van Dmitry in een grijs T-shirt', 'Портрет Дмитрия в серой футболке'],
-  bar: ['Level of the colour', 'Hoogte van de kleur', 'Уровень заливки'],
-};
-
-// About: one sentence in three lines, with text and tools under each line. The portrait stands beside it.
-const ABOUT = [
-  { line: ['I draw the logo,', 'Ik teken het logo,', 'Рисую логотип,'],
-    text: ['Identity, print, packaging and campaigns. Since March 2025 I also do this as a volunteer on the media team of Alkmaar Pride.',
-           'Huisstijl, drukwerk, verpakking en campagnes. Sinds maart 2025 doe ik dat ook als vrijwilliger in het mediateam van Alkmaar Pride.',
-           'Айдентика, полиграфия, упаковка и кампании. С марта 2025 года делаю это и как волонтёр в медиакоманде Alkmaar Pride.'],
-    kit: 'Illustrator, Photoshop, InDesign, Mailchimp' },
-  { line: ['shoot the product', 'fotografeer het product', 'снимаю продукт'],
-    text: ['Ten years of experience in design and photography: products, concerts, portraits, nature.',
-           'Tien jaar ervaring in design en fotografie: producten, concerten, portretten, natuur.',
-           'Десять лет в дизайне и фотографии: предметка, концерты, портреты, природа.'],
-    kit: 'Lightroom, Photoshop' },
-  { line: ['and build the page.', 'en bouw de pagina.', 'и собираю сайт.'],
-    text: ['UI, UX and front end. My background is ICT engineering, so I like grids and systems that still work when the content changes. On my own time I build DM, a Telegram bot that sorts out my mornings.',
-           'UI, UX en front-end. Ik heb een achtergrond in ICT-engineering, dus ik hou van grids en systemen die blijven werken als de inhoud verandert. In mijn eigen tijd bouw ik DM, een Telegram-bot die mijn ochtend regelt.',
-           'UI, UX и фронтенд. По образованию я ИТ-инженер, поэтому люблю сетки и системы, которые не ломаются, когда меняется контент. В свободное время делаю DM - телеграм-бота, который собирает моё утро.'],
-    kit: 'Figma, HTML, CSS, JavaScript, SvelteKit, Python' },
-];
+// Texts, projects, photos and concerts live in data/*.json and are edited at https://app.pagescms.org (forms: .pages.yml).
+// This file loads them, turns every text into [English, Dutch, Russian] and starts app.js.
 
 // Page colours: [deep, near the surface]
 const FILL = {
@@ -54,161 +7,30 @@ const FILL = {
   contact: ['#bfc3bc', '#bfc3bc'], tide: ['#000', '#000'],
 };
 
-// cut: transparent picture for the poster, img/cut-<name>.webp. images: [file, width, height, alt]
-const PROJECTS = [
-  { id: 'alkmaar-pride', name: 'Alkmaar Pride', cut: 'pride-hang', alt: ['A smiling wedge of cheese hanging from the title by its hands', 'Een lachende punt kaas hangt met zijn handen aan de titel', 'Улыбающийся кусок сыра висит на заголовке, держась руками'],
-    // the mascot holds on to two letters of the name: picture width, both hands in it, and where they hold the last word: [letter, distance from its left edge in font sizes, minus = from its right edge]; row is the height of the picture rows inside the project
-    hang: { width: 1076, hands: [[110, 238], [899, 222]], hold: [[1, .2], [3, -.37]] }, row: 'clamp(250px,26vw,460px)',
-    fill: ['#3c5cff', '#6b8bff'], ink: '#fff',
-    line: ['A mascot, merchandise and a look for the city\'s Pride.', 'Een mascotte, merchandise en een eigen stijl voor de Pride van de stad.', 'Маскот, мерч и стиль для городского прайда.'],
-    text: ['The white tower on pink, with the rainbow running straight through its gate. Alkmaar is the cheese city, so a wedge of cheese hangs from the logo and carries the flag. I also designed posters, stickers and things to wear, and prepared everything for print. The redesign of the website is in progress.',
-           'De witte toren op roze, met de regenboog dwars door de poort. Alkmaar is de kaasstad, dus een punt kaas hangt aan het logo en draagt de vlag. Ik ontwierp ook posters, stickers en dingen om te dragen, en maakte alles drukklaar. Aan het nieuwe ontwerp van de website wordt gewerkt.',
-           'Белая башня на розовом, радуга проходит прямо через её ворота. Алкмар - город сыра, поэтому на логотипе висит кусок сыра, и он же носит флаг. Ещё я сделал постеры, стикеры и вещи, и подготовил всё к печати. Сейчас в работе новый сайт.'],
-    role: ['Volunteer designer, media team', 'Vrijwillig ontwerper, mediateam', 'Дизайнер-волонтёр, медиакоманда'], tools: 'Illustrator, Photoshop, Lightroom',
-    link: ['alkmaarpride.nl', 'https://alkmaarpride.nl'],
-    images: [['pride-logo.webp', 1600, 1600, ['Alkmaar Pride logo with the wedge of cheese hanging from it', 'Logo van Alkmaar Pride met de punt kaas die eraan hangt', 'Логотип Alkmaar Pride, на котором висит кусок сыра']], ['cut-pride.webp', 1766, 1720, ['A smiling wedge of cheese waving the pink Alkmaar Pride flag', 'Een lachende punt kaas zwaait met de roze vlag van Alkmaar Pride', 'Улыбающийся кусок сыра машет розовым флагом Alkmaar Pride']], ['pride-glasses.jpg', 1152, 864, ['Pink sunglasses with the Alkmaar Pride logo on the arm', 'Roze zonnebril met het logo van Alkmaar Pride op de poot', 'Розовые очки с логотипом Alkmaar Pride на дужке']]] },
-  { id: 'vitasystem', name: 'Vitasystem', cut: 'vita', fill: ['#ff5c88', '#ff86a6'], ink: '#000',
-    line: ['In-store campaign and photography for a vitamin water.', 'Winkelcampagne en fotografie voor een vitaminewater.', 'Реклама в магазинах и съёмка для витаминной воды.'],
-    text: ['Three flavours, three colours, one layout. I designed the visuals for the screens in shops, made brochures and social content, and photographed the bottles outdoors.',
-           'Drie smaken, drie kleuren, één layout. Ik ontwierp de beelden voor de schermen in winkels, maakte brochures en content voor sociale media, en fotografeerde de flessen buiten.',
-           'Три вкуса, три цвета, одна сетка. Я сделал макеты для экранов в магазинах, брошюры и контент для соцсетей, а бутылки снял на улице.'],
-    role: ['Campaign design, photography', 'Campagneontwerp, fotografie', 'Дизайн кампании, фотография'], tools: 'Illustrator, Photoshop, Lightroom',
-    images: [['cut-vita.webp', 1526, 1501, ['Three bottles: Active, Immuno and Detox', 'Drie flessen: Active, Immuno en Detox', 'Три бутылки: Active, Immuno и Detox']], ['vita-active.webp', 2560, 1440, ['Pink campaign visual with a bottle and flying berries', 'Roze campagnebeeld met een fles en vliegende bessen', 'Розовый макет с бутылкой и летящими ягодами']], ['vita-immuno.webp', 2560, 1440, ['Blue campaign visual with a bottle and yellow berries', 'Blauw campagnebeeld met een fles en gele bessen', 'Синий макет с бутылкой и жёлтыми ягодами']], ['vita-snow.jpg', 755, 998, ['Hand holding a bottle in front of snowy mountains', 'Hand met een fles voor besneeuwde bergen', 'Рука с бутылкой на фоне снежных гор']], ['vita-blossom.jpg', 755, 999, ['Bottle between white blossom', 'Fles tussen witte bloesem', 'Бутылка среди белых цветов']]] },
-  { id: 'plan-b', name: 'Plan B', cut: 'planb', fill: ['#ffd000', '#ffe04a'], ink: '#000',
-    line: ['Photography, shop screens and print for an energy drink.', 'Fotografie, winkelschermen en drukwerk voor een energiedrank.', 'Съёмка, экраны в магазинах и полиграфия для энергетика.'],
-    text: ['I photographed the cans for social media and designed what hung around them: screens in shops, branded fridges, T-shirts and sales presentations.',
-           'Ik fotografeerde de blikjes voor sociale media en ontwierp wat eromheen hing: schermen in winkels, koelkasten, T-shirts en verkooppresentaties.',
-           'Я снимал банки для соцсетей и делал всё вокруг них: экраны в магазинах, фирменные холодильники, футболки и презентации.'],
-    role: ['Photography, campaign and print design', 'Fotografie, campagne en drukwerk', 'Фотография, реклама, полиграфия'], tools: 'Illustrator, Photoshop, Lightroom',
-    images: [['planb-row.jpg', 1920, 1080, ['Rows of yellow and black cans on black', 'Rijen gele en zwarte blikjes op zwart', 'Ряды жёлтых и чёрных банок на чёрном']], ['planb-spruce.jpg', 839, 1112, ['Yellow can lying in blue spruce', 'Geel blikje in een blauwspar', 'Жёлтая банка в ветках голубой ели']], ['planb-bag.jpg', 807, 1112, ['Cotton bag and a can among red autumn leaves', 'Katoenen tas en een blikje tussen rode herfstbladeren', 'Сумка и банка среди красных осенних листьев']], ['cut-planb.webp', 1238, 1574, ['One black and one yellow can', 'Een zwart en een geel blikje', 'Чёрная и жёлтая банки']]] },
-  { id: 'kadba', name: 'KADBA', cut: 'kadba', alt: ['White KADBA boxes, one closed and one open', 'Witte dozen van KADBA, één dicht en één open', 'Белые коробки KADBA, закрытая и открытая'], fill: ['#f0202a', '#ff4a48'], ink: '#000',
-    line: ['Logo, packaging and a website for machine parts.', 'Logo, verpakking en een website voor machineonderdelen.', 'Логотип, упаковка и сайт для запчастей к технике.'],
-    text: ['A full set for a supplier of machine parts: the logo, boxes and business cards, then the interface in Figma and the front-end code in SvelteKit.',
-           'Een compleet pakket voor een leverancier van machineonderdelen: logo, dozen en visitekaartjes, daarna de interface in Figma en de front-end in SvelteKit.',
-           'Полный комплект для поставщика запчастей: логотип, коробки и визитки, затем интерфейс в Figma и фронтенд на SvelteKit.'],
-    role: ['Identity, packaging, UI design, front-end', 'Huisstijl, verpakking, UI-ontwerp, front-end', 'Айдентика, упаковка, UI-дизайн, фронтенд'], tools: 'Figma, Illustrator, SvelteKit, JavaScript',
-    images: [['box-closed.webp', 812, 1800, ['Closed white box with the grey and red logo', 'Gesloten witte doos met het grijs-rode logo', 'Закрытая белая коробка с серо-красным логотипом']], ['box-open.webp', 900, 1800, ['The same box with its lid open', 'Dezelfde doos met open deksel', 'Та же коробка с открытой крышкой']], ['box-logo.webp', 1770, 1620, ['Close-up of the logo over a dotted world map', 'Close-up van het logo op een wereldkaart van stippen', 'Логотип крупно на карте мира из точек']], ['kadba-app.webp', 2560, 1440, ['Website screens on phones: catalogue, form, contact', 'Schermen van de website op telefoons: catalogus, formulier, contact', 'Экраны сайта на телефонах: каталог, форма, контакты']]] },
-  { id: 'dm', name: 'DM', cut: 'dm', alt: ['Two phones with the day of DM: weather by the hour, a dish, a phrase and a film', 'Twee telefoons met de dag van DM: het weer per uur, een gerecht, een zin en een film', 'Два телефона с днём из DM: погода по часам, блюдо, фраза и фильм'], fill: ['#3d0820', '#5e1535'], ink: '#fff', row: 'clamp(250px,26vw,460px)',
-    line: ['A Telegram bot that gets my day ready while I sleep.', 'Een Telegram-bot die mijn dag klaarzet terwijl ik slaap.', 'Телеграм-бот, который собирает мой день, пока я сплю.'],
-    text: ['DM is short for Daily Manager. The bot checks the weather, picks an outfit from your own wardrobe and suggests a dish, a film and a phrase in the language you are learning. The same day also opens as one web page. The logo, the icons and the page share one system: solid white blocks on pink with narrow slits between them.',
-           'DM staat voor Daily Manager. De bot kijkt naar het weer, kiest kleding uit je eigen kast en geeft je een gerecht, een film en een zin in de taal die je leert. Dezelfde dag staat ook op één webpagina. Logo, iconen en pagina volgen één systeem: witte blokken op roze met smalle spleten ertussen.',
-           'DM - это Daily Manager. Бот смотрит погоду, собирает образ из вещей в твоём шкафу, предлагает блюдо, фильм и фразу на языке, который ты учишь. Тот же день открывается одной страницей на сайте. Логотип, иконки и страница держатся на одной системе: белые блоки на розовом и узкие прорези между ними.'],
-    role: ['Concept, identity, interface, development', 'Concept, huisstijl, interface, ontwikkeling', 'Идея, айдентика, интерфейс, разработка'], tools: 'Python, HTML, CSS, JavaScript, Cloudflare',
-    link: ['dm.inf-sp.workers.dev', 'https://dm.inf-sp.workers.dev'],
-    images: [['dm-day.webp', 2000, 2104, ['The day on a computer: rain by the hour, clothes and a dish', 'De dag op een computer: regen per uur, kleding en een gerecht', 'День на компьютере: дождь по часам, одежда и блюдо']], ['dm-icons.webp', 1920, 1440, ['Twelve white icons on pink', 'Twaalf witte iconen op roze', 'Двенадцать белых иконок на розовом']], ['cut-dm.webp', 1744, 1875, ['The same day on two phones', 'Dezelfde dag op twee telefoons', 'Тот же день на двух телефонах']]] },
-];
+// A picture that holds on to two letters of the name: picture width, both hands in it, and where they hold the last word:
+// [letter, distance from its left edge in font sizes, minus = from its right edge]
+const HANG = { 'pride-hang': { width: 1076, hands: [[110, 238], [899, 222]], hold: [[1, .2], [3, -.37]] } };
 
-// Genre plates. Put an album link in url and the plate becomes a link.
-const GENRES = [
-  { name: ['Concerts', 'Concerten', 'Концерты'], color: '#ff5c88', url: '#concerts' },
-  { name: ['Reportage', 'Reportage', 'Репортажи'], color: '#ff9430', url: '#reportage' },
-  { name: ['Nature', 'Natuur', 'Природа'], color: '#2fd37a', url: 'https://drive.google.com/drive/folders/1pAVb4SmcFjDklBn2raZo0Z1WFjXCXIKD' },
-  { name: ['Animals', 'Dieren', 'Животные'], color: '#c58bff', url: 'https://drive.google.com/drive/folders/1T1yyjXYZf3ClzPepfCjDHTeZ72hFWAYg' },
-  { name: ['Cities', 'Steden', 'Города'], color: '#3fd0ff', url: 'https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd' },
-  { name: ['Macro', 'Macro', 'Макро'], color: '#d6f24b', url: 'https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84' },
-  { name: ['Courtyard wells', 'Lichthoven', 'Дворы-колодцы'], color: '#ffb3a0', url: 'https://drive.google.com/drive/folders/1RubsjbSZn17BZIxmhl2vPskO64yIO-QF' },
-  { name: ['Portrait', 'Portret', 'Портрет'], color: '#ffd000', url: '#portrait' },
-  { name: ['Wedding', 'Bruiloft', 'Свадьба'], color: '#ff4b3e', url: '#wedding' },
-  { name: ['Product', 'Product', 'Предметка'], color: '#6b8bff', url: '' },
-];
+let T, ABOUT, PROJECTS, GENRES, SERIES, ACTS, REPORTS;
+{
+  const get = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(`${name}: ${r.status}`)));
+  const tr = t => [t?.en || '', t?.nl || t?.en || '', t?.ru || t?.en || ''];
+  const stem = path => path.split('/').pop().replace(/^cut-|\.\w+$/g, '');
+  const album = a => [a.name, a.latin || '', (a.date || '').split('-').reverse().join('.'), a.link || ''];
 
-// Photo series by genre. id is the link of the genre's plate in GENRES without the #. A shoot is three photos, a genre can have several shoots.
-// file: name in img/ without .webp (a small copy lies next to it as <file>-s.webp). r: width / height, .75 when left out.
-// x, y: where the face is, from the left and from the top, 0 to 1. A closed strip keeps this point in view.
-const SERIES = [
-  { id: 'portrait', shoots: [
-    [{ file: 'portrait-1-1', x: .43, y: .40, alt: ['Close-up of a woman with long red hair, one hand behind her head', 'Close-up van een vrouw met lang rood haar, één hand achter haar hoofd', 'Крупный план: девушка с длинными рыжими волосами, рука за головой'] },
-     { file: 'portrait-1-2', x: .53, y: .38, alt: ['The same woman against a pale plaster wall, hand at her chin', 'Dezelfde vrouw voor een lichte gestucte muur, hand bij haar kin', 'Она же у светлой оштукатуренной стены, рука у подбородка'] },
-     { file: 'portrait-1-4', x: .51, y: .24, alt: ['Full length beside a tall mirror and palms', 'Ten voeten uit naast een hoge spiegel en palmen', 'В полный рост у высокого зеркала и пальм'] }],
-    [{ file: 'portrait-2-1', x: .47, y: .40, alt: ['Woman with dark curls in a beige jumper, leaning on a wooden table', 'Vrouw met donkere krullen in een beige trui, leunend op een houten tafel', 'Девушка с тёмными локонами в бежевом свитере у деревянного стола'] },
-     { file: 'portrait-2-2', x: .57, y: .31, alt: ['She sits on a chair in a black leather jacket', 'Ze zit op een stoel in een zwart leren jack', 'Она сидит на стуле в чёрной кожаной куртке'] },
-     { file: 'portrait-2-3', x: .48, y: .28, alt: ['She stands by the table with dried grasses in a gold can', 'Ze staat bij de tafel met gedroogd gras in een gouden bus', 'Она стоит у стола, на нём сухие травы в золотом бидоне'] }],
-  ] },
-  { id: 'wedding', shoots: [
-    [{ file: 'wedding-1-1', x: .60, y: .24, alt: ['Bride in a white dress and red trainers on a roof, face behind a bouquet', 'Bruid in een witte jurk en rode sneakers op een dak, haar gezicht achter een boeket', 'Невеста в белом платье и красных кедах на крыше, лицо за букетом'] },
-     { file: 'wedding-1-2', x: .57, y: .42, alt: ['The couple from behind, looking out over the city roofs', 'Het paar van achteren, uitkijkend over de daken van de stad', 'Пара со спины смотрит на городские крыши'] },
-     { file: 'wedding-1-3', x: .45, y: .45, alt: ['The couple laughing on the roof, a church spire behind them', 'Het paar lacht op het dak, met een torenspits achter hen', 'Пара смеётся на крыше, за ними шпиль собора'] }],
-  ] },
-];
-
-const ACTS = [
-  ['Trancemission', '', '14.02.2020', 'https://drive.google.com/drive/folders/1G9OeO2KnQ_2v4ekP6qMyb2Z8taCSrYMo'],
-  ['Полина Гагарина', 'Polina Gagarina', '25.12.2019', 'https://drive.google.com/drive/folders/1XJYw0J4DsjxAFBl8KMYtB9Km5jZJUZNw'],
-  ['Мумий Тролль', 'Mumiy Troll', '05.12.2019', 'https://drive.google.com/drive/folders/1LkheW8rS80FMeViXEj72uGHlw3uRmTGM'],
-  ['Владимир Пресняков', 'Vladimir Presnyakov', '03.12.2019', 'https://drive.google.com/drive/folders/1TYSaH-wwctR0pPMDFDCvmJCRNkpxV4qj'],
-  ['Artik & Asti', '', '15.11.2019', 'https://drive.google.com/drive/folders/1nOKa_ee8GsUHXEtpq6PhAwlc8rmLWH4J'],
-  ['Руки Вверх', 'Ruki Vverh', '08.11.2019', 'https://drive.google.com/drive/folders/13L1NOFX5T1aTmQ7wBHEGhr3khmzb2DK7'],
-  ['Сергей Лазарев', 'Sergey Lazarev', '06.11.2019', 'https://drive.google.com/drive/folders/1ozHF8w4t1FosH9pBLOkMK_A_xlIq5Hi8'],
-  ['СУПЕРДИСКОТЕКА 90-х', 'Superdiskoteka 90s', '19.10.2019', 'https://drive.google.com/drive/folders/1J34bF7K_tZRO00r-BGzfvYKG3M4V-sEJ'],
-  ['Тима Белорусских', 'Tima Belorusskih', '18.10.2019', 'https://drive.google.com/drive/folders/1hlsEPRx7q9wdzMRVW89bjdE-ucPgMpCt'],
-  ['ENIGMA', '', '10.10.2019', 'https://drive.google.com/drive/folders/1nUOguflKPR0GVcxSj1bsaBXeVyDvEWq7'],
-  ['Артур Пирожков', 'Artur Pirozhkov', '28.09.2019', 'https://drive.google.com/drive/folders/1CgJHqzF0Yd4mbTs_BEYVybKXjcrmHyhm'],
-  ['PVRIS', '', '27.08.2019', 'https://drive.google.com/drive/folders/1PfluI8MLDH-GAwzudson9OeHA_XK6mbS'],
-  ['Нуки', 'Nuki', '06.06.2019', 'https://drive.google.com/drive/folders/1l87LvCvJaJ5rEVcMUEBE-z4loMAeZgTz'],
-  ['Пикник', 'Piknik', '10.04.2019', 'https://drive.google.com/drive/folders/1tPn9rX1PpTMQmmN9wNCoS0JrjvgM-RTZ'],
-  ['Четыре апреля', 'Chetyre Aprelya', '04.04.2019', 'https://drive.google.com/drive/folders/1TOWc1LmXRIjqaqFYkQbSxwKddE-CSvdU'],
-  ['Artik & Asti', '', '07.03.2019', 'https://drive.google.com/drive/folders/1ZX4qs-VUKyK6e2naU6nC-KoVUJIIgpeR'],
-  ['Years & Years', '', '17.02.2019', 'https://drive.google.com/drive/folders/1ogq6wAVxaV9ver4smG476hd4i4H1QAN6'],
-  ['МЕЛЬНИЦА', 'Melnitsa', '08.01.2019', 'https://drive.google.com/drive/folders/1hQeEqJ69aXxAAOxuaexaT591fjeeeDMQ'],
-  ['Макс Барских', 'Max Barskih', '16.12.2018', 'https://drive.google.com/drive/folders/1MPwI2HJT1t66H1DxMAb1qO3LBC3PIeUM'],
-  ['СУПЕРДИСКОТЕКА 90-х', 'Superdiskoteka 90s', '20.10.2018', 'https://drive.google.com/drive/folders/1dvS_qm2EUHQtN2JNUZn_1n-5AFGrUJ_7'],
-  ['СЛОТ', 'SLOT', '13.10.2018', 'https://drive.google.com/drive/folders/18N2K8Fb6rL6zDmPHX3Q1VaA_9pWthVmF'],
-  ['Trancemission Fantasy', '', '12.10.2018', 'https://drive.google.com/drive/folders/18FI6MhBMnrPKqH3JROLD0ZZ_LoBemejf'],
-  ['OOMPH!', '', '16.09.2018', 'https://drive.google.com/drive/folders/1eELWAw3T-gS0yk2ScN_vrHeDjwbcTGdA'],
-  ['КОПЕНGАGЕН', 'Kopengagen', '01.09.2018', 'https://drive.google.com/drive/folders/1H8Nq8C-ugDyaD16WXEd9I_opVKcK3wHm'],
-  ['Rise Against', '', '13.06.2018', 'https://drive.google.com/drive/folders/190yEPrzcxfWjMxsb8iBOgddkJsJS4buP'],
-  ['ЛУНА', 'LUNA', '03.06.2018', 'https://drive.google.com/drive/folders/1GfH-nh6-FmOwxwQhbcYAFi93lPed2wGf'],
-  ['Evanescence', '', '15.03.2018', 'https://drive.google.com/drive/folders/15eC5ntLGNMb9hIksqN-TdGuUCn4d0rZi'],
-  ['Pompeya', '', '15.12.2017', 'https://drive.google.com/drive/folders/1pT5vUB5W-8Lndrga6wvvad78GRjJiWfG'],
-  ['LOBODA', '', '09.12.2017', 'https://drive.google.com/drive/folders/1ZuernqCBlQPaejfk26QILm4QCOrfcaWm'],
-  ['Темникова', 'Temnikova', '13.10.2017', 'https://drive.google.com/drive/folders/1rqwAwqVDMq0ELazKlEs07E6dL2H7xHCh'],
-  ['Arch Enemy', '', '04.10.2017', 'https://drive.google.com/drive/folders/1ScGnkOJRP9S8GPFEG9OuXk0bWikObMgY'],
-  ['Breaking Benjamin', '', '11.08.2017', 'https://drive.google.com/drive/folders/173NObUFgwpaoVnkqco-UY2rv5wPon4Fn'],
-  ['Crystal Castles', '', '19.07.2017', 'https://drive.google.com/drive/folders/1dGoLex-f7sx0V5HCgkatx-S2aELu0JOg'],
-  ['ARTEMIEV', '', '01.07.2017', 'https://drive.google.com/drive/folders/1BmT6XTpcnEtt3AwYQFvFN7pdjhNMn6QY'],
-  ['Ocean Jet', '', '22.04.2017', 'https://drive.google.com/drive/folders/1_MpepAX0xH16LmoGSxo-X8BuJMp11KoN'],
-  ['Phantogram', '', '08.04.2017', 'https://drive.google.com/drive/folders/1qgNyGT4wcnv7evLefZ7pQVlPcv-6pb1K'],
-  ['СЛОТ', 'SLOT', '04.11.2016', 'https://drive.google.com/drive/folders/1o7xgbuCcidYwliP3xAe7FXVZRjg7Ql8c'],
-  ['TRACKTOR BOWLING', '', '07.10.2016', 'https://drive.google.com/drive/folders/1gZGRT1dLYoso4XTNffe0dAhSq68eqRqM'],
-  ['Breaking Benjamin', '', '18.06.2016', 'https://drive.google.com/drive/folders/1WfJVZLJohuSzj7PL5LQwAGnX0Lu2eMSW'],
-  ['Площадь Восстания', 'Ploshchad Vosstaniya', '07.02.2016', 'https://drive.google.com/drive/folders/1F7h_sZdm7NwuoVdJkvxDYewCl5pRpKya'],
-  ['Четыре апреля', 'Chetyre Aprelya', '08.01.2016', 'https://drive.google.com/drive/folders/1TOWc1LmXRIjqaqFYkQbSxwKddE-CSvdU'],
-  ['Quest Pistols', '', '13.11.2015', 'https://drive.google.com/drive/folders/12X-tErZfwMvmQAssgwqYzJZZH4p8Lxos'],
-  ['Jamie xx', '', '31.10.2015', 'https://drive.google.com/drive/folders/1yxDKwNTeSsAdrq2bqP9R_Km7LLcrNgM7'],
-  ['Tinavie', '', '25.09.2015', 'https://drive.google.com/drive/folders/13k32OMAtx7wYgBMhwBcgwGjxBG6vW0gj'],
-  ['АБСТРАСЕНЦИЯ', 'Abstrasentsiya', '23.05.2015', 'https://drive.google.com/drive/folders/1sI3O3HhGwB4gU29CaVTWbM6Df7i_y_yL'],
-  ['Emika', '', '13.05.2015', 'https://drive.google.com/drive/folders/1rwiLxFeogsI_ZlWIRsvcmZ0otb2jQO8y'],
-  ['Ocean Jet', '', '11.05.2015', 'https://drive.google.com/drive/folders/1_MpepAX0xH16LmoGSxo-X8BuJMp11KoN'],
-  ['СЛОТ', 'SLOT', '14.03.2015', 'https://drive.google.com/drive/folders/1ugbE7cao3YftMMHSQHNpxbjTJbTFSpSX'],
-  ['Наргиз', 'Nargiz', '13.03.2015', 'https://drive.google.com/drive/folders/1Z740u1t42QMNEQB7PQeVw-ftZ5sZ3Jzi'],
-  ['Alai Oli', '', '08.03.2015', 'https://drive.google.com/drive/folders/1nsOJpcnKUdjmO9l9KGXtbWrLv068HCXT'],
-  ['Tinavie', '', '21.02.2015', 'https://drive.google.com/drive/folders/13k32OMAtx7wYgBMhwBcgwGjxBG6vW0gj'],
-  ['Xandria', '', '23.01.2015', 'https://drive.google.com/drive/folders/1IFg5p06Sl-2KaUSbxKvYliZk0QUvFksc'],
-  ['Pompeya', '', '19.12.2014', 'https://drive.google.com/drive/folders/1oYmF6In_DknRtlS5psTlGYIKlMKUG-_1'],
-  ['Amaranthe', '', '12.12.2014', 'https://drive.google.com/drive/folders/1hwnpzojGWa_nTASXMS9d-bceQ919nUoG'],
-  ['Ария', 'Aria', '28.11.2014', 'https://drive.google.com/drive/folders/1MxUXD4PcIh2T82So263XUxGzpoIrneh3'],
-  ['Линда', 'Linda', '23.11.2014', 'https://drive.google.com/drive/folders/1qHgGT6Xv7CPXThNd5AtugMtcxwaY3hCu'],
-  ['Skillet', '', '14.11.2014', 'https://drive.google.com/drive/folders/1R3T3TlcoD_5zY-rq81HIjcSdBXcj60kY'],
-  ['Yamato', '', '12.11.2014', 'https://drive.google.com/drive/folders/1Mo-EvJOhsoCpiRJ8solDQ-hBIN3L0pB_'],
-  ['Flëur', '', '24.10.2014', 'https://drive.google.com/drive/folders/1oGlEs2_kkT_29i1G8Pke4IrA2xQP34b1'],
-  ['Четыре апреля', 'Chetyre Aprelya', '05.10.2014', 'https://drive.google.com/drive/folders/1TOWc1LmXRIjqaqFYkQbSxwKddE-CSvdU'],
-  ['Three Days Grace', '', '21.09.2014', 'https://drive.google.com/drive/folders/1wSizdTKloQb4rGEfqJH-fXA1k2VMlIIj'],
-  ["L'One", '', '14.09.2014', 'https://drive.google.com/drive/folders/1zdZhg5hgozedZUW1gO3estCA_wiZHHB7'],
-  ['Serebro', '', '14.09.2014', 'https://drive.google.com/drive/folders/1zdZhg5hgozedZUW1gO3estCA_wiZHHB7'],
-  ['IdeЯ Fix', 'Ideya Fix', '07.09.2014', 'https://drive.google.com/drive/folders/1nJ7hEAdd75RewkqUVo_jyeXZjsDa3r1O'],
-  ['Vanilla Sky', '', '04.04.2014', 'https://drive.google.com/drive/folders/1zKse1Axi42qqbvEmHvzlmxPVIMKAVgy5'],
-];
-
-// Reportage: shows and city events, same format as the concerts
-const REPORTS = [
-  ['Alkmaar Pride Grachtenparade', '', '30.05.2026', 'https://drive.google.com/drive/folders/18A2DXh52LogzdmuBmeiQnVY4XLX1zXr2'],
-  ['Alkmaar Pride Queer Markt', '', '23.05.2026', 'https://drive.google.com/drive/folders/1lASnRM_f-SHWOe6gBxF91CbCgmbmq6M8'],
-  ['Alkmaar Pride Grachtenparade', '', '31.05.2025', 'https://drive.google.com/drive/folders/1P7y3AATypUtX55CQYwWsmhBNIP5S2G2N'],
-  ['Alkmaar Pride Queer Markt', '', '24.05.2025', 'https://drive.google.com/drive/folders/18PFZ1S3KTYHm0uqNUA-2tw38J-60UfmU'],
-  ['День молодёжи', 'Youth Day', '30.06.2018', 'https://drive.google.com/drive/folders/1KaEk9fqhBxOlHawrVpc8kWKrxe2D0dy3'],
-  ['Живой', 'Zhivoy', '22.08.2015', 'https://drive.google.com/drive/folders/16JAyo3t73EBG5VGTwowk-ydCfBdC9IVl'],
-  ['Живой', 'Zhivoy', '23.08.2014', 'https://drive.google.com/drive/folders/16JAyo3t73EBG5VGTwowk-ydCfBdC9IVl'],
-  ['Бал Роботов', 'Robots Ball', '30.12.2014', 'https://drive.google.com/drive/folders/1t_254Wlzykzc5TOiQY-1J0JkuQR_IDuS'],
-  ['РоссияFX', 'RussiaFX', '24.08.2014', 'https://drive.google.com/drive/folders/14ed-iWzYTQcGMat802l_3_JpDJw8H3jy'],
-  ['Zombie Walk', '', '16.08.2014', 'https://drive.google.com/drive/folders/1p4Buqe-ayAQu0nAseXmAMh04tLKUnrIe'],
-];
+  Promise.all(['texts', 'about', 'projects', 'photos', 'concerts', 'reportage'].map(get)).then(([texts, about, projects, photos, concerts, reportage]) => {
+    T = Object.fromEntries(Object.values(texts).flatMap(Object.entries).map(([k, t]) => [k, tr(t)]));
+    ABOUT = about.map(b => ({ line: tr(b.line), text: tr(b.text), kit: b.kit || '' }));
+    PROJECTS = projects.filter(p => p.poster).map(p => ({
+      id: p.id, name: p.name, cut: stem(p.poster), poster: p.poster, alt: tr(p.posterAlt), hang: /\S \S/.test(p.name) ? HANG[stem(p.poster)] : undefined,
+      fill: [p.color, p.colorTop || p.color], ink: p.ink, row: p.low ? 'clamp(250px,26vw,460px)' : '',
+      line: tr(p.line), text: tr(p.text), role: tr(p.role), tools: p.tools || '', link: p.link,
+      extra: (p.extra || []).map(e => [tr(e.label), tr(e.value)]),
+      images: (p.images || []).filter(m => m.image).map(m => [m.image, tr(m.alt)]),
+    }));
+    GENRES = photos.map(g => ({ id: g.id, name: tr(g.name), color: g.color, url: g.shoots?.length ? `#${g.id}` : g.link || '' }));
+    SERIES = photos.filter(g => g.shoots?.length).map(g => ({ id: g.id, shoots: g.shoots.map(s => (s.photos || []).filter(p => p.image).map(p => ({ file: p.image, x: (p.x ?? 50) / 100, y: (p.y ?? 35) / 100, alt: tr(p.alt) }))).filter(s => s.length) }));
+    ACTS = concerts.map(album); REPORTS = reportage.map(album);
+    document.head.append(Object.assign(document.createElement('script'), { src: 'app.js?v=8' }));
+  });
+}

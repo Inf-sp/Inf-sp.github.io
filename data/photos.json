@@ -1,0 +1,213 @@
+[
+  {
+    "name": {
+      "en": "Concerts",
+      "nl": "Concerten",
+      "ru": "Концерты"
+    },
+    "id": "concerts-list",
+    "color": "#ff5c88",
+    "link": "#concerts",
+    "shoots": []
+  },
+  {
+    "name": {
+      "en": "Reportage",
+      "nl": "Reportage",
+      "ru": "Репортажи"
+    },
+    "id": "reportage-list",
+    "color": "#ff9430",
+    "link": "#reportage",
+    "shoots": []
+  },
+  {
+    "name": {
+      "en": "Nature",
+      "nl": "Natuur",
+      "ru": "Природа"
+    },
+    "id": "nature",
+    "color": "#2fd37a",
+    "link": "https://drive.google.com/drive/folders/1pAVb4SmcFjDklBn2raZo0Z1WFjXCXIKD",
+    "shoots": []
+  },
+  {
+    "name": {
+      "en": "Animals",
+      "nl": "Dieren",
+      "ru": "Животные"
+    },
+    "id": "animals",
+    "color": "#c58bff",
+    "link": "https://drive.google.com/drive/folders/1T1yyjXYZf3ClzPepfCjDHTeZ72hFWAYg",
+    "shoots": []
+  },
+  {
+    "name": {
+      "en": "Cities",
+      "nl": "Steden",
+      "ru": "Города"
+    },
+    "id": "cities",
+    "color": "#3fd0ff",
+    "link": "https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd",
+    "shoots": []
+  },
+  {
+    "name": {
+      "en": "Macro",
+      "nl": "Macro",
+      "ru": "Макро"
+    },
+    "id": "macro",
+    "color": "#d6f24b",
+    "link": "https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84",
+    "shoots": []
+  },
+  {
+    "name": {
+      "en": "Courtyard wells",
+      "nl": "Lichthoven",
+      "ru": "Дворы-колодцы"
+    },
+    "id": "courtyard-wells",
+    "color": "#ffb3a0",
+    "link": "https://drive.google.com/drive/folders/1RubsjbSZn17BZIxmhl2vPskO64yIO-QF",
+    "shoots": []
+  },
+  {
+    "name": {
+      "en": "Portrait",
+      "nl": "Portret",
+      "ru": "Портрет"
+    },
+    "id": "portrait",
+    "color": "#ffd000",
+    "shoots": [
+      {
+        "photos": [
+          {
+            "image": "img/portrait-1-1.webp",
+            "alt": {
+              "en": "Close-up of a woman with long red hair, one hand behind her head",
+              "nl": "Close-up van een vrouw met lang rood haar, één hand achter haar hoofd",
+              "ru": "Крупный план: девушка с длинными рыжими волосами, рука за головой"
+            },
+            "x": 43,
+            "y": 40
+          },
+          {
+            "image": "img/portrait-1-2.webp",
+            "alt": {
+              "en": "The same woman against a pale plaster wall, hand at her chin",
+              "nl": "Dezelfde vrouw voor een lichte gestucte muur, hand bij haar kin",
+              "ru": "Она же у светлой оштукатуренной стены, рука у подбородка"
+            },
+            "x": 53,
+            "y": 38
+          },
+          {
+            "image": "img/portrait-1-4.webp",
+            "alt": {
+              "en": "Full length beside a tall mirror and palms",
+              "nl": "Ten voeten uit naast een hoge spiegel en palmen",
+              "ru": "В полный рост у высокого зеркала и пальм"
+            },
+            "x": 51,
+            "y": 24
+          }
+        ]
+      },
+      {
+        "photos": [
+          {
+            "image": "img/portrait-2-1.webp",
+            "alt": {
+              "en": "Woman with dark curls in a beige jumper, leaning on a wooden table",
+              "nl": "Vrouw met donkere krullen in een beige trui, leunend op een houten tafel",
+              "ru": "Девушка с тёмными локонами в бежевом свитере у деревянного стола"
+            },
+            "x": 47,
+            "y": 40
+          },
+          {
+            "image": "img/portrait-2-2.webp",
+            "alt": {
+              "en": "She sits on a chair in a black leather jacket",
+              "nl": "Ze zit op een stoel in een zwart leren jack",
+              "ru": "Она сидит на стуле в чёрной кожаной куртке"
+            },
+            "x": 57,
+            "y": 31
+          },
+          {
+            "image": "img/portrait-2-3.webp",
+            "alt": {
+              "en": "She stands by the table with dried grasses in a gold can",
+              "nl": "Ze staat bij de tafel met gedroogd gras in een gouden bus",
+              "ru": "Она стоит у стола, на нём сухие травы в золотом бидоне"
+            },
+            "x": 48,
+            "y": 28
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": {
+      "en": "Wedding",
+      "nl": "Bruiloft",
+      "ru": "Свадьба"
+    },
+    "id": "wedding",
+    "color": "#ff4b3e",
+    "shoots": [
+      {
+        "photos": [
+          {
+            "image": "img/wedding-1-1.webp",
+            "alt": {
+              "en": "Bride in a white dress and red trainers on a roof, face behind a bouquet",
+              "nl": "Bruid in een witte jurk en rode sneakers op een dak, haar gezicht achter een boeket",
+              "ru": "Невеста в белом платье и красных кедах на крыше, лицо за букетом"
+            },
+            "x": 60,
+            "y": 24
+          },
+          {
+            "image": "img/wedding-1-2.webp",
+            "alt": {
+              "en": "The couple from behind, looking out over the city roofs",
+              "nl": "Het paar van achteren, uitkijkend over de daken van de stad",
+              "ru": "Пара со спины смотрит на городские крыши"
+            },
+            "x": 57,
+            "y": 42
+          },
+          {
+            "image": "img/wedding-1-3.webp",
+            "alt": {
+              "en": "The couple laughing on the roof, a church spire behind them",
+              "nl": "Het paar lacht op het dak, met een torenspits achter hen",
+              "ru": "Пара смеётся на крыше, за ними шпиль собора"
+            },
+            "x": 45,
+            "y": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": {
+      "en": "Product",
+      "nl": "Product",
+      "ru": "Предметка"
+    },
+    "id": "product",
+    "color": "#6b8bff",
+    "shoots": []
+  }
+]

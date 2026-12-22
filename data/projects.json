@@ -1,0 +1,316 @@
+[
+  {
+    "name": "Alkmaar Pride",
+    "id": "alkmaar-pride",
+    "poster": "img/cut-pride-hang.webp",
+    "posterAlt": {
+      "en": "A smiling wedge of cheese hanging from the title by its hands",
+      "nl": "Een lachende punt kaas hangt met zijn handen aan de titel",
+      "ru": "Улыбающийся кусок сыра висит на заголовке, держась руками"
+    },
+    "color": "#3c5cff",
+    "colorTop": "#6b8bff",
+    "ink": "#fff",
+    "line": {
+      "en": "A mascot, merchandise and a look for the city's Pride.",
+      "nl": "Een mascotte, merchandise en een eigen stijl voor de Pride van de stad.",
+      "ru": "Маскот, мерч и стиль для городского прайда."
+    },
+    "text": {
+      "en": "The white tower on pink, with the rainbow running straight through its gate. Alkmaar is the cheese city, so a wedge of cheese hangs from the logo and carries the flag. I also designed posters, stickers and things to wear, and prepared everything for print. The redesign of the website is in progress.",
+      "nl": "De witte toren op roze, met de regenboog dwars door de poort. Alkmaar is de kaasstad, dus een punt kaas hangt aan het logo en draagt de vlag. Ik ontwierp ook posters, stickers en dingen om te dragen, en maakte alles drukklaar. Aan het nieuwe ontwerp van de website wordt gewerkt.",
+      "ru": "Белая башня на розовом, радуга проходит прямо через её ворота. Алкмар - город сыра, поэтому на логотипе висит кусок сыра, и он же носит флаг. Ещё я сделал постеры, стикеры и вещи, и подготовил всё к печати. Сейчас в работе новый сайт."
+    },
+    "role": {
+      "en": "Volunteer designer, media team",
+      "nl": "Vrijwillig ontwerper, mediateam",
+      "ru": "Дизайнер-волонтёр, медиакоманда"
+    },
+    "tools": "Illustrator, Photoshop, Lightroom",
+    "link": "https://alkmaarpride.nl",
+    "images": [
+      {
+        "image": "img/pride-logo.webp",
+        "alt": {
+          "en": "Alkmaar Pride logo with the wedge of cheese hanging from it",
+          "nl": "Logo van Alkmaar Pride met de punt kaas die eraan hangt",
+          "ru": "Логотип Alkmaar Pride, на котором висит кусок сыра"
+        }
+      },
+      {
+        "image": "img/cut-pride.webp",
+        "alt": {
+          "en": "A smiling wedge of cheese waving the pink Alkmaar Pride flag",
+          "nl": "Een lachende punt kaas zwaait met de roze vlag van Alkmaar Pride",
+          "ru": "Улыбающийся кусок сыра машет розовым флагом Alkmaar Pride"
+        }
+      },
+      {
+        "image": "img/pride-glasses.jpg",
+        "alt": {
+          "en": "Pink sunglasses with the Alkmaar Pride logo on the arm",
+          "nl": "Roze zonnebril met het logo van Alkmaar Pride op de poot",
+          "ru": "Розовые очки с логотипом Alkmaar Pride на дужке"
+        }
+      }
+    ],
+    "low": true
+  },
+  {
+    "name": "Vitasystem",
+    "id": "vitasystem",
+    "poster": "img/cut-vita.webp",
+    "posterAlt": {
+      "en": "Three bottles: Active, Immuno and Detox",
+      "nl": "Drie flessen: Active, Immuno en Detox",
+      "ru": "Три бутылки: Active, Immuno и Detox"
+    },
+    "color": "#ff5c88",
+    "colorTop": "#ff86a6",
+    "ink": "#000",
+    "line": {
+      "en": "In-store campaign and photography for a vitamin water.",
+      "nl": "Winkelcampagne en fotografie voor een vitaminewater.",
+      "ru": "Реклама в магазинах и съёмка для витаминной воды."
+    },
+    "text": {
+      "en": "Three flavours, three colours, one layout. I designed the visuals for the screens in shops, made brochures and social content, and photographed the bottles outdoors.",
+      "nl": "Drie smaken, drie kleuren, één layout. Ik ontwierp de beelden voor de schermen in winkels, maakte brochures en content voor sociale media, en fotografeerde de flessen buiten.",
+      "ru": "Три вкуса, три цвета, одна сетка. Я сделал макеты для экранов в магазинах, брошюры и контент для соцсетей, а бутылки снял на улице."
+    },
+    "role": {
+      "en": "Campaign design, photography",
+      "nl": "Campagneontwerp, fotografie",
+      "ru": "Дизайн кампании, фотография"
+    },
+    "tools": "Illustrator, Photoshop, Lightroom",
+    "images": [
+      {
+        "image": "img/cut-vita.webp",
+        "alt": {
+          "en": "Three bottles: Active, Immuno and Detox",
+          "nl": "Drie flessen: Active, Immuno en Detox",
+          "ru": "Три бутылки: Active, Immuno и Detox"
+        }
+      },
+      {
+        "image": "img/vita-active.webp",
+        "alt": {
+          "en": "Pink campaign visual with a bottle and flying berries",
+          "nl": "Roze campagnebeeld met een fles en vliegende bessen",
+          "ru": "Розовый макет с бутылкой и летящими ягодами"
+        }
+      },
+      {
+        "image": "img/vita-immuno.webp",
+        "alt": {
+          "en": "Blue campaign visual with a bottle and yellow berries",
+          "nl": "Blauw campagnebeeld met een fles en gele bessen",
+          "ru": "Синий макет с бутылкой и жёлтыми ягодами"
+        }
+      },
+      {
+        "image": "img/vita-snow.jpg",
+        "alt": {
+          "en": "Hand holding a bottle in front of snowy mountains",
+          "nl": "Hand met een fles voor besneeuwde bergen",
+          "ru": "Рука с бутылкой на фоне снежных гор"
+        }
+      },
+      {
+        "image": "img/vita-blossom.jpg",
+        "alt": {
+          "en": "Bottle between white blossom",
+          "nl": "Fles tussen witte bloesem",
+          "ru": "Бутылка среди белых цветов"
+        }
+      }
+    ],
+    "low": false
+  },
+  {
+    "name": "Plan B",
+    "id": "plan-b",
+    "poster": "img/cut-planb.webp",
+    "posterAlt": {
+      "en": "One black and one yellow can",
+      "nl": "Een zwart en een geel blikje",
+      "ru": "Чёрная и жёлтая банки"
+    },
+    "color": "#ffd000",
+    "colorTop": "#ffe04a",
+    "ink": "#000",
+    "line": {
+      "en": "Photography, shop screens and print for an energy drink.",
+      "nl": "Fotografie, winkelschermen en drukwerk voor een energiedrank.",
+      "ru": "Съёмка, экраны в магазинах и полиграфия для энергетика."
+    },
+    "text": {
+      "en": "I photographed the cans for social media and designed what hung around them: screens in shops, branded fridges, T-shirts and sales presentations.",
+      "nl": "Ik fotografeerde de blikjes voor sociale media en ontwierp wat eromheen hing: schermen in winkels, koelkasten, T-shirts en verkooppresentaties.",
+      "ru": "Я снимал банки для соцсетей и делал всё вокруг них: экраны в магазинах, фирменные холодильники, футболки и презентации."
+    },
+    "role": {
+      "en": "Photography, campaign and print design",
+      "nl": "Fotografie, campagne en drukwerk",
+      "ru": "Фотография, реклама, полиграфия"
+    },
+    "tools": "Illustrator, Photoshop, Lightroom",
+    "images": [
+      {
+        "image": "img/planb-row.jpg",
+        "alt": {
+          "en": "Rows of yellow and black cans on black",
+          "nl": "Rijen gele en zwarte blikjes op zwart",
+          "ru": "Ряды жёлтых и чёрных банок на чёрном"
+        }
+      },
+      {
+        "image": "img/planb-spruce.jpg",
+        "alt": {
+          "en": "Yellow can lying in blue spruce",
+          "nl": "Geel blikje in een blauwspar",
+          "ru": "Жёлтая банка в ветках голубой ели"
+        }
+      },
+      {
+        "image": "img/planb-bag.jpg",
+        "alt": {
+          "en": "Cotton bag and a can among red autumn leaves",
+          "nl": "Katoenen tas en een blikje tussen rode herfstbladeren",
+          "ru": "Сумка и банка среди красных осенних листьев"
+        }
+      },
+      {
+        "image": "img/cut-planb.webp",
+        "alt": {
+          "en": "One black and one yellow can",
+          "nl": "Een zwart en een geel blikje",
+          "ru": "Чёрная и жёлтая банки"
+        }
+      }
+    ],
+    "low": false
+  },
+  {
+    "name": "KADBA",
+    "id": "kadba",
+    "poster": "img/cut-kadba.webp",
+    "posterAlt": {
+      "en": "White KADBA boxes, one closed and one open",
+      "nl": "Witte dozen van KADBA, één dicht en één open",
+      "ru": "Белые коробки KADBA, закрытая и открытая"
+    },
+    "color": "#f0202a",
+    "colorTop": "#ff4a48",
+    "ink": "#000",
+    "line": {
+      "en": "Logo, packaging and a website for machine parts.",
+      "nl": "Logo, verpakking en een website voor machineonderdelen.",
+      "ru": "Логотип, упаковка и сайт для запчастей к технике."
+    },
+    "text": {
+      "en": "A full set for a supplier of machine parts: the logo, boxes and business cards, then the interface in Figma and the front-end code in SvelteKit.",
+      "nl": "Een compleet pakket voor een leverancier van machineonderdelen: logo, dozen en visitekaartjes, daarna de interface in Figma en de front-end in SvelteKit.",
+      "ru": "Полный комплект для поставщика запчастей: логотип, коробки и визитки, затем интерфейс в Figma и фронтенд на SvelteKit."
+    },
+    "role": {
+      "en": "Identity, packaging, UI design, front-end",
+      "nl": "Huisstijl, verpakking, UI-ontwerp, front-end",
+      "ru": "Айдентика, упаковка, UI-дизайн, фронтенд"
+    },
+    "tools": "Figma, Illustrator, SvelteKit, JavaScript",
+    "images": [
+      {
+        "image": "img/box-closed.webp",
+        "alt": {
+          "en": "Closed white box with the grey and red logo",
+          "nl": "Gesloten witte doos met het grijs-rode logo",
+          "ru": "Закрытая белая коробка с серо-красным логотипом"
+        }
+      },
+      {
+        "image": "img/box-open.webp",
+        "alt": {
+          "en": "The same box with its lid open",
+          "nl": "Dezelfde doos met open deksel",
+          "ru": "Та же коробка с открытой крышкой"
+        }
+      },
+      {
+        "image": "img/box-logo.webp",
+        "alt": {
+          "en": "Close-up of the logo over a dotted world map",
+          "nl": "Close-up van het logo op een wereldkaart van stippen",
+          "ru": "Логотип крупно на карте мира из точек"
+        }
+      },
+      {
+        "image": "img/kadba-app.webp",
+        "alt": {
+          "en": "Website screens on phones: catalogue, form, contact",
+          "nl": "Schermen van de website op telefoons: catalogus, formulier, contact",
+          "ru": "Экраны сайта на телефонах: каталог, форма, контакты"
+        }
+      }
+    ],
+    "low": false
+  },
+  {
+    "name": "DM",
+    "id": "dm",
+    "poster": "img/cut-dm.webp",
+    "posterAlt": {
+      "en": "The same day on two phones",
+      "nl": "Dezelfde dag op twee telefoons",
+      "ru": "Тот же день на двух телефонах"
+    },
+    "color": "#3d0820",
+    "colorTop": "#5e1535",
+    "ink": "#fff",
+    "line": {
+      "en": "A Telegram bot that gets my day ready while I sleep.",
+      "nl": "Een Telegram-bot die mijn dag klaarzet terwijl ik slaap.",
+      "ru": "Телеграм-бот, который собирает мой день, пока я сплю."
+    },
+    "text": {
+      "en": "DM is short for Daily Manager. The bot checks the weather, picks an outfit from your own wardrobe and suggests a dish, a film and a phrase in the language you are learning. The same day also opens as one web page. The logo, the icons and the page share one system: solid white blocks on pink with narrow slits between them.",
+      "nl": "DM staat voor Daily Manager. De bot kijkt naar het weer, kiest kleding uit je eigen kast en geeft je een gerecht, een film en een zin in de taal die je leert. Dezelfde dag staat ook op één webpagina. Logo, iconen en pagina volgen één systeem: witte blokken op roze met smalle spleten ertussen.",
+      "ru": "DM - это Daily Manager. Бот смотрит погоду, собирает образ из вещей в твоём шкафу, предлагает блюдо, фильм и фразу на языке, который ты учишь. Тот же день открывается одной страницей на сайте. Логотип, иконки и страница держатся на одной системе: белые блоки на розовом и узкие прорези между ними."
+    },
+    "role": {
+      "en": "Concept, identity, interface, development",
+      "nl": "Concept, huisstijl, interface, ontwikkeling",
+      "ru": "Идея, айдентика, интерфейс, разработка"
+    },
+    "tools": "Python, HTML, CSS, JavaScript, Cloudflare",
+    "link": "https://dm.inf-sp.workers.dev",
+    "images": [
+      {
+        "image": "img/dm-day.webp",
+        "alt": {
+          "en": "The day on a computer: rain by the hour, clothes and a dish",
+          "nl": "De dag op een computer: regen per uur, kleding en een gerecht",
+          "ru": "День на компьютере: дождь по часам, одежда и блюдо"
+        }
+      },
+      {
+        "image": "img/dm-icons.webp",
+        "alt": {
+          "en": "Twelve white icons on pink",
+          "nl": "Twaalf witte iconen op roze",
+          "ru": "Двенадцать белых иконок на розовом"
+        }
+      },
+      {
+        "image": "img/cut-dm.webp",
+        "alt": {
+          "en": "The same day on two phones",
+          "nl": "Dezelfde dag op twee telefoons",
+          "ru": "Тот же день на двух телефонах"
+        }
+      }
+    ],
+    "low": true
+  }
+]

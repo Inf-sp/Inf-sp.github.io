@@ -43,12 +43,12 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 .project{color:var(--ink)}
 .project .pin{position:relative;height:max(100svh,560px)}
 .project h2{position:absolute;left:var(--g);top:calc(var(--g) + 82px);width:max-content;font-family:var(--display);font-weight:800;font-stretch:112%;line-height:.86;letter-spacing:-.04em;white-space:nowrap}
-.project .work{position:absolute;max-width:none;will-change:transform}
+.project .work{position:absolute;max-width:none;will-change:transform;height:72svh;width:auto;right:9vw;bottom:5svh}
+.pride-hang .work{height:auto;right:auto;bottom:auto}
 .project .cap{position:absolute;left:var(--g);bottom:var(--g);width:clamp(260px,25vw,400px)}
 .project p{margin:0 0 18px;font-size:clamp(18px,1.5vw,23px);line-height:1.35;font-weight:500;text-wrap:pretty}
 .base{display:inline-block;width:0;height:0}
 .pride-hang .work{cursor:pointer}
-.vita .work{height:72svh;width:auto;right:9vw;bottom:5svh}
 .planb .work{height:72svh;width:auto;right:13vw;bottom:4svh;rotate:7deg}
 .kadba .work{height:76svh;width:auto;right:8vw;bottom:4svh}
 .dm .work{height:min(84svh,50vw);width:auto;right:6vw;bottom:max(5svh,42svh - 25vw)}
@@ -143,8 +143,8 @@ dialog::backdrop{background:none}
   .project p{margin-bottom:14px}
   .project h2,#photography h2{top:calc(var(--g) + 74px)}
   .pride-hang h2 span{display:block;width:max-content}
-  .vita .work,.planb .work,.kadba .work,.dm .work{height:min(50svh,92vw);right:50%;translate:50% 0;bottom:190px}
-  .dm .work{height:min(56svh,102vw)}
+  .project:not(.pride-hang) .work{height:min(50svh,92vw);right:50%;translate:50% 0;bottom:190px}
+  .project.dm .work{height:min(56svh,102vw)}
   .series{--h:100svh}
   .fan{flex-direction:column}
   .leaf{max-width:none}

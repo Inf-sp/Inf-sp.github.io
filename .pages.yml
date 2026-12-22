@@ -1,0 +1,175 @@
+# Forms for https://app.pagescms.org
+media:
+  input: img
+  output: img
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 3MB
+
+components:
+  words:
+    type: object
+    fields:
+      - { name: en, label: EN, type: string, required: true }
+      - { name: nl, label: NL, type: string }
+      - { name: ru, label: RU, type: string }
+  story:
+    type: object
+    fields:
+      - { name: en, label: EN, type: text, required: true }
+      - { name: nl, label: NL, type: text }
+      - { name: ru, label: RU, type: text }
+  color:
+    type: string
+    pattern: { regex: '^#[0-9a-fA-F]{6}$', message: 'Цвет в виде #ff5c88' }
+
+content:
+  - name: projects
+    label: Работы
+    icon: Briefcase01
+    type: file
+    path: data/projects.json
+    list:
+      collapsible: { collapsed: true, summary: '{index}. {fields.name}' }
+    fields:
+      - { name: name, label: Название, type: string, required: true }
+      - name: id
+        label: Адрес
+        description: 'Латиница и дефисы. Адрес проекта на сайте: inf-sp.github.io/#адрес'
+        type: string
+        required: true
+        pattern: { regex: '^[a-z][a-z0-9-]*$', message: 'Только a-z, 0-9 и дефис' }
+      - { name: poster, label: Картинка на постере, description: 'PNG или WebP с прозрачным фоном, высота около 1600 px', type: image, required: true }
+      - { name: posterAlt, label: Описание картинки, description: Для скринридеров, component: words }
+      - { name: color, label: Цвет заливки, component: color, required: true, default: '#3c5cff' }
+      - { name: colorTop, label: Цвет у поверхности, description: Чуть светлее основного. Можно не заполнять, component: color }
+      - name: ink
+        label: Цвет текста
+        type: select
+        required: true
+        default: '#000'
+        options: { values: [{ value: '#000', label: Чёрный }, { value: '#fff', label: Белый }] }
+      - { name: line, label: Строка на постере, component: words }
+      - { name: text, label: Описание, component: story }
+      - { name: role, label: Роль, component: words }
+      - { name: tools, label: Инструменты, type: string }
+      - { name: link, label: Ссылка, type: string, pattern: { regex: '^https?://.+$', message: 'Начни с https://' } }
+      - name: extra
+        label: Свои поля
+        description: 'Любые строки рядом с ролью: клиент, год, команда'
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.label.en}' } }
+        fields:
+          - { name: label, label: Название поля, component: words }
+          - { name: value, label: Значение, component: words }
+      - name: images
+        label: Фото внутри проекта
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {fields.image}' } }
+        fields:
+          - { name: image, label: Фото, type: image, required: true }
+          - { name: alt, label: Описание, component: words }
+      - { name: low, label: Низкие ряды фото, description: Для вертикальных и квадратных картинок, type: boolean }
+
+  - name: photos
+    label: Фотография
+    icon: Camera01
+    type: file
+    path: data/photos.json
+    list:
+      collapsible: { collapsed: true, summary: '{index}. {fields.name.ru}' }
+    fields:
+      - { name: name, label: Жанр, component: words }
+      - name: id
+        label: Адрес
+        type: string
+        required: true
+        pattern: { regex: '^[a-z][a-z0-9-]*$', message: 'Только a-z, 0-9 и дефис' }
+      - { name: color, label: Цвет плашки, component: color, required: true, default: '#ffd000' }
+      - { name: link, label: Ссылка с плашки, description: 'Нужна, только если у жанра нет съёмок', type: string }
+      - name: shoots
+        label: Съёмки
+        type: object
+        list: { collapsible: { collapsed: true, summary: 'Съёмка {index}' } }
+        fields:
+          - name: photos
+            label: Кадры
+            type: object
+            list: { min: 1, max: 4, collapsible: { collapsed: false, summary: '{index}. {fields.image}' } }
+            fields:
+              - { name: image, label: Фото, description: 'WebP или JPG, длинная сторона около 2300 px', type: image, required: true }
+              - { name: alt, label: Описание, component: words }
+              - { name: x, label: Лицо по горизонтали, description: '0 - левый край, 100 - правый. Пусто - центр', type: number, options: { min: 0, max: 100 } }
+              - { name: y, label: Лицо по вертикали, description: '0 - верх, 100 - низ', type: number, options: { min: 0, max: 100 } }
+
+  - name: concerts
+    label: Концерты
+    icon: MusicNote01
+    type: file
+    path: data/concerts.json
+    list: &rows
+      collapsible: { collapsed: true, summary: '{fields.name} {fields.date}' }
+    fields: &album
+      - { name: name, label: Название, type: string, required: true }
+      - { name: latin, label: Название латиницей, description: Для EN и NL, type: string }
+      - { name: date, label: Дата, type: date, options: { format: yyyy-MM-dd } }
+      - { name: link, label: Ссылка на альбом, type: string }
+
+  - name: reportage
+    label: Репортажи
+    icon: News01
+    type: file
+    path: data/reportage.json
+    list: *rows
+    fields: *album
+
+  - name: about
+    label: Обо мне
+    icon: User
+    type: file
+    path: data/about.json
+    list:
+      min: 1
+      collapsible: { collapsed: true, summary: '{index}. {fields.line.ru}' }
+    fields:
+      - { name: line, label: Крупная строка, component: words }
+      - { name: text, label: Текст, component: story }
+      - { name: kit, label: Инструменты, type: string }
+
+  - name: texts
+    label: Тексты
+    icon: TextFont
+    type: file
+    path: data/texts.json
+    fields:
+      - name: main
+        label: Основные тексты
+        type: object
+        fields:
+          - { name: intro, label: 'Первый экран', component: story }
+          - { name: looking, label: 'Контакты: что ищу', component: story }
+          - { name: genres, label: 'Под заголовком «Фотография»', component: words }
+          - { name: concerts, label: 'Над списком концертов', component: words }
+          - { name: reportage, label: 'Над списком репортажей', component: words }
+          - { name: portrait, label: 'Описание портрета', component: words }
+      - name: buttons
+        label: Меню и кнопки
+        type: object
+        fields:
+          - { name: skip, label: 'К работам (для клавиатуры)', component: words }
+          - { name: menu, label: 'Меню', component: words }
+          - { name: work, label: 'Работы', component: words }
+          - { name: photography, label: 'Фотография', component: words }
+          - { name: about, label: 'Обо мне', component: words }
+          - { name: contact, label: 'Контакты', component: words }
+          - { name: open, label: 'Смотреть проект', component: words }
+          - { name: close, label: 'Закрыть', component: words }
+          - { name: role, label: 'Роль', component: words }
+          - { name: tools, label: 'Инструменты', component: words }
+          - { name: site, label: 'Сайт', component: words }
+          - { name: mail, label: 'Написать', component: words }
+          - { name: copy, label: 'Скопировать адрес', component: words }
+          - { name: copied, label: 'Адрес скопирован', component: words }
+          - { name: undated, label: 'Без даты', component: words }
+          - { name: bar, label: 'Уровень заливки (для скринридера)', component: words }

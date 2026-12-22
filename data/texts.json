@@ -1,0 +1,116 @@
+{
+  "main": {
+    "intro": {
+      "en": "Designer and photographer in Alkmaar, the Netherlands. Identity, campaigns, interfaces and pictures.",
+      "nl": "Ontwerper en fotograaf in Alkmaar. Huisstijlen, campagnes, interfaces en foto's.",
+      "ru": "Дизайнер и фотограф из Алкмара, Нидерланды. Айдентика, кампании, интерфейсы и фото."
+    },
+    "genres": {
+      "en": "Stages, landscapes, faces and products.",
+      "nl": "Podia, landschappen, gezichten en producten.",
+      "ru": "Сцена, пейзажи, лица и предметы."
+    },
+    "concerts": {
+      "en": "Concerts I photographed. Each name opens its album.",
+      "nl": "Concerten die ik fotografeerde. Elke naam opent het album.",
+      "ru": "Концерты, которые я снимал. Имя открывает альбом."
+    },
+    "reportage": {
+      "en": "Reportage from Alkmaar Pride, shows and city events.",
+      "nl": "Reportages van Alkmaar Pride, shows en evenementen in de stad.",
+      "ru": "Репортажи с Alkmaar Pride, шоу и городских событий."
+    },
+    "looking": {
+      "en": "I am looking for a part-time design role in or around Alkmaar. We can talk in Dutch, English or Russian.",
+      "nl": "Ik zoek een parttime baan als ontwerper in of rond Alkmaar. We kunnen praten in het Nederlands, Engels of Russisch.",
+      "ru": "Ищу работу дизайнером на неполную неделю в Алкмаре или рядом. Говорю на нидерландском, английском и русском."
+    },
+    "portrait": {
+      "en": "Portrait of Dmitry in a grey T-shirt",
+      "nl": "Portret van Dmitry in een grijs T-shirt",
+      "ru": "Портрет Дмитрия в серой футболке"
+    }
+  },
+  "buttons": {
+    "skip": {
+      "en": "Skip to work",
+      "nl": "Ga naar het werk",
+      "ru": "К работам"
+    },
+    "menu": {
+      "en": "Menu",
+      "nl": "Menu",
+      "ru": "Меню"
+    },
+    "work": {
+      "en": "Work",
+      "nl": "Werk",
+      "ru": "Работы"
+    },
+    "photography": {
+      "en": "Photography",
+      "nl": "Fotografie",
+      "ru": "Фотография"
+    },
+    "about": {
+      "en": "About",
+      "nl": "Over mij",
+      "ru": "Обо мне"
+    },
+    "contact": {
+      "en": "Contact",
+      "nl": "Contact",
+      "ru": "Контакты"
+    },
+    "open": {
+      "en": "See the project",
+      "nl": "Bekijk het project",
+      "ru": "Смотреть проект"
+    },
+    "close": {
+      "en": "Close",
+      "nl": "Sluiten",
+      "ru": "Закрыть"
+    },
+    "role": {
+      "en": "Role",
+      "nl": "Rol",
+      "ru": "Роль"
+    },
+    "tools": {
+      "en": "Tools",
+      "nl": "Tools",
+      "ru": "Инструменты"
+    },
+    "site": {
+      "en": "Website",
+      "nl": "Website",
+      "ru": "Сайт"
+    },
+    "mail": {
+      "en": "Send an email",
+      "nl": "Stuur een mail",
+      "ru": "Написать"
+    },
+    "copy": {
+      "en": "Copy address",
+      "nl": "Kopieer adres",
+      "ru": "Скопировать адрес"
+    },
+    "copied": {
+      "en": "Address copied",
+      "nl": "Adres gekopieerd",
+      "ru": "Адрес скопирован"
+    },
+    "undated": {
+      "en": "Also",
+      "nl": "En ook",
+      "ru": "И ещё"
+    },
+    "bar": {
+      "en": "Level of the colour",
+      "nl": "Hoogte van de kleur",
+      "ru": "Уровень заливки"
+    }
+  }
+}

@@ -2,6 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 const say = t => Array.isArray(t) ? t[L] ?? t[0] : t;   // text in the chosen language
 
 /* ---------- language and content ---------- */
@@ -9,12 +10,12 @@ const LANGS = ['en', 'nl', 'ru'];
 let L = 0;
 try { L = +(localStorage.getItem('lang') ?? LANGS.indexOf(navigator.language.slice(0, 2))); } catch {}
 if (!LANGS[L]) L = 0;
-const pics = a => `<div class="rows">${a.map(([f, w, h, alt]) => `<figure style="--r:${(w / h).toFixed(3)}"><img src="img/${f}" width="${w}" height="${h}" alt="${say(alt)}" loading="lazy"></figure>`).join('')}</div>`;
+const pics = a => `<div class="rows">${a.map(([src, alt]) => `<figure style="--r:1.4"><img src="${esc(src)}" alt="${esc(say(alt))}"></figure>`).join('')}</div>`;
 
 $('#work').innerHTML = PROJECTS.map((p, i) => `
   <article class="scene project ${p.cut}" id="${p.id}" style="--ink:${p.ink}"><div class="pin">
-    <h2>${p.hang ? p.name.replace(/(\S+) (\S+)/, '<span>$1</span> <span>$2<i class="base"></i></span>') : p.name}</h2>
-    <img class="work" src="img/cut-${p.cut}.webp" alt="">
+    <h2>${p.hang ? p.name.replace(/(\S+) (\S+)/, '<span>$1</span> <span>$2<i class="base"></i></span>') : esc(p.name)}</h2>
+    <img class="work" src="${esc(p.poster)}" alt="">
     <div class="cap"><p></p><button class="btn" type="button" data-case="${i}"></button></div>
   </div></article>`).join('');
 
@@ -23,13 +24,21 @@ const plate = id => GENRES.find(g => g.url === '#' + id);
 $('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + SERIES.map(s => `
   <section id="${s.id}"><h3 class="sr"></h3>${s.shoots.map(photos => `
     <article class="series" style="--m:${Math.max(...photos.map(p => p.r ?? .75))};--n:${photos.length}"><div class="fan">${photos.map(({ file, r = .75, x = .5, y = .35 }, i) => `
-      <button class="leaf" type="button" aria-expanded="${!i}" style="--r:${r};--x:${x};--y:${y}"><img src="img/${file}.webp" srcset="img/${file}-s.webp ${Math.round(1080 * Math.min(r, 1))}w, img/${file}.webp ${Math.round(2304 * Math.min(r, 1))}w" sizes="(max-width:800px),(max-aspect-ratio:1/1) 100vw, ${Math.round(r * 100)}vh" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></article>`).join('')}
+      <button class="leaf" type="button" aria-expanded="${!i}" style="--r:${r};--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${esc(file.replace(/\.\w+$/, '-s.webp'))} 810w, ${esc(file)} 1728w" sizes="(max-width:800px),(max-aspect-ratio:1/1) 100vw, ${Math.round(r * 100)}vh" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></article>`).join('')}
   </section>`).join('') + '</div>';
 
-$('#about').innerHTML = ABOUT.map(b => `<div class="row"><h2></h2><p></p><p class="kit">${b.kit}</p></div>`).join('');
+// a photo without a small copy (-s.webp) uses the big one; the strip takes the proportion of the photo once it is known
+$('#series').addEventListener('error', e => { if (e.target.srcset) e.target.removeAttribute('srcset'); }, true);
+$('#series').addEventListener('load', e => {
+  const leaf = e.target.closest('.leaf'), r = +(e.target.naturalWidth / e.target.naturalHeight).toFixed(3), own = e => +e.style.getPropertyValue('--r');
+  if (!leaf || !r || Math.abs(own(leaf) - r) < .01) return;
+  leaf.style.setProperty('--r', r); leaf.closest('.series').style.setProperty('--m', Math.max(...$$('.leaf', leaf.parentNode).map(own))); measure();
+}, true);
+
+$('#about').innerHTML = ABOUT.map(b => `<div class="row"><h2></h2><p></p><p class="kit">${esc(b.kit)}</p></div>`).join('');
 
 const bar = $('#bar'), box = $('#case'), me = $('#me');
-const tag = (url, cls, inner, style) => url ? `<a class="${cls}" href="${url}"${url[0] === '#' ? '' : ' target="_blank" rel="noopener"'} draggable="false" style="${style}">${inner}</a>` : `<span class="${cls}" style="${style}">${inner}</span>`;
+const tag = (url, cls, inner, style) => url ? `<a class="${cls}" href="${esc(url)}"${url[0] === '#' ? '' : ' target="_blank" rel="noopener"'} draggable="false" style="${style}">${inner}</a>` : `<span class="${cls}" style="${style}">${inner}</span>`;
 function lineup(list) {   // albums by year, newest first; the ones without a date close the list
   const years = new Map(), day0 = a => a[2].split('.').reverse().join('');
   for (const [name, latin, date, url] of [...list].sort((a, b) => day0(b).localeCompare(day0(a)))) {
@@ -40,20 +49,20 @@ function lineup(list) {   // albums by year, newest first; the ones without a da
   const day = new Intl.DateTimeFormat(L ? LANGS[L] : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   let n = 0;
   return [...years].map(([y, acts]) => `<section class="year"><h4>${y || T.undated[L]}</h4><ul>${acts.map(a => `<li>${
-    tag(a.url, 'act', `${a.name}${a.iso ? `<time datetime="${a.iso}">${day.format(new Date(a.iso)).replace('.', '')}</time>` : ''}`, `--c:${GENRES[n++ % GENRES.length].color}`)}</li>`).join('')}</ul></section>`).join('');
+    tag(a.url, 'act', `${esc(a.name)}${a.iso ? `<time datetime="${a.iso}">${day.format(new Date(a.iso)).replace('.', '')}</time>` : ''}`, `--c:${GENRES[n++ % GENRES.length].color}`)}</li>`).join('')}</ul></section>`).join('');
 }
 function words() {
   document.documentElement.lang = LANGS[L];
   $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][L]);
   $$('[data-alt]').forEach(e => e.alt = T[e.dataset.alt][L]);
-  $$('.project').forEach((a, i) => { const p = PROJECTS[i]; $('p', a).textContent = p.line[L]; $('.btn', a).textContent = T.open[L]; $('.work', a).alt = say(p.images.find(m => m[0] === `cut-${p.cut}.webp`)?.[3] ?? p.alt); });
+  $$('.project').forEach((a, i) => { const p = PROJECTS[i]; $('p', a).textContent = p.line[L]; $('.btn', a).textContent = T.open[L]; $('.work', a).alt = p.alt[L]; });
   $$('.row').forEach((e, i) => {
     const b = ABOUT[i], h = $('h2', e); h.setAttribute('aria-label', b.line[L]);
-    h.innerHTML = `<span aria-hidden="true">${b.line[L].split(' ').map(w => `<b>${[...w].map(c => `<i>${c}</i>`).join('')}</b>`).join(' ')}</span>`;
+    h.innerHTML = `<span aria-hidden="true">${b.line[L].split(' ').map(w => `<b>${[...w].map(c => `<i>${esc(c)}</i>`).join('')}</b>`).join(' ')}</span>`;
     $('p', e).textContent = b.text[L];
   });
   $('#about').setAttribute('aria-label', T.about[L]);
-  $('#plates').innerHTML = GENRES.map(g => `<li style="--c:${g.color}">${tag(g.url, 'genre', g.name[L], '')}</li>`).join('');
+  $('#plates').innerHTML = GENRES.map(g => `<li style="--c:${g.color}">${tag(g.url, 'genre', esc(g.name[L]), '')}</li>`).join('');
   $$('#series section').forEach((e, i) => { $('h3', e).textContent = plate(e.id).name[L]; $$('img', e).forEach((m, k) => { m.alt = say(SERIES[i].shoots.flat()[k].alt); }); });
   $('.tabs').setAttribute('aria-label', T.photography[L]); $$('.tabs a').forEach((a, i) => { a.textContent = plate(SERIES[i].id).name[L]; });
   $('#acts').innerHTML = lineup(ACTS); $('#reports').innerHTML = lineup(REPORTS);
@@ -71,12 +80,13 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-case]'); if (!b) return;
   const p = PROJECTS[+b.dataset.case];
   $('#cbody').innerHTML = `<div class="ctop"><button class="btn" type="button" id="shut">${T.close[L]}</button></div>
-    <div class="chead"><h2 id="ct">${p.name}</h2><p>${say(p.text)}</p>
-    <dl><dt>${T.role[L]}</dt><dd>${p.role[L]}</dd><dt>${T.tools[L]}</dt><dd>${p.tools}</dd>${p.link ? `<dt>${T.site[L]}</dt><dd><a href="${p.link[1]}">${p.link[0]}</a></dd>` : ''}</dl></div>
+    <div class="chead"><h2 id="ct">${esc(p.name)}</h2><p>${esc(say(p.text))}</p>
+    <dl>${[[T.role[L], p.role[L]], ...p.extra.map(e => e.map(say)), [T.tools[L], p.tools]].filter(e => e[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}${p.link ? `<dt>${T.site[L]}</dt><dd><a href="${esc(p.link)}">${esc(p.link.replace(/^https?:\/\/(www\.)?|\/$/g, ''))}</a></dd>` : ''}</dl></div>
     ${pics(p.images)}`;
-  box.style.setProperty('--c', p.fill[0]); box.style.setProperty('--ink', p.ink); box.style.setProperty('--h', p.row ?? '');
+  box.style.setProperty('--c', p.fill[0]); box.style.setProperty('--ink', p.ink); box.style.setProperty('--h', p.row);
   document.documentElement.style.overflow = 'hidden';
   box.showModal(); box.scrollTop = 0;
+  $$('.rows img', box).forEach(m => m.onload = () => m.parentNode.style.setProperty('--r', (m.naturalWidth / m.naturalHeight).toFixed(3)));
   $('#shut').onclick = () => box.close();
 });
 box.addEventListener('close', () => { document.documentElement.style.overflow = ''; kick(); });
@@ -257,7 +267,7 @@ function berth(list, inner = W - 2 * edge) {   // whoever ends up further left g
     for (const p of row) { x += gap; p.home = x + p.w / 2; x += p.w; }
   }
 }
-const SEED = 7 * 1.7;   // concerts is the seventh fill, plates must ride the same wave
+const SEED = (PROJECTS.length + 2) * 1.7;   // the fill of the concerts, plates must ride the same wave
 function floatPlates(dt, y) {
   const off = sea - y;
   if (off > H || off < -H) return;
@@ -405,6 +415,7 @@ function frame(ms) {
 function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
 words(); measure();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });   // the sections appear after the page has loaded
 document.fonts?.ready.then(measure);
 new ResizeObserver(measure).observe($('main'));
 addEventListener('resize', measure); document.addEventListener('visibilitychange', kick);
