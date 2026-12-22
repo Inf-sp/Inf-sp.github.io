@@ -90,13 +90,14 @@ content:
       - { name: link, label: Ссылка с плашки, description: 'Нужна, только если у жанра нет съёмок', type: string }
       - name: shoots
         label: Съёмки
+        description: 'Все съёмки жанра стоят на сайте одним рядом'
         type: object
         list: { collapsible: { collapsed: true, summary: 'Съёмка {index}' } }
         fields:
           - name: photos
             label: Кадры
             type: object
-            list: { min: 1, max: 4, collapsible: { collapsed: false, summary: '{index}. {fields.image}' } }
+            list: { min: 1, max: 12, collapsible: { collapsed: false, summary: '{index}. {fields.image}' } }
             fields:
               - { name: image, label: Фото, description: 'WebP или JPG, длинная сторона около 2300 px', type: image, required: true }
               - { name: alt, label: Описание, component: words }

@@ -22,17 +22,18 @@ $('#work').innerHTML = PROJECTS.map((p, i) => `
 // one genre = one row of narrow strips, the open strip shows its photo whole; the genres are tabs at the bottom of the window
 const plate = id => GENRES.find(g => g.url === '#' + id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
+const room = r => `(max-aspect-ratio:1/1) min(92vw,${Math.round(60 * r)}vh),min(62vw,${Math.round(66 * r)}vh)`;   // how wide an open photo gets
 $('#series').innerHTML = `<div class="over"><nav class="tabs">${SERIES.map((s, i) => `<a href="#${s.id}" style="--c:${plate(s.id).color}"${i ? '' : ' aria-current="true"'}></a>`).join('')}</nav></div><div>` + SERIES.map(({ id, photos }) => `
   <section id="${id}"><h3 class="sr"></h3><div class="series" style="--n:${photos.length};--gaps:${Math.max(1, photos.length - 1)}"><div class="fan">${photos.map(({ file, x, y }, i) => `
-    <button class="leaf" type="button" aria-expanded="${!i}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="(max-aspect-ratio:1/1) min(92vw,45vh),50vh" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div>
+    <button class="leaf" type="button" aria-expanded="${!i}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div></div>
   </section>`).join('') + '</div>';
 
 // a photo without copies in sizes/ uses the big file; the strip takes the proportion of the photo once it is known
 $('#series').addEventListener('error', e => { if (e.target.srcset) e.target.removeAttribute('srcset'); }, true);
 $('#series').addEventListener('load', e => {
   const leaf = e.target.closest('.leaf'), r = +(e.target.naturalWidth / e.target.naturalHeight).toFixed(3);
-  if (!leaf || !r) return;
-  leaf.style.setProperty('--r', r);
+  if (!leaf || !r || Math.abs((leaf.style.getPropertyValue('--r') || .75) - r) < .01) return;
+  leaf.style.setProperty('--r', r); e.target.sizes = room(r);
   const all = $$('.leaf', leaf.parentNode).map(e => +e.style.getPropertyValue('--r') || .75), css = leaf.closest('.series').style;
   css.setProperty('--max', Math.max(...all)); css.setProperty('--min', Math.min(...all));
 }, true);
