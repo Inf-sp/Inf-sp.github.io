@@ -26,6 +26,12 @@ const T = {
   copied: ['Address copied', 'Adres gekopieerd', 'Адрес скопирован'],
   undated: ['Also', 'En ook', 'И ещё'],
   portrait: ['Portrait of Dmitry in a grey T-shirt', 'Portret van Dmitry in een grijs T-shirt', 'Портрет Дмитрия в серой футболке'],
+  next: ['Next album', 'Volgend album', 'Следующий альбом'],
+  prev: ['Previous photo', 'Vorige foto', 'Предыдущее фото'],
+  after: ['Next photo', 'Volgende foto', 'Следующее фото'],
+  photo: ['Photo', 'Foto', 'Фото'],
+  drive: ['Open in Google Drive', 'Openen in Google Drive', 'Открыть в Google Диске'],
+  lost: ['The photos did not load.', 'De foto\'s zijn niet geladen.', 'Фото не загрузились.'],
   bar: ['Level of the colour', 'Hoogte van de kleur', 'Уровень заливки'],
 };
 

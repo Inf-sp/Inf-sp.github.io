@@ -118,6 +118,47 @@ dialog::backdrop{background:none}
 .chead dl{margin-top:4px!important;align-content:start}
 .chead a{font-weight:600}
 
+/* an album: white page, big title, rows of uncropped photos */
+#album{--c:#fff;--ink:#000;padding:var(--g) var(--g) clamp(40px,6vw,96px)}
+#album .ctop .btn{background:#000;color:#fff;border-color:#000}
+#album .ctop .btn:hover{background:#fff;color:#000}
+.tall{font:800 var(--s)/.86 var(--display);font-stretch:60%;text-transform:uppercase;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:break-word}
+.tall.cyr{font:800 calc(var(--s)*.64)/1 Unbounded,var(--display);letter-spacing:-.04em}
+.ahead{--s:clamp(50px,9.6vw,168px);text-align:center;padding:clamp(36px,3.4vw,56px) 0 clamp(36px,5vw,80px)}
+.ahead p{margin-top:clamp(14px,1.5vw,24px);font-size:clamp(18px,1.5vw,23px);font-weight:500}
+.shots{--h:clamp(94px,15.4vw,260px);display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:4px;min-height:60vh}
+.shots a{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--h));aspect-ratio:var(--r);background:#ececea;overflow:hidden}
+.shots::after{content:"";flex:1000000 0 0}
+.shots img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.shots img.in{opacity:1}
+.shots a:focus-visible{outline-color:#000;outline-offset:-3px;box-shadow:none}
+.afoot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;padding-top:clamp(48px,6vw,96px);font-weight:600}
+.more{--s:clamp(36px,6vw,104px);text-decoration:none}
+.more span,.more b{display:block}
+.more span{margin-bottom:8px}
+.more:hover b{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+
+/* one photo: the strip is a native scroller, so a swipe feels like the phone's own gallery */
+#shot{background:#000;color:#fff;overflow:hidden}
+#shot[open]{clip-path:none;transition:none}
+#strip{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+#strip figure{flex:0 0 100%;margin:0;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+#strip img{width:min(100vw,100dvh*var(--r));aspect-ratio:var(--r);height:auto;max-width:none;background:#1a1a1a center/100% 100%}
+.flip{position:absolute;top:0;bottom:0;width:18%;border:0;background:none}
+.flip[data-d="-1"]{left:0;cursor:w-resize}
+.flip[data-d="1"]{right:0;cursor:e-resize}
+.flip::after{content:"";position:absolute;top:50%;width:16px;height:16px;border:solid #fff;border-width:4px 4px 0 0;filter:drop-shadow(0 0 5px #000a);opacity:0;transition:opacity .2s}
+.flip[data-d="-1"]::after{left:calc(var(--g) + 6px);transform:translateY(-50%) rotate(-135deg)}
+.flip[data-d="1"]::after{right:calc(var(--g) + 6px);transform:translateY(-50%) rotate(45deg)}
+.flip:hover::after,.flip:focus-visible::after{opacity:1}
+.flip:focus-visible{outline-offset:-6px;box-shadow:none}
+#count{position:absolute;left:var(--g);bottom:var(--g);background:#000;padding:6px 10px;font-weight:600;font-variant-numeric:tabular-nums}
+#back{position:absolute;top:var(--g);right:var(--g);background:#fff;color:#000;border-color:#fff}
+#back:hover{background:#000;color:#fff}
+#shot.out .flip,#shot.out #count,#shot.out #back{visibility:hidden}
+@media(hover:none){.flip{display:none}}
+
 @media(max-width:1000px){nav{display:none}#menu{display:block;border:0;min-height:44px;padding:0 13px;font-weight:600}}
 @media(max-width:800px),(max-aspect-ratio:1/1){
   header{font-size:15px}
