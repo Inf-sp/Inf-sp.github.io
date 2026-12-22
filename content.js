@@ -57,8 +57,8 @@ const FILL = {
 // cut: transparent picture for the poster, img/cut-<name>.webp. images: [file, width, height, alt]
 const PROJECTS = [
   { id: 'alkmaar-pride', name: 'Alkmaar Pride', cut: 'pride-hang', alt: ['A smiling wedge of cheese hanging from the title by its hands', 'Een lachende punt kaas hangt met zijn handen aan de titel', 'Улыбающийся кусок сыра висит на заголовке, держась руками'],
-    // the mascot holds on to two letters of the name: picture width, both hands in it, and which letters of the last word they hold; row is the height of the picture rows inside the project
-    hang: { width: 1076, hands: [[110, 238], [899, 222]], letters: [1, 3] }, row: 'clamp(250px,26vw,460px)',
+    // the mascot holds on to two letters of the name: picture width, both hands in it, and where they hold the last word: [letter, distance from its left edge in font sizes, minus = from its right edge]; row is the height of the picture rows inside the project
+    hang: { width: 1076, hands: [[110, 238], [899, 222]], hold: [[1, .2], [3, -.37]] }, row: 'clamp(250px,26vw,460px)',
     fill: ['#3c5cff', '#6b8bff'], ink: '#fff',
     line: ['A mascot, merchandise and a look for the city\'s Pride.', 'Een mascotte, merchandise en een eigen stijl voor de Pride van de stad.', 'Маскот, мерч и стиль для городского прайда.'],
     text: ['The white tower on pink, with the rainbow running straight through its gate. Alkmaar is the cheese city, so a wedge of cheese hangs from the logo and carries the flag. I also designed posters, stickers and things to wear, and prepared everything for print. The redesign of the website is in progress.',
@@ -88,13 +88,14 @@ const PROJECTS = [
            'Полный комплект для поставщика запчастей: логотип, коробки и визитки, затем интерфейс в Figma и фронтенд на SvelteKit.'],
     role: ['Identity, packaging, UI design, front-end', 'Huisstijl, verpakking, UI-ontwerp, front-end', 'Айдентика, упаковка, UI-дизайн, фронтенд'], tools: 'Figma, Illustrator, SvelteKit, JavaScript',
     images: [['box-closed.webp', 812, 1800, ['Closed white box with the grey and red logo', 'Gesloten witte doos met het grijs-rode logo', 'Закрытая белая коробка с серо-красным логотипом']], ['box-open.webp', 900, 1800, ['The same box with its lid open', 'Dezelfde doos met open deksel', 'Та же коробка с открытой крышкой']], ['box-logo.webp', 1770, 1620, ['Close-up of the logo over a dotted world map', 'Close-up van het logo op een wereldkaart van stippen', 'Логотип крупно на карте мира из точек']], ['kadba-app.webp', 2560, 1440, ['Website screens on phones: catalogue, form, contact', 'Schermen van de website op telefoons: catalogus, formulier, contact', 'Экраны сайта на телефонах: каталог, форма, контакты']]] },
-  { id: 'mijn-dagboek', name: 'Mijn dagboek', cut: 'dagboek', fill: ['#4bbcd1', '#7bd5e5'], ink: '#000',
-    line: ['Interface and logo for a diary you share with friends.', 'Interface en logo voor een dagboek dat je deelt met vrienden.', 'Интерфейс и логотип для дневника, которым делишься с друзьями.'],
-    text: ['A diary that is also a small social network. I designed the interface in Figma, from the start screen to the feed and calendar, and drew the logo.',
-           'Een dagboek dat ook een klein sociaal netwerk is. Ik ontwierp de interface in Figma, van startscherm tot feed en kalender, en tekende het logo.',
-           'Дневник и маленькая соцсеть сразу. Я сделал интерфейс в Figma, от стартового экрана до ленты и календаря, и нарисовал логотип.'],
-    role: ['UI design, logo', 'UI-ontwerp, logo', 'UI-дизайн, логотип'], tools: 'Figma, Illustrator, Photoshop',
-    images: [['dagboek-start.webp', 2560, 1440, ['Start screen with a blue notebook on a colour gradient', 'Startscherm met een blauw notitieboek op een kleurverloop', 'Стартовый экран с синим блокнотом на градиенте']], ['cut-dagboek.webp', 1608, 1075, ['Feed, calendar and friends on a laptop', 'Feed, kalender en vrienden op een laptop', 'Лента, календарь и друзья на ноутбуке']]] },
+  { id: 'dm', name: 'DM', cut: 'dm', alt: ['Two phones with the day of DM: weather by the hour, a dish, a phrase and a film', 'Twee telefoons met de dag van DM: het weer per uur, een gerecht, een zin en een film', 'Два телефона с днём из DM: погода по часам, блюдо, фраза и фильм'], fill: ['#3d0820', '#5e1535'], ink: '#fff', row: 'clamp(250px,26vw,460px)',
+    line: ['A Telegram bot that gets my day ready while I sleep.', 'Een Telegram-bot die mijn dag klaarzet terwijl ik slaap.', 'Телеграм-бот, который собирает мой день, пока я сплю.'],
+    text: ['DM is short for Daily Manager. The bot checks the weather, picks an outfit from your own wardrobe and suggests a dish, a film and a phrase in the language you are learning. The same day also opens as one web page. The logo, the icons and the page share one system: solid white blocks on pink with narrow slits between them.',
+           'DM staat voor Daily Manager. De bot kijkt naar het weer, kiest kleding uit je eigen kast en geeft je een gerecht, een film en een zin in de taal die je leert. Dezelfde dag staat ook op één webpagina. Logo, iconen en pagina volgen één systeem: witte blokken op roze met smalle spleten ertussen.',
+           'DM - это Daily Manager. Бот смотрит погоду, собирает образ из вещей в твоём шкафу, предлагает блюдо, фильм и фразу на языке, который ты учишь. Тот же день открывается одной страницей на сайте. Логотип, иконки и страница держатся на одной системе: белые блоки на розовом и узкие прорези между ними.'],
+    role: ['Concept, identity, interface, development', 'Concept, huisstijl, interface, ontwikkeling', 'Идея, айдентика, интерфейс, разработка'], tools: 'Python, HTML, CSS, JavaScript, Cloudflare',
+    link: ['dm.inf-sp.workers.dev', 'https://dm.inf-sp.workers.dev'],
+    images: [['dm-day.webp', 2000, 2104, ['The day on a computer: rain by the hour, clothes and a dish', 'De dag op een computer: regen per uur, kleding en een gerecht', 'День на компьютере: дождь по часам, одежда и блюдо']], ['dm-icons.webp', 1920, 1440, ['Twelve white icons on pink', 'Twaalf witte iconen op roze', 'Двенадцать белых иконок на розовом']], ['cut-dm.webp', 1744, 1875, ['The same day on two phones', 'Dezelfde dag op twee telefoons', 'Тот же день на двух телефонах']]] },
 ];
 
 // Genre plates. Put an album link in url and the plate becomes a link.

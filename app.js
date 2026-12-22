@@ -157,10 +157,10 @@ function pour(y, [deep, light], seed) {   // everything below y takes the colour
 /* ---------- the mascot hangs from the title by both hands and swings ---------- */
 function hook() {
   const i = PROJECTS.findIndex(p => p.hang); if (i < 0) return;
-  const { width, hands: [l, r], letters } = PROJECTS[i].hang, art = $$('.project')[i], pin = $('.pin', art), e = $('.work', art), title = $('h2', art), name = $('span:last-child', title).firstChild;
+  const { width, hands: [l, r], hold } = PROJECTS[i].hang, art = $$('.project')[i], pin = $('.pin', art), e = $('.work', art), title = $('h2', art), name = $('span:last-child', title).firstChild;
   const box = pin.getBoundingClientRect(), base = $('.base', art).getBoundingClientRect().bottom - box.top, fs = parseFloat(title.style.fontSize);
-  const stem = n => { const g = document.createRange(); g.setStart(name, n); g.setEnd(name, n + 1); const b = g.getBoundingClientRect(); return (name.data[n] === 'r' ? b.left + fs * .13 : b.right - fs * .14) - box.left; };
-  const [a, b] = letters.map(stem), k = (b - a) / Math.hypot(r[0] - l[0], r[1] - l[1]), tilt = Math.atan2(l[1] - r[1], r[0] - l[0]);
+  const grip = ([n, d]) => { const g = document.createRange(); g.setStart(name, n); g.setEnd(name, n + 1); const b = g.getBoundingClientRect(); return (d < 0 ? b.right : b.left) + fs * d - box.left; };
+  const [a, b] = hold.map(grip), k = (b - a) / Math.hypot(r[0] - l[0], r[1] - l[1]), tilt = Math.atan2(l[1] - r[1], r[0] - l[0]);
   Object.assign(e.style, { width: width * k + 'px', left: a - l[0] * k + 'px', top: base - fs * .045 - l[1] * k + 'px', transformOrigin: `${l[0] * k}px ${l[1] * k}px`, rotate: tilt + 'rad' });
   if (hang?.e !== e) {
     hang = { e, a: 0, v: 0 };
