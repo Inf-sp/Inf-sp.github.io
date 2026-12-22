@@ -328,5 +328,15 @@
     },
     "x": 66,
     "y": 30
+  },
+  {
+    "image": "img/cities-1-1.webp",
+    "alt": {
+      "en": "Pink and yellow sunset over the snowy roofs of a city",
+      "nl": "Roze en gele zonsondergang boven de besneeuwde daken van een stad",
+      "ru": "Розово-жёлтый закат над заснеженными крышами города"
+    },
+    "x": 38,
+    "y": 72
   }
 ]
