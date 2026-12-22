@@ -256,6 +256,37 @@ for (const root of [$('#series'), box]) {
   root.addEventListener('focusin', e => { if (e.target.matches('.leaf:focus-visible')) show(e.target); });
 }
 
+/* ---------- saving a photo: a right click, a drag or a long press shows who made it instead of the menu ---------- */
+const credit = $('#credit');
+let gone = 0, press = 0, spot = null;
+const unsay = () => { clearTimeout(press); if (credit.matches(':popover-open')) credit.hidePopover(); };
+async function byline(leaf, x, y) {
+  clearTimeout(press);
+  const img = $('img', leaf), c = box.open ? box.style.getPropertyValue('--c') : plate(leaf.dataset.genre).color;
+  const signed = await fetch(img.currentSrc, { cache: 'force-cache' }).then(r => r.text()).then(t => t.includes('Dmitry M.'), () => false);   // photos uploaded in the CMS may come without the author inside
+  unsay(); clearTimeout(gone);
+  if (credit.parentNode !== (box.open ? box : document.body)) (box.open ? box : document.body).append(credit);
+  credit.style.setProperty('--c', c); credit.showPopover();
+  credit.innerHTML = `<b>${esc(T.credit[L])}</b>${esc([T.terms[L], signed && T.signed[L]].filter(Boolean).join(' '))}`;
+  const w = credit.offsetWidth, t = credit.offsetHeight, g = edge + 8;
+  credit.style.left = clamp(x - w / 2, g, innerWidth - w - g) + 'px'; credit.style.top = clamp(y - t - 24, g + 50, innerHeight - t - g) + 'px';
+  gone = setTimeout(unsay, 7000);
+}
+for (const root of [$('#series'), box]) {
+  for (const type of ['contextmenu', 'dragstart']) root.addEventListener(type, e => {
+    const leaf = e.target.closest('.leaf'); if (!leaf) return;
+    e.preventDefault(); byline(leaf, e.clientX, e.clientY);
+  });
+  root.addEventListener('touchstart', e => {   // an iPhone has no contextmenu event
+    const leaf = e.target.closest('.leaf'), p = e.touches[0]; clearTimeout(press); if (!leaf || e.touches.length > 1) return;
+    spot = [p.clientX, p.clientY]; press = setTimeout(() => byline(leaf, ...spot), 550);
+  }, { passive: true });
+  root.addEventListener('touchmove', e => { if (spot && Math.hypot(e.touches[0].clientX - spot[0], e.touches[0].clientY - spot[1]) > 10) clearTimeout(press); }, { passive: true });
+  for (const type of ['touchend', 'touchcancel']) root.addEventListener(type, () => clearTimeout(press));
+}
+for (const type of ['pointerdown', 'scroll', 'keydown']) addEventListener(type, unsay, { capture: true, passive: true });
+box.addEventListener('close', unsay);
+
 /* ---------- the mascot hangs from the title by both hands and swings ---------- */
 function hook() {
   const i = PROJECTS.findIndex(p => p.hang); if (i < 0) return;

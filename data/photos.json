@@ -107,7 +107,11 @@
     "screen": 3,
     "color": "#2fd37a",
     "link": "https://drive.google.com/drive/folders/1pAVb4SmcFjDklBn2raZo0Z1WFjXCXIKD",
-    "photos": []
+    "photos": [
+      "img/nature-1-1.webp",
+      "img/nature-1-2.webp",
+      "img/nature-1-3.webp"
+    ]
   },
   {
     "name": {
@@ -120,7 +124,34 @@
     "color": "#3fd0ff",
     "link": "https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd",
     "photos": [
-      "img/cities-1-1.webp"
+      "img/cities-2-1.webp",
+      "img/cities-2-2.webp",
+      "img/cities-2-3.webp",
+      "img/cities-2-4.webp",
+      "img/cities-2-5.webp",
+      "img/cities-2-6.webp",
+      "img/cities-2-7.webp"
+    ]
+  },
+  {
+    "name": {
+      "en": "Macro",
+      "nl": "Macro",
+      "ru": "Макро"
+    },
+    "id": "macro",
+    "screen": 4,
+    "color": "#d6f24b",
+    "link": "https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84",
+    "photos": [
+      "img/macro-1-1.webp",
+      "img/macro-1-2.webp",
+      "img/macro-1-3.webp",
+      "img/macro-1-4.webp",
+      "img/macro-1-5.webp",
+      "img/macro-1-6.webp",
+      "img/macro-1-7.webp",
+      "img/macro-1-8.webp"
     ]
   },
   {
@@ -132,17 +163,6 @@
     "id": "animals",
     "color": "#c58bff",
     "link": "https://drive.google.com/drive/folders/1T1yyjXYZf3ClzPepfCjDHTeZ72hFWAYg",
-    "photos": []
-  },
-  {
-    "name": {
-      "en": "Macro",
-      "nl": "Macro",
-      "ru": "Макро"
-    },
-    "id": "macro",
-    "color": "#d6f24b",
-    "link": "https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84",
     "photos": []
   },
   {

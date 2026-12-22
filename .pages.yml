@@ -164,6 +164,9 @@ content:
           - { name: concerts, label: 'Над списком концертов', component: words }
           - { name: reportage, label: 'Над списком репортажей', component: words }
           - { name: portrait, label: 'Описание портрета', component: words }
+          - { name: credit, label: 'При сохранении фото: автор', component: words }
+          - { name: terms, label: 'При сохранении фото: условие', component: words }
+          - { name: signed, label: 'При сохранении фото: подпись в файле', component: words }
       - name: buttons
         label: Меню и кнопки
         type: object

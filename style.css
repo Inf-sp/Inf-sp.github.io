@@ -66,7 +66,8 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 #plates li>*{display:block;padding:.42em .5em .46em;text-decoration:none;-webkit-user-drag:none}
 /* a screen of photos: one row of narrow strips as high as the window; --now = proportion of the open photo, --k = its number.
    The open photo is whole: a wide one is lower than the window. The more photos, the narrower the strips; a row that is still too long slides */
-.gallery{--t:clamp(50px,4.6vw,84px);display:grid}
+.gallery{--t:clamp(50px,4.3vw,84px);display:grid}
+:lang(ru) .gallery{--t:clamp(50px,3.7vw,72px)}
 .gallery>*{grid-area:1/1}
 .series{--now:.75;--h:100svh;--most:78vw;--gap:clamp(4px,72px/var(--n),8px);--part:20px;--thin:16px;--room:calc(100vw - var(--parts)*var(--part));
   --open:min(var(--h)*var(--now),var(--most));--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.3);
@@ -79,6 +80,10 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 .leaf[aria-expanded=true]{width:min(var(--h)*var(--r),var(--most));height:min(var(--h),var(--most)/var(--r));cursor:default}
 .leaf.next{margin-left:var(--part)}
 .leaf img{--w:calc(100cqh*var(--r));display:block;width:100%;height:100%;object-fit:cover;object-position:clamp(100cqw - var(--w),50cqw - var(--x)*var(--w),0px) 0}
+/* shown instead of the menu that saves a photo: who made it */
+.leaf img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#credit{position:fixed;inset:auto;margin:0;border:0;box-sizing:border-box;width:max-content;max-width:min(360px,calc(100vw - 2*var(--g)));padding:16px 20px 18px;background:var(--c);color:#000;font-size:16px;line-height:1.4;pointer-events:none;rotate:-3deg;animation:shake .45s}
+#credit b{display:block;margin-bottom:6px;font:800 21px/1.1 var(--display);letter-spacing:-.035em;white-space:nowrap}
 .leaf:focus-visible{outline-offset:-6px;box-shadow:none}
 /* the genres stay at the bottom of the window while their photos pass */
 .over{z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g) 0;pointer-events:none}
@@ -179,4 +184,4 @@ dialog::backdrop{background:none}
   #me{position:static;margin-top:calc(var(--foot) - var(--ph))}
   .chead{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.series{height:auto}.spot{top:0}.fan{position:relative}.leaf{transition:none}dialog[open]{transition:none}.act:hover{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.series{height:auto}.spot{top:0}.fan{position:relative}.leaf{transition:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}

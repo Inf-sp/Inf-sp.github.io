@@ -280,13 +280,183 @@
     "y": 26
   },
   {
-    "image": "img/cities-1-1.webp",
+    "image": "img/nature-1-1.webp",
     "alt": {
-      "en": "Pink and yellow sunset over the snowy roofs of a city",
-      "nl": "Roze en gele zonsondergang boven de besneeuwde daken van een stad",
-      "ru": "Розово-жёлтый закат над заснеженными крышами города"
+      "en": "Boulders on a beach under a heavy storm cloud",
+      "nl": "Keien op het strand onder een zware onweerswolk",
+      "ru": "Валуны на пляже под тяжёлой грозовой тучей"
     },
-    "x": 38,
-    "y": 72
+    "x": 45,
+    "y": 86
+  },
+  {
+    "image": "img/nature-1-2.webp",
+    "alt": {
+      "en": "Dark waves and rain on the horizon",
+      "nl": "Donkere golven en regen aan de horizon",
+      "ru": "Тёмные волны и дождь на горизонте"
+    },
+    "x": 52,
+    "y": 48
+  },
+  {
+    "image": "img/nature-1-3.webp",
+    "alt": {
+      "en": "Surf on an empty sandy beach before the rain",
+      "nl": "Branding op een leeg zandstrand vlak voor de regen",
+      "ru": "Прибой на пустом песчаном пляже перед дождём"
+    },
+    "x": 55,
+    "y": 82
+  },
+  {
+    "image": "img/cities-2-1.webp",
+    "alt": {
+      "en": "The arch of the General Staff on Palace Square at night",
+      "nl": "De boog van de Generale Staf op het Paleisplein bij nacht",
+      "ru": "Арка Главного штаба на Дворцовой площади ночью"
+    },
+    "x": 45,
+    "y": 48
+  },
+  {
+    "image": "img/cities-2-2.webp",
+    "alt": {
+      "en": "The Church of the Savior on Blood above a canal at night",
+      "nl": "De Kerk van de Verlosser op het Bloed boven een gracht bij nacht",
+      "ru": "Спас на Крови над каналом ночью"
+    },
+    "x": 50,
+    "y": 36
+  },
+  {
+    "image": "img/cities-2-3.webp",
+    "alt": {
+      "en": "A night street in blue light, a car on an empty road",
+      "nl": "Een straat bij nacht in blauw licht, een auto op een lege weg",
+      "ru": "Ночная улица в синем свете, машина на пустой дороге"
+    },
+    "x": 65,
+    "y": 82
+  },
+  {
+    "image": "img/cities-2-4.webp",
+    "alt": {
+      "en": "People run across a street in the rain, red reflections of lights",
+      "nl": "Mensen rennen in de regen over straat, rode weerspiegelingen van licht",
+      "ru": "Люди перебегают улицу под дождём, красные отражения огней"
+    },
+    "x": 69,
+    "y": 62
+  },
+  {
+    "image": "img/cities-2-5.webp",
+    "alt": {
+      "en": "A red and white tram on a wet crossing at dusk",
+      "nl": "Een rood-witte tram op een nat kruispunt in de schemering",
+      "ru": "Красно-белый трамвай на мокром перекрёстке в сумерках"
+    },
+    "x": 58,
+    "y": 56
+  },
+  {
+    "image": "img/cities-2-6.webp",
+    "alt": {
+      "en": "Orange sunset over the snowy roofs of a city",
+      "nl": "Oranje zonsondergang boven de besneeuwde daken van een stad",
+      "ru": "Оранжевый закат над заснеженными крышами города"
+    },
+    "x": 37,
+    "y": 76
+  },
+  {
+    "image": "img/cities-2-7.webp",
+    "alt": {
+      "en": "A winter city from above, a frozen river behind the park",
+      "nl": "Een winterse stad van boven, een bevroren rivier achter het park",
+      "ru": "Зимний город сверху, замёрзшая река за парком"
+    },
+    "x": 36,
+    "y": 74
+  },
+  {
+    "image": "img/macro-1-1.webp",
+    "alt": {
+      "en": "Purple geranium petals around a dark centre",
+      "nl": "Paarse geraniumblaadjes rond een donker hart",
+      "ru": "Сиреневые лепестки герани вокруг тёмной сердцевины"
+    },
+    "x": 62,
+    "y": 48
+  },
+  {
+    "image": "img/macro-1-2.webp",
+    "alt": {
+      "en": "Pale pink petals, almost white in the light",
+      "nl": "Lichtroze bloemblaadjes, bijna wit in het licht",
+      "ru": "Бледно-розовые лепестки, почти белые на свету"
+    },
+    "x": 79,
+    "y": 44
+  },
+  {
+    "image": "img/macro-1-3.webp",
+    "alt": {
+      "en": "A pink flower with a red pistil on black",
+      "nl": "Een roze bloem met een rode stamper op zwart",
+      "ru": "Розовый цветок с красным пестиком на чёрном"
+    },
+    "x": 41,
+    "y": 40
+  },
+  {
+    "image": "img/macro-1-4.webp",
+    "alt": {
+      "en": "The tip of a green leaf against white",
+      "nl": "De punt van een groen blad tegen wit",
+      "ru": "Кончик зелёного листа на белом"
+    },
+    "x": 46,
+    "y": 48
+  },
+  {
+    "image": "img/macro-1-5.webp",
+    "alt": {
+      "en": "Veins of a bright green leaf in the light",
+      "nl": "Nerven van een felgroen blad in het licht",
+      "ru": "Прожилки ярко-зелёного листа на свету"
+    },
+    "x": 34,
+    "y": 28
+  },
+  {
+    "image": "img/macro-1-6.webp",
+    "alt": {
+      "en": "The toothed edge of a dark green leaf with light dots",
+      "nl": "De getande rand van een donkergroen blad met lichte puntjes",
+      "ru": "Зубчатый край тёмно-зелёного листа в светлых точках"
+    },
+    "x": 43,
+    "y": 45
+  },
+  {
+    "image": "img/macro-1-7.webp",
+    "alt": {
+      "en": "A drop of water on a green leaf",
+      "nl": "Een waterdruppel op een groen blad",
+      "ru": "Капля воды на зелёном листе"
+    },
+    "x": 49,
+    "y": 48
+  },
+  {
+    "image": "img/macro-1-8.webp",
+    "alt": {
+      "en": "Two drops on the edge of a leaf, black and white",
+      "nl": "Twee druppels op de rand van een blad, zwart-wit",
+      "ru": "Две капли на краю листа, чёрно-белое"
+    },
+    "x": 59,
+    "y": 55
   }
 ]

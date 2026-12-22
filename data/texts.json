@@ -29,6 +29,21 @@
       "en": "Portrait of Dmitry in a grey T-shirt",
       "nl": "Portret van Dmitry in een grijs T-shirt",
       "ru": "Портрет Дмитрия в серой футболке"
+    },
+    "credit": {
+      "en": "Photo: Dmitry M. / inf_sp",
+      "nl": "Foto: Dmitry M. / inf_sp",
+      "ru": "Фото: Dmitry M. / inf_sp"
+    },
+    "terms": {
+      "en": "Use it only with credit to the author.",
+      "nl": "Gebruik alleen met naamsvermelding.",
+      "ru": "Использовать можно только с указанием автора."
+    },
+    "signed": {
+      "en": "The authorship is written into the file.",
+      "nl": "Het auteurschap staat in het bestand.",
+      "ru": "Авторство записано в самом файле."
     }
   },
   "buttons": {
