@@ -65,10 +65,10 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 #plates li:active{cursor:grabbing}
 #plates li>*{display:block;padding:.42em .5em .46em;text-decoration:none;-webkit-user-drag:none}
 /* a screen of photos: one row of narrow strips as high as the window; --now = proportion of the open photo, --k = its number.
-   The open photo is whole: a wide one is lower than the window. The more photos, the narrower the strips; a row that is still too long slides */
+   The open photo is always as high as the window, a very wide one gives up some of its sides. The more photos, the narrower the strips; a row that is still too long slides */
 .gallery{--t:clamp(50px,4.3vw,84px);display:grid}
 .gallery>*{grid-area:1/1}
-.series{--now:.75;--h:100svh;--most:78vw;--gap:clamp(4px,72px/var(--n),8px);--part:20px;--thin:16px;--room:calc(100vw - var(--parts)*var(--part));
+.series{--now:.75;--h:100svh;--most:86vw;--gap:clamp(4px,72px/var(--n),8px);--part:20px;--thin:16px;--room:calc(100vw - var(--parts)*var(--part));
   --open:min(var(--h)*var(--now),var(--most));--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.3);
   --slide:calc(var(--k,0)/var(--gaps)*min(0px,var(--room) - var(--open) - var(--gaps)*(var(--strip) + var(--gap))));
   --run:min(var(--n)*20svh,60svh + var(--n)*10svh);position:relative;height:calc(100svh + var(--run))}
@@ -76,7 +76,7 @@ nav a:hover,.langs button:hover,header>a:hover,#menu:hover{background:#000;color
 .spot{position:absolute;top:calc(var(--at)*(var(--run)/var(--n) + 1px))}
 .fan{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:safe center;gap:var(--gap);overflow:clip}
 .leaf{--r:.75;flex:none;width:var(--strip);height:var(--h);padding:0;border:0;background:#111;container-type:size;cursor:pointer;translate:var(--slide) 0;transition:width .7s cubic-bezier(.6,0,.15,1),height .7s cubic-bezier(.6,0,.15,1),translate .7s cubic-bezier(.6,0,.15,1)}
-.leaf[aria-expanded=true]{width:min(var(--h)*var(--r),var(--most));height:min(var(--h),var(--most)/var(--r));cursor:default}
+.leaf[aria-expanded=true]{width:min(var(--h)*var(--r),var(--most));cursor:default}
 .leaf.next{margin-left:var(--part)}
 .leaf img{--w:calc(100cqh*var(--r));display:block;width:100%;height:100%;object-fit:cover;object-position:clamp(100cqw - var(--w),50cqw - var(--x)*var(--w),0px) 0}
 /* shown instead of the menu that saves a photo: who made it */
@@ -168,10 +168,10 @@ dialog::backdrop{background:none}
   .pride-hang h2 span{display:block;width:max-content}
   .project:not(.pride-hang) .work{height:min(50svh,92vw);right:50%;translate:50% 0;bottom:190px}
   .project.dm .work{height:min(56svh,102vw)}
-  .series{--h:min(100vw,60svh);--part:10px;--thin:clamp(44px,340px/var(--n),56px);--room:calc(100svh - var(--parts)*var(--part));--open:calc(var(--h)/var(--now));--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.4)}
+  .series{--h:min(100vw,60svh);--part:10px;--thin:clamp(44px,340px/var(--n),56px);--room:calc(100svh - var(--parts)*var(--part));--open:min(var(--h)/var(--now),92svh);--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.4)}
   .fan{flex-direction:column}
   .leaf{width:var(--h);height:var(--strip);translate:0 var(--slide)}
-  .leaf[aria-expanded=true]{width:var(--h);height:calc(var(--h)/var(--r))}
+  .leaf[aria-expanded=true]{width:var(--h);height:min(var(--h)/var(--r),92svh)}
   .leaf.next{margin:var(--part) 0 0}
   .leaf img{--w:calc(100cqw/var(--r));object-position:0 clamp(100cqh - var(--w),50cqh - var(--y)*var(--w),0px)}
   .year{grid-template-columns:minmax(0,1fr);gap:12px}

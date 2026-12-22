@@ -28,7 +28,7 @@ for (const { id, screen, photos } of SERIES) {
 }
 const plate = id => GENRES.find(g => g.url === '#' + id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
-const room = r => `(max-aspect-ratio:1/1) min(100vw,${Math.round(80 * r)}vh),min(72vw,${Math.round(100 * r)}vh)`;   // how wide an open photo gets
+const room = r => `(max-aspect-ratio:1/1) min(100vw,${Math.round(80 * r)}vh),${Math.round(100 * r)}vh`;   // how wide an open photo gets
 const strips = (all, name) => `
   <section class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}">${all.map(({ id, first }, k) => first ? `<span class="spot" id="${id}" style="--at:${k}"></span>` : '').join('')}<div class="fan">${all.map(({ id, first, file, x, y, alt }, k) => `
     ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" aria-expanded="${!k}" style="--x:${x};--y:${y}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75)}" alt="${esc(say(alt) || name)}" loading="lazy" decoding="async"></button>`).join('')}</div>
