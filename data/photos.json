@@ -7,8 +7,7 @@
     },
     "id": "concerts-list",
     "color": "#ff5c88",
-    "link": "#concerts",
-    "shoots": []
+    "link": "#concerts"
   },
   {
     "name": {
@@ -18,8 +17,7 @@
     },
     "id": "reportage-list",
     "color": "#ff9430",
-    "link": "#reportage",
-    "shoots": []
+    "link": "#reportage"
   },
   {
     "name": {
@@ -29,8 +27,7 @@
     },
     "id": "nature",
     "color": "#2fd37a",
-    "link": "https://drive.google.com/drive/folders/1pAVb4SmcFjDklBn2raZo0Z1WFjXCXIKD",
-    "shoots": []
+    "link": "https://drive.google.com/drive/folders/1pAVb4SmcFjDklBn2raZo0Z1WFjXCXIKD"
   },
   {
     "name": {
@@ -40,8 +37,7 @@
     },
     "id": "animals",
     "color": "#c58bff",
-    "link": "https://drive.google.com/drive/folders/1T1yyjXYZf3ClzPepfCjDHTeZ72hFWAYg",
-    "shoots": []
+    "link": "https://drive.google.com/drive/folders/1T1yyjXYZf3ClzPepfCjDHTeZ72hFWAYg"
   },
   {
     "name": {
@@ -51,8 +47,7 @@
     },
     "id": "cities",
     "color": "#3fd0ff",
-    "link": "https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd",
-    "shoots": []
+    "link": "https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd"
   },
   {
     "name": {
@@ -62,8 +57,7 @@
     },
     "id": "macro",
     "color": "#d6f24b",
-    "link": "https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84",
-    "shoots": []
+    "link": "https://drive.google.com/drive/folders/1Cyjf2ilCjGN3_f462RFwdDuU4Xt3JS84"
   },
   {
     "name": {
@@ -121,7 +115,7 @@
             "y": 40
           },
           {
-            "image": "img/portrait-2-2.webp",
+            "image": "img/m4.jpeg",
             "alt": {
               "en": "She sits on a chair in a black leather jacket",
               "nl": "Ze zit op een stoel in een zwart leren jack",
@@ -306,7 +300,6 @@
       "ru": "Предметка"
     },
     "id": "product",
-    "color": "#6b8bff",
-    "shoots": []
+    "color": "#6b8bff"
   }
 ]
