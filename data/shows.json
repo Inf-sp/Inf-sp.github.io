@@ -1,5 +1,65 @@
 [
   {
+    "name": "Alkmaar Pride Grachtenparade",
+    "date": "2026-05-30",
+    "photos": [
+      "img/grachtenparade-2026-1.webp",
+      "img/grachtenparade-2026-2.webp",
+      "img/grachtenparade-2026-3.webp",
+      "img/grachtenparade-2026-4.webp",
+      "img/grachtenparade-2026-5.webp",
+      "img/grachtenparade-2026-6.webp",
+      "img/grachtenparade-2026-7.webp",
+      "img/grachtenparade-2026-8.webp",
+      "img/grachtenparade-2026-9.webp"
+    ]
+  },
+  {
+    "name": "Alkmaar Pride Queer Markt",
+    "date": "2026-05-23",
+    "photos": [
+      "img/queer-markt-2026-1.webp",
+      "img/queer-markt-2026-2.webp",
+      "img/queer-markt-2026-3.webp",
+      "img/queer-markt-2026-4.webp",
+      "img/queer-markt-2026-5.webp",
+      "img/queer-markt-2026-6.webp",
+      "img/queer-markt-2026-7.webp",
+      "img/queer-markt-2026-8.webp"
+    ]
+  },
+  {
+    "name": "Alkmaar Pride Grachtenparade",
+    "date": "2025-05-31",
+    "photos": [
+      "img/grachtenparade-2025-1.webp",
+      "img/grachtenparade-2025-2.webp",
+      "img/grachtenparade-2025-3.webp",
+      "img/grachtenparade-2025-4.webp",
+      "img/grachtenparade-2025-5.webp",
+      "img/grachtenparade-2025-6.webp",
+      "img/grachtenparade-2025-7.webp"
+    ]
+  },
+  {
+    "name": "Pride and Sport",
+    "year": "2025",
+    "photos": [
+      "img/pride-and-sport-1.webp",
+      "img/pride-and-sport-2.webp",
+      "img/pride-and-sport-3.webp",
+      "img/pride-and-sport-4.webp",
+      "img/pride-and-sport-5.webp",
+      "img/pride-and-sport-6.webp",
+      "img/pride-and-sport-7.webp",
+      "img/pride-and-sport-8.webp",
+      "img/pride-and-sport-9.webp",
+      "img/pride-and-sport-10.webp",
+      "img/pride-and-sport-11.webp",
+      "img/pride-and-sport-12.webp"
+    ]
+  },
+  {
     "name": "Trancemission",
     "date": "2020-02-14",
     "photos": [

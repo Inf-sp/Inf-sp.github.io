@@ -1,25 +1,5 @@
 [
   {
-    "name": {
-      "en": "Concerts",
-      "nl": "Concerten",
-      "ru": "Концерты"
-    },
-    "id": "concerts-list",
-    "color": "#ff5c88",
-    "link": "#concerts"
-  },
-  {
-    "name": {
-      "en": "Reportage",
-      "nl": "Reportage",
-      "ru": "Репортажи"
-    },
-    "id": "reportage-list",
-    "color": "#ff9430",
-    "link": "#reportage"
-  },
-  {
     "photos": [
       "img/portrait-7-1.webp",
       "img/portrait-1-1.webp",
@@ -99,8 +79,7 @@
     },
     "id": "cities",
     "screen": 3,
-    "color": "#3fd0ff",
-    "link": "https://drive.google.com/drive/folders/124RzcO-IvEF2uvuVzSlGO-QLz1ErpMyd"
+    "color": "#3fd0ff"
   },
   {
     "photos": [
@@ -144,8 +123,7 @@
     },
     "id": "nature",
     "screen": 4,
-    "color": "#2fd37a",
-    "link": "https://drive.google.com/drive/folders/1pAVb4SmcFjDklBn2raZo0Z1WFjXCXIKD"
+    "color": "#2fd37a"
   },
   {
     "name": {

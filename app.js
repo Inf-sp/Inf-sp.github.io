@@ -208,7 +208,8 @@ function frame(ms) {
   const b = me.getBoundingClientRect(), cut = end && b.bottom < H ? b.bottom - 3 : 1e6;   // where the photo is cut straight: no trough goes below it
   const skim = s => cut - s < 120 ? cut - 10 * Math.log1p(Math.exp((cut - s) / 10)) : s;
 
-  let first = 0; for (let i = 1; i < areas.length; i++) if (level(i) < -H * .2) first = i;
+  let first = 0, seen = Math.abs((hang?.top ?? 1e9) - y) < H * 1.2 || lines.some(l => l.y - y > -l.fs && l.y - y < H + l.fs);   // seen = something on the screen moves by itself
+  for (let i = 1; i < areas.length; i++) if (level(i) < -H * .2) first = i; else if (level(i) < H * 1.2) seen = true;
   const base = areas[first].fill, sky = first === 0 || first === areas.length - 2;
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, base[0]); g.addColorStop(1, sky ? base[1] : base[0]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, cv.clientHeight);
@@ -240,12 +241,12 @@ function frame(ms) {
 
   // the work drifts a little slower than its poster
   if (!calm.matches) for (const w of works) { const d = (w.mid - y - H / 2) / H; if (Math.abs(d) < 1.2) w.e.style.transform = `translateY(${d * 9}svh)`; }
-  if (!calm.matches || Math.abs(want - line) > .3) kick();
+  if (calm.matches ? Math.abs(want - line) > .3 : seen || shown || ms - begun < 2500) kick();   // on a plain black screen the drawing rests until the next scroll
 }
 function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
 translate();
-const spot = id => theme(id) ? $('#photography') : document.getElementById(id)?.closest('.lineup');   // #nature opens the gallery on that theme, #concerts the screen with the lists
+const spot = id => theme(id) ? $('#photography') : /^(shows|concerts|reportage)$/.test(id) ? $('#shows') : null;   // #nature opens the gallery on that theme; #concerts and #reportage are older addresses of the list
 const go = () => { const id = location.hash.slice(1); (spot(id) || document.getElementById(id))?.scrollIntoView({ behavior: 'instant' }); };
 spot(location.hash.slice(1)); arrive(go); addEventListener('hashchange', () => { if (spot(location.hash.slice(1))) go(); });
 new ResizeObserver(measure).observe($('main'));

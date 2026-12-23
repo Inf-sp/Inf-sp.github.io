@@ -93,7 +93,6 @@ content:
         pattern: { regex: '^[a-z][a-z0-9-]*$', message: 'Только a-z, 0-9 и дефис' }
       - { name: screen, label: Экран, description: 'Жанры с одним номером стоят в одном ряду. Пусто - у жанра свой экран', type: number, options: { min: 1, max: 9 } }
       - { name: color, label: Цвет кнопки, description: 'Виден, когда тема выбрана', component: color, required: true, default: '#ffd000' }
-      - { name: link, label: Ссылка с плашки, description: 'Нужна, только если у жанра нет фото', type: string }
 
   - name: photo-notes
     label: Описания фото
@@ -109,32 +108,25 @@ content:
       - { name: x, label: Лицо по горизонтали, description: '0 - левый край, 100 - правый. Пусто - центр', type: number, options: { min: 0, max: 100 } }
       - { name: y, label: Лицо по вертикали, description: '0 - верх, 100 - низ', type: number, options: { min: 0, max: 100 } }
 
-  - name: concerts
-    label: Концерты
+  - name: shows
+    label: Шоу и репортажи
     icon: MusicNote01
     type: file
-    path: data/concerts.json
-    list: &rows
-      collapsible: { collapsed: true, summary: '{fields.name} {fields.date}' }
-    fields: &album
+    path: data/shows.json
+    description: 'Один список на сайте. Порядок здесь не важен: сайт сам ставит новые съёмки наверх по дате'
+    list:
+      collapsible: { collapsed: true, summary: '{fields.name} {fields.date}{fields.year}' }
+    fields:
       - { name: name, label: Название, type: string, required: true }
-      - { name: latin, label: Название латиницей, description: Для EN и NL, type: string }
-      - { name: date, label: Дата, type: date, options: { format: yyyy-MM-dd } }
+      - { name: latin, label: Название латиницей, description: 'Для EN и NL. Пусто - название одно на всех языках', type: string }
+      - { name: date, label: Дата, description: На сайте виден только год, type: date, options: { format: yyyy-MM-dd } }
       - { name: year, label: 'Год, если точной даты нет', type: string, pattern: { regex: '^(19|20)[0-9]{2}$', message: 'Четыре цифры, например 2025' } }
-      - { name: link, label: Ссылка на альбом, description: 'Нужна, только если нет своих фото', type: string }
       - name: photos
         label: Фото
-        description: 'С фото имя в списке становится цветным и открывает свой экран. Корзина на миниатюре убирает фото, порядок меняется перетаскиванием'
+        description: 'Раскрываются под названием, когда на него нажимают. Корзина на миниатюре убирает фото, порядок меняется перетаскиванием. Новые можно бросить сразу пачкой, WebP или JPG, длинная сторона около 1600 px'
         type: image
         options: { multiple: true, unique: true }
-
-  - name: reportage
-    label: Репортажи
-    icon: News01
-    type: file
-    path: data/reportage.json
-    list: *rows
-    fields: *album
+      - { name: link, label: Ссылка на альбом, description: 'Нужна, только если нет своих фото', type: string, pattern: { regex: '^https?://.+$', message: 'Начни с https://' } }
 
   - name: about
     label: Обо мне
@@ -161,8 +153,7 @@ content:
         fields:
           - { name: intro, label: 'Первый экран', component: story }
           - { name: looking, label: 'Контакты: что ищу', component: story }
-          - { name: concerts, label: 'Над списком концертов', component: words }
-          - { name: reportage, label: 'Над списком репортажей', component: words }
+          - { name: shows, label: 'Заголовок списка съёмок', component: words }
           - { name: portrait, label: 'Описание портрета', component: words }
           - { name: credit, label: 'При сохранении фото: автор', component: words }
           - { name: terms, label: 'При сохранении фото: условие', component: words }
@@ -185,5 +176,4 @@ content:
           - { name: mail, label: 'Написать', component: words }
           - { name: copy, label: 'Скопировать адрес', component: words }
           - { name: copied, label: 'Адрес скопирован', component: words }
-          - { name: undated, label: 'Без даты', component: words }
           - { name: bar, label: 'Уровень заливки (для скринридера)', component: words }

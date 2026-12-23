@@ -5,15 +5,10 @@
       "nl": "Ontwerper en fotograaf in Alkmaar. Huisstijlen, campagnes, interfaces en foto's.",
       "ru": "Дизайнер и фотограф из Алкмара, Нидерланды. Айдентика, кампании, интерфейсы и фото."
     },
-    "concerts": {
-      "en": "Concerts I photographed. Each name opens its photos.",
-      "nl": "Concerten die ik fotografeerde. Elke naam opent de foto's.",
-      "ru": "Концерты, которые я снимал. Имя открывает фото."
-    },
-    "reportage": {
-      "en": "Reportage from Pride events. Each name opens its album.",
-      "nl": "Reportages van Pride-evenementen. Elke naam opent het album.",
-      "ru": "Репортажи с Pride. Название открывает альбом."
+    "shows": {
+      "en": "Shows and reportage",
+      "nl": "Shows en reportages",
+      "ru": "Шоу и репортажи"
     },
     "looking": {
       "en": "I am looking for a part-time design role in or around Alkmaar. We can talk in Dutch, English or Russian.",
@@ -111,11 +106,6 @@
       "en": "Address copied",
       "nl": "Adres gekopieerd",
       "ru": "Адрес скопирован"
-    },
-    "undated": {
-      "en": "Also",
-      "nl": "En ook",
-      "ru": "И ещё"
     },
     "bar": {
       "en": "Level of the colour",

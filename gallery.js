@@ -1,4 +1,4 @@
-// The gallery on the main page, one window high: a theme at the bottom shows its photos, the pointer or a tap opens one. The next screen lists concerts and reportage.
+// The gallery on the main page, one window high: a theme at the bottom shows its photos, the pointer or a tap opens one. The next screen lists shows and reportage.
 {
 const narrow = matchMedia('(max-width:800px),(max-aspect-ratio:1/1)');   // a phone: the same strips, turned over with a finger
 // photos stand in a row of narrow strips, the open strip shows its photo whole; genres with the same screen number share a row
@@ -7,20 +7,19 @@ for (const { id, screen, photos } of SERIES) {
   const own = photos.map((p, i) => ({ ...p, id, first: !i })), row = rows.find(r => r.screen === screen && screen < Infinity);
   if (row) row.all.push(...own); else rows.push({ screen, all: own });
 }
-const plate = id => GENRES.find(g => g.url === '#' + id);
+const plate = id => GENRES.find(g => g.id === id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
 const room = (r, low) => `(max-aspect-ratio:1/1) ${low ? Math.round(58 * r) + 'vw' : Math.round(80 * r) + 'vh'},${Math.round((low ? 42 : 100) * r)}vh`;   // how wide an open photo gets
 const strips = (all, name) => `
   <div class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}"><div class="fan">${all.map(({ id, first, file, x, y, alt }, k) => `
-    ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" aria-expanded="${!k}" style="--x:${x};--y:${y};--i:${k}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75, name)}" alt="${esc(say(alt) || name)}" loading="${name ? 'eager' : 'lazy'}" decoding="async"></button>`).join('')}</div>
+    ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" aria-expanded="${!k}" style="--x:${x};--y:${y};--i:${k}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75, name)}" alt="${esc(say(alt) || name && `${name}, ${k + 1} / ${all.length}`)}" loading="${name && k < 3 ? 'eager' : 'lazy'}" decoding="async"></button>`).join('')}</div>
   </div>`;
-const lists = { concerts: ACTS, reportage: REPORTS };
 const themes = SERIES.map(s => s.id).filter(plate);
 const part = $('#photography'), stage = $('#series', part);
 stage.innerHTML = `${rows.map(r => `<div class="panel" data-themes="${[...new Set(r.all.map(p => p.id))].join(' ')}" hidden>${strips(r.all)}</div>`).join('')}
   <div class="panel long" hidden><div class="series" style="--gaps:${rows.flatMap(r => r.all).length - 1}"><div class="fan"></div></div></div>
   <div class="over"><nav class="tabs">${themes.map(id => `<a href="#${id}" style="--c:${plate(id).color}"></a>`).join('')}</nav></div>`;
-$('.lineup', part).innerHTML = Object.keys(lists).map(id => `<section id="${id}"><h3></h3><div></div></section>`).join('');
+stage.hidden = !themes.length; $('.lineup', part).hidden = !SHOWS.length;
 const panels = $$('.panel', stage), long = panels.at(-1), panelOf = id => themes.includes(id) ? joined ? long : panels.find(p => p.dataset.themes?.split(' ').includes(id)) : null;
 let joined = false;
 function join() {   // on a phone all themes stand in one row: after the last photo of a theme comes the first one of the next
@@ -43,42 +42,28 @@ function fit(img) {
   leaf.style.setProperty('--r', r); img.sizes = room(r, leaf.closest('.album'));
   if (leaf.getAttribute('aria-expanded') === 'true') leaf.closest('.series').style.setProperty('--now', r);
 }
-function lineup(list) {   // albums by year, newest first; the ones without a date close the list
-  const years = new Map(), day0 = a => a[2].split('.').reverse().join('');
-  for (const a of [...list].sort((a, b) => day0(b).localeCompare(day0(a)))) {
-    const y = a[2].split('.').at(-1);
-    if (!years.has(y)) years.set(y, []);
-    years.get(y).push(a);
-  }
-  let n = 0;
-  return [...years].map(([y, acts]) => `<section class="year"><h4>${y || T.undated[L]}</h4><ul>${acts.map(a => {
-    const inner = esc(called(a)).replace(/-/g, '-\u2060') + when(a),   // no line break inside "90-x"
-      style = `--c:${GENRES[n++ % GENRES.length].color}`;
-    return `<li>${a[4].length ? `<button class="act" type="button" data-act="${[...ACTS, ...REPORTS].indexOf(a)}" aria-expanded="false" style="${style}">${inner}</button>` : tag(a[3], 'act', inner, style)}</li>`;
-  }).join('')}</ul></section>`).join('');
-}
-const called = a => L < 2 && a[1] || a[0];
-function when(a) {
-  const iso = a[2].split('.').reverse().join('-'); if (iso.length < 10) return '';   // only the year is known
-  const day = new Intl.DateTimeFormat(L ? LANGS[L] : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso)).replace('.', '');
-  return `<time datetime="${iso}">${day}</time>`;
-}
+const TINTS = ['#ff5c88', '#ff9430', '#ffd000', '#ff4b3e', '#ff9ed8', '#3fd0ff', '#2fd37a', '#6b8bff'];   // the names take turns
+const called = a => L < 2 && a.latin || a.name;
+const lineup = () => SHOWS.map((a, k) => {   // one list, newest first, the year behind every name
+  const inner = esc(called(a)).replace(/-/g, '-\u2060') + (a.date && `<time datetime="${esc(a.date)}">${esc(a.date.slice(0, 4))}</time>`),   // no line break inside "90-x"
+    style = `--c:${TINTS[k % TINTS.length]}`;
+  return `<li>${a.photos.length ? `<button class="act" type="button" data-act="${k}" aria-expanded="false" style="${style}">${inner}</button>` : tag(a.link, 'act', inner, style)}</li>`;
+}).join('');
 
 onWords.push(() => {
   $$('.fan h3', stage).forEach(e => { e.textContent = plate(e.dataset.genre).name[L]; });
   const all = rows.flatMap(r => r.all); $$('.panel>.series img', stage).forEach((m, k) => { m.alt = say(all[k].alt); });
   $('.tabs', stage).setAttribute('aria-label', T.photography[L]); $$('.tabs a', stage).forEach((a, i) => { a.textContent = plate(themes[i]).name[L]; });
   const was = album?.b.dataset.act; album = null; made = {};
-  for (const id in lists) { const p = $('#' + id); $('h3', p).textContent = T[id][L]; $('div', p).innerHTML = lineup(lists[id]); }
+  $('.names', part).innerHTML = lineup();
   if (was) unroll($(`[data-act="${was}"]`));
 });
 
 /* ---------- a name with photos of its own opens them right below: the same strips as in the genres, only lower ---------- */
 let album = null, made = {};   // the open one: { b: its name, e: its row }; the rows that are ready
 const slot = document.createElement('li'); slot.className = 'slot';
-function place() {   // on a computer below the names of the year, on a phone right under the line with the name
+function place() {   // right under the line with the name
   const { b, e } = album; slot.remove(); e.remove();
-  if (!narrow.matches) return b.closest('.year').append(e);
   let li = b.closest('li'); const low = li.getBoundingClientRect().bottom;
   while (li.nextElementSibling?.getBoundingClientRect().top < low - 4) li = li.nextElementSibling;
   slot.replaceChildren(e); li.after(slot);
@@ -86,8 +71,8 @@ function place() {   // on a computer below the names of the year, on a phone ri
 const takeOut = e => { e.remove(); if (!slot.firstChild) slot.remove(); };
 function make(k) {
   if (made[k]) return made[k];
-  const a = [...ACTS, ...REPORTS][k], e = made[k] = document.createElement('div');
-  e.className = 'album'; e.innerHTML = strips(a[4], called(a));
+  const a = SHOWS[k], e = made[k] = document.createElement('div');
+  e.className = 'album'; e.innerHTML = strips(a.photos, called(a));
   return e;
 }
 function unroll(b) {
@@ -99,7 +84,7 @@ function unroll(b) {
   scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });   // the name stays under the hand when a row above it closes
   const below = e.getBoundingClientRect().top + $('.fan', e).offsetHeight + 2 * edge - innerHeight;   // how much of the row does not fit into the window
   e.classList.add('on');
-  const top = b.getBoundingClientRect().top - 90, by = below > 0 || narrow.matches && top < 0 ? Math.min(Math.max(below, 0), top) : 0;   // the name never ends up under the buttons at the top
+  const top = b.getBoundingClientRect().top - 90, by = below > 0 || top < 0 ? Math.min(Math.max(below, 0), top) : 0;   // the name never ends up under the buttons at the top
   if (by) scrollBy({ top: by, behavior: calm.matches ? 'instant' : 'smooth' });
 }
 function rollup() {
@@ -108,7 +93,10 @@ function rollup() {
   setTimeout(() => { if (album?.e !== e) takeOut(e); }, calm.matches ? 0 : 650);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) album?.b === b ? rollup() : unroll(b); });
-for (const type of ['pointerover', 'focusin']) document.addEventListener(type, e => { const b = e.target.closest?.('[data-act]'); if (b) make(b.dataset.act); });   // the photos start loading before the click
+let wish = 0;   // the first photos start loading before the click, but only when the pointer rests on a name
+for (const type of ['pointerover', 'focusin']) document.addEventListener(type, e => {
+  clearTimeout(wish); const b = e.target.closest?.('[data-act]'); if (b) wish = setTimeout(() => make(b.dataset.act), 150);
+});
 
 /* ---------- one theme at a time; the open strip tells which tab is the current one ---------- */
 let W = 0, H = 0, edge = 16, names = '';

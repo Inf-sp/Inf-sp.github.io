@@ -17,8 +17,8 @@ const measure = () => onMeasure.forEach(run => run()), words = () => { onWords.f
 let theme = () => false;   // shows a theme of the gallery, comes from gallery.js
 function translate() {
   document.documentElement.lang = LANGS[L];
-  $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][L]);
-  $$('[data-alt]').forEach(e => e.alt = T[e.dataset.alt][L]);
+  $$('[data-t]').forEach(e => { if (e.dataset.t in T || !e.textContent) e.textContent = T[e.dataset.t][L]; });
+  $$('[data-alt]').forEach(e => { if (e.dataset.alt in T) e.alt = T[e.dataset.alt][L]; });
   $$('[data-l]').forEach(b => { const on = +b.dataset.l === L; b.setAttribute('aria-pressed', on); if (on) { $('#lang').textContent = b.textContent; $('#lang').ariaLabel = `${b.textContent}, language: ${b.ariaLabel}`; } });
   words();
 }
@@ -37,7 +37,8 @@ $('#sheet').onclick = e => { if (e.target.closest('a')) $('#sheet').hidePopover(
 const placeKey = 'y:' + location.pathname;
 addEventListener('pagehide', () => { try { sessionStorage.setItem(placeKey, scrollY); } catch {} });
 function arrive(go) {
-  const how = performance.getEntriesByType('navigation')[0]?.type, y = how === 'back_forward' || how === 'reload' ? +sessionStorage.getItem(placeKey) : 0;
+  const how = performance.getEntriesByType('navigation')[0]?.type; let y = 0;
+  if (how === 'back_forward' || how === 'reload') try { y = +sessionStorage.getItem(placeKey); } catch {}   // a browser without cookies refuses
   const land = () => y ? scrollTo({ top: y, behavior: 'instant' }) : location.hash ? go() : 0;
   land();
   const settle = new ResizeObserver(land); settle.observe($('main'));   // fonts and pictures still change the height, so stay on the spot until the visitor moves
