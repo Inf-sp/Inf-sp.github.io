@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>inf_sp, Dmitry M.</title>
+<title>Dmitry M. - designer &amp; photographer, Alkmaar</title>
 <meta name="description" content="Dmitry M. is a designer and photographer in Alkmaar, the Netherlands. Identity, campaigns, interfaces and photography.">
 <meta name="author" content="Dmitry M.">
 <!-- the colours are part of the design: browsers and extensions leave them alone at night -->
@@ -12,18 +12,22 @@
 <link rel="canonical" href="https://inf-sp.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inf-sp.github.io/">
-<meta property="og:title" content="inf_sp, Dmitry M.">
+<meta property="og:title" content="Dmitry M. - designer &amp; photographer, Alkmaar">
+<meta property="og:site_name" content="inf_sp">
 <meta property="og:description" content="Designer and photographer in Alkmaar, the Netherlands. Identity, campaigns, interfaces and photography.">
 <meta property="og:image" content="https://inf-sp.github.io/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M6 20h20v5H6z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&family=Unbounded:wght@200..900&display=swap">
-<link rel="stylesheet" href="style.css?v=42">
-<link rel="preload" href="common.js?v=42" as="script">
-<link rel="preload" href="gallery.js?v=42" as="script">
-<link rel="preload" href="app.js?v=42" as="script">
+<link rel="preload" href="fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=43">
+<link rel="preload" href="common.js?v=43" as="script">
+<link rel="preload" href="gallery.js?v=43" as="script">
+<link rel="preload" href="app.js?v=43" as="script">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Dmitry M.", "alternateName": "inf_sp", "jobTitle": "Designer and photographer", "url": "https://inf-sp.github.io/", "image": "https://inf-sp.github.io/img/share.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Alkmaar", "addressCountry": "NL"}, "sameAs": ["https://github.com/Inf-sp"]}</script>
+<!-- .plain is the text for search engines and for a browser without scripts; with scripts the page is built from data/*.json -->
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#work" data-t="skip">Skip to work</a>
@@ -64,7 +68,18 @@
     </div>
   </section>
 
-  <div id="work"></div>
+  <div id="work"><div class="plain">
+    <h2>Alkmaar Pride</h2>
+    <p>A mascot, merchandise and a look for the city's Pride. Volunteer designer, media team.</p>
+    <h2>Vitasystem</h2>
+    <p>In-store campaign and photography for a vitamin water. Campaign design, photography.</p>
+    <h2>Plan B</h2>
+    <p>Photography, shop screens and print for an energy drink. Photography, campaign and print design.</p>
+    <h2>KADBA</h2>
+    <p>Logo, packaging and a website for machine parts. Identity, packaging, UI design, front-end.</p>
+    <h2>DM</h2>
+    <p>A Telegram bot that gets my day ready while I sleep. Concept, identity, interface, development.</p>
+  </div></div>
 
   <section id="photography">
     <h2 class="sr" data-t="photography">Photography</h2>
@@ -76,7 +91,14 @@
   </section>
 
   <div id="self">
-  <section id="about" data-label="about"></section>
+  <section id="about" data-label="about"><div class="plain">
+    <h2>I draw the logo,</h2>
+    <p>Identity, print, packaging and campaigns. Since March 2025 I also do this as a volunteer on the media team of Alkmaar Pride. Illustrator, Photoshop, InDesign, Mailchimp.</p>
+    <h2>shoot the product</h2>
+    <p>Ten years of experience in design and photography: products, concerts, portraits, nature. Lightroom, Photoshop.</p>
+    <h2>and build the page.</h2>
+    <p>UI, UX and front end. My background is ICT engineering, so I like grids and systems that still work when the content changes. On my own time I build DM, a Telegram bot that sorts out my mornings. Figma, HTML, CSS, JavaScript, SvelteKit, Python.</p>
+  </div></section>
 
   <section id="contact" class="scene">
     <div class="pin">
@@ -97,6 +119,6 @@
 
 <div id="credit" popover="manual" role="status"></div>
 
-<script src="content.js?v=42"></script>
+<script src="content.js?v=43"></script>
 </body>
 </html>

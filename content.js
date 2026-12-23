@@ -1,6 +1,8 @@
 // Texts, projects, photos and shows live in data/*.json and are edited at https://app.pagescms.org (forms: .pages.yml).
 // This file loads them, turns every text into [English, Dutch, Russian] and starts the scripts of the page.
 
+const VERSION = new URL(document.currentScript.src).search;   // ?v=N of this file in index.html counts for the other scripts too
+
 // Page colours: [deep, near the surface]
 const FILL = {
   top: ['#000', '#000'], photography: ['#000', '#000'],
@@ -37,6 +39,6 @@ let T, ABOUT, PROJECTS, GENRES, SERIES, SHOWS;
     GENRES = (photos || []).map(g => ({ id: g.id, name: tr(g.name), color: g.color }));
     SERIES = (photos || []).filter(g => shots(g).length).map(g => ({ id: g.id, screen: g.screen || Infinity, photos: shots(g).map(look) })).sort((a, b) => a.screen - b.screen || 0);
     SHOWS = (shows || []).map(a => ({ name: a.name || '', latin: a.latin || '', date: a.date || a.year || '', link: a.link || '', photos: shots(a).map(look) })).sort((a, b) => b.date.localeCompare(a.date));   // newest first, whatever the order in the file
-    for (const src of ['common.js?v=42', 'gallery.js?v=42', 'app.js?v=42']) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
+    for (const src of ['common.js', 'gallery.js', 'app.js']) document.head.append(Object.assign(document.createElement('script'), { src: src + VERSION, async: false }));
   });
 }

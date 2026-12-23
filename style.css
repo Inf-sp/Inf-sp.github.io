@@ -195,3 +195,10 @@ dialog::backdrop{background:none}
   .chead{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.leaf,.fan,.album{transition:none}.panel>.series .leaf{animation:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}
+/* the page without scripts: plain text on the same colours */
+.js .plain{display:none}
+.plain{max-width:44em;padding:var(--g);color:#fff}
+.plain p{margin-bottom:28px}
+#about .plain{padding:0;color:#000}
+:root:not(.js) #self{background:#bfc3bc}
+:root:not(.js) .stand{display:none}
