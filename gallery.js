@@ -1,5 +1,6 @@
 // The gallery on the main page, one window high: a theme at the bottom shows its photos, the pointer or a tap opens one. The next screen lists concerts and reportage.
 {
+const narrow = matchMedia('(max-width:800px),(max-aspect-ratio:1/1)');   // a phone: the same strips, turned over with a finger
 // photos stand in a row of narrow strips, the open strip shows its photo whole; genres with the same screen number share a row
 const rows = [];
 for (const { id, screen, photos } of SERIES) {
@@ -8,7 +9,7 @@ for (const { id, screen, photos } of SERIES) {
 }
 const plate = id => GENRES.find(g => g.url === '#' + id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
-const room = (r, low) => `(max-aspect-ratio:1/1) min(100vw,${Math.round(80 * r)}vh),${Math.round((low ? 42 : 100) * r)}vh`;   // how wide an open photo gets
+const room = (r, low) => `(max-aspect-ratio:1/1) ${low ? Math.round(58 * r) + 'vw' : `min(${Math.round(115 * r)}vw,${Math.round(80 * r)}vh)`},${Math.round((low ? 42 : 100) * r)}vh`;   // how wide an open photo gets
 const strips = (all, name) => `
   <div class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}"><div class="fan">${all.map(({ id, first, file, x, y, alt }, k) => `
     ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" aria-expanded="${!k}" style="--x:${x};--y:${y};--i:${k}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75, name)}" alt="${esc(say(alt) || name)}" loading="${name ? 'eager' : 'lazy'}" decoding="async"></button>`).join('')}</div>
@@ -62,6 +63,15 @@ onWords.push(() => {
 
 /* ---------- a name with photos of its own opens them right below: the same strips as in the genres, only lower ---------- */
 let album = null, made = {};   // the open one: { b: its name, e: its row }; the rows that are ready
+const slot = document.createElement('li'); slot.className = 'slot';
+function place() {   // on a computer below the names of the year, on a phone right under the line with the name
+  const { b, e } = album; slot.remove(); e.remove();
+  if (!narrow.matches) return b.closest('.year').append(e);
+  let li = b.closest('li'); const low = li.getBoundingClientRect().bottom;
+  while (li.nextElementSibling?.getBoundingClientRect().top < low - 4) li = li.nextElementSibling;
+  slot.replaceChildren(e); li.after(slot);
+}
+const takeOut = e => { e.remove(); if (!slot.firstChild) slot.remove(); };
 function make(k) {
   if (made[k]) return made[k];
   const a = [...ACTS, ...REPORTS][k], e = made[k] = document.createElement('div');
@@ -70,39 +80,43 @@ function make(k) {
 }
 function unroll(b) {
   const e = make(b.dataset.act), y = b.getBoundingClientRect().top;
-  if (album) { album.b.setAttribute('aria-expanded', false); album.e.classList.remove('on'); album.e.remove(); }
+  if (album) { album.b.setAttribute('aria-expanded', false); album.e.classList.remove('on'); takeOut(album.e); }
   album = { b, e }; b.setAttribute('aria-expanded', true);
-  e.style.setProperty('--c', b.style.getPropertyValue('--c')); b.closest('.year').append(e);
+  e.style.setProperty('--c', b.style.getPropertyValue('--c')); place();
   $$('img', e).forEach(m => m.complete && fit(m));
   scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });   // the name stays under the hand when a row above it closes
   const below = e.getBoundingClientRect().top + $('.fan', e).offsetHeight + 2 * edge - innerHeight;   // how much of the row does not fit into the window
   e.classList.add('on');
-  if (below > 0) scrollBy({ top: Math.min(below, b.getBoundingClientRect().top - 90), behavior: calm.matches ? 'instant' : 'smooth' });
+  const top = b.getBoundingClientRect().top - 90, by = below > 0 || narrow.matches && top < 0 ? Math.min(Math.max(below, 0), top) : 0;   // the name never ends up under the buttons at the top
+  if (by) scrollBy({ top: by, behavior: calm.matches ? 'instant' : 'smooth' });
 }
 function rollup() {
   const { b, e } = album; album = null;
   b.setAttribute('aria-expanded', false); e.classList.remove('on');
-  setTimeout(() => { if (album?.e !== e) e.remove(); }, calm.matches ? 0 : 650);
+  setTimeout(() => { if (album?.e !== e) takeOut(e); }, calm.matches ? 0 : 650);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) album?.b === b ? rollup() : unroll(b); });
 for (const type of ['pointerover', 'focusin']) document.addEventListener(type, e => { const b = e.target.closest?.('[data-act]'); if (b) make(b.dataset.act); });   // the photos start loading before the click
 
 /* ---------- one theme at a time; the open strip tells which tab is the current one ---------- */
-let W = 0, H = 0, edge = 16;
+let W = 0, H = 0, edge = 16, names = '';
 onMeasure.push(() => {
-  W = document.documentElement.clientWidth; H = innerHeight; edge = $('header').getBoundingClientRect().left;
+  const before = W; W = document.documentElement.clientWidth; H = innerHeight; edge = $('header').getBoundingClientRect().left;
   const nav = $('.tabs', stage), size = stage.style; size.removeProperty('--t');   // on a computer all the tabs fit into the window
   for (let i = 0; W > 800 && W > H && i < 3 && nav.scrollWidth > nav.clientWidth; i++) size.setProperty('--t', Math.max(30, nav.offsetHeight * (nav.clientWidth - 2 * edge) / (nav.scrollWidth - 2 * edge) - 1) + 'px');
-  const now = $('[aria-current=true]', nav); if (now) nav.scrollTo({ left: now.offsetLeft - edge, behavior: 'instant' });   // the names change their width with the language and the font
+  const key = W + ' ' + nav.scrollWidth, now = $('[aria-current=true]', nav);   // the names change their width with the language and the font; otherwise the row of tabs stays where the finger left it
+  if (now && key !== names) { names = key; middle(now, 'instant'); }
+  if (album && before !== W) place();
 });
 function reveal(panel) { if (panel?.hidden) for (const p of panels) p.hidden = p !== panel; }
+const middle = (tab, behavior) => { const nav = tab.parentNode; nav.scrollTo({ left: tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2, behavior }); };   // the neighbours on both sides stay in reach
 function mark(id) {
   const tab = $(`.tabs a[href="#${id}"]`, stage); if (!tab || tab.getAttribute('aria-current') === 'true') return;
   $$('.tabs a', stage).forEach(a => a.toggleAttribute('aria-current', false)); tab.setAttribute('aria-current', 'true');
-  tab.parentNode.scrollTo({ left: tab.offsetLeft - edge, behavior: calm.matches ? 'instant' : 'smooth' });
+  middle(tab, calm.matches ? 'instant' : 'smooth');
 }
 function show(leaf) {
-  const row = leaf.closest('.series').style;
+  const box = leaf.closest('.series'), row = box.style; box.classList.remove('whole');
   $$('.leaf', leaf.parentNode).forEach((e, i) => { e.setAttribute('aria-expanded', e === leaf); if (e === leaf) row.setProperty('--k', i); });
   row.setProperty('--now', leaf.style.getPropertyValue('--r') || .75);
   if (leaf.dataset.genre) { reveal(leaf.closest('.panel')); mark(leaf.dataset.genre); }
@@ -140,8 +154,42 @@ document.addEventListener('keydown', e => {
   const inside = document.activeElement?.matches('.leaf'), next = row && step(d, row); if (!next) return;
   e.preventDefault(); if (inside) next.focus({ preventScroll: true });
 });
-let swipe = null;
-part.addEventListener('touchstart', e => { swipe = e.touches.length === 1 && e.target.closest('.leaf') ? e.touches[0] : null; }, { passive: true });
+// on a phone the photos follow the finger: at is the place in the row, 2.4 = the third photo is on its way out, the fourth on its way in
+let drag = null, dropped = 0;
+const ratio = leaf => +(leaf.style.getPropertyValue('--r') || .75);
+function hold(at) {
+  const { row, all, cap } = drag, end = all.length - 1; let now = 0;
+  drag.at = at = at < 0 ? at * .25 : at > end ? end + (at - end) * .25 : at;
+  all.forEach((leaf, i) => { const on = Math.max(0, 1 - Math.abs(i - at)); leaf.style.setProperty('--on', on.toFixed(4)); now += on * Math.min(ratio(leaf), cap); });
+  row.style.setProperty('--k', clamp(at, 0, end)); row.style.setProperty('--now', now);
+}
+function drop() {
+  const d = drag; drag = null; if (!d?.on) return;
+  const to = Math.abs(d.v) > .3 ? (d.v < 0 ? Math.max(d.k + 1, Math.ceil(d.at)) : Math.min(d.k - 1, Math.floor(d.at))) : Math.round(d.at);   // a flick turns at least one photo over
+  dropped = performance.now(); d.row.classList.remove('held'); d.all.forEach(leaf => leaf.style.removeProperty('--on'));
+  show(d.all[clamp(to, 0, d.all.length - 1)]);
+}
+part.addEventListener('touchstart', e => {
+  const row = e.target.closest('.series'), t = e.touches[0]; drop();
+  if (row && narrow.matches && e.touches.length === 1) drag = { row, x: t.clientX, y: t.clientY, px: t.clientX, pt: e.timeStamp, v: 0 };
+}, { passive: true });
+part.addEventListener('touchmove', e => {
+  if (!drag) return; if (e.touches.length > 1) return drop();
+  const t = e.touches[0], x = t.clientX - drag.x, y = t.clientY - drag.y;
+  if (!drag.on) {
+    if (Math.abs(y) > 8 && Math.abs(y) >= Math.abs(x)) { drag = null; return; }   // this finger scrolls the page
+    if (Math.abs(x) < 8) return;
+    const all = $$('.leaf', drag.row), leaf = opened(drag.row);
+    drag.row.classList.remove('whole'); drag.row.classList.add('held');
+    Object.assign(drag, { on: true, all, k: all.indexOf(leaf), x: t.clientX, wide: W * .7, cap: W * .86 / leaf.offsetHeight });
+  }
+  const dt = e.timeStamp - drag.pt; if (dt > 0) { drag.v = drag.v * .4 + (t.clientX - drag.px) / dt * .6; drag.px = t.clientX; drag.pt = e.timeStamp; }
+  hold(drag.k - (t.clientX - drag.x) / drag.wide);
+}, { passive: true });
+part.addEventListener('touchend', e => { if (drag && e.timeStamp - drag.pt > 90) drag.v = 0; drop(); }, { passive: true });
+part.addEventListener('touchcancel', () => { if (drag) drag.v = 0; drop(); }, { passive: true });
+let swipe = null;   // a tablet on its side
+part.addEventListener('touchstart', e => { swipe = !narrow.matches && e.touches.length === 1 && e.target.closest('.leaf') ? e.touches[0] : null; }, { passive: true });
 part.addEventListener('touchend', e => {
   const a = swipe, b = e.changedTouches[0]; swipe = null; if (!a) return;
   const x = b.clientX - a.clientX, y = b.clientY - a.clientY; if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 2) step(x < 0 ? 1 : -1, e.target.closest('.album') || stage);
@@ -157,7 +205,12 @@ part.addEventListener('pointermove', e => {   // a strip opens when the hand cro
   rest = crossed ? 0 : rest + step;
   if (crossed && way > 14 || rest > 40) { rest = way = 0; show(leaf); }
 });
-part.addEventListener('click', e => { const leaf = e.target.closest('.leaf'); if (leaf) show(leaf); });
+part.addEventListener('click', e => {
+  const leaf = e.target.closest('.leaf'); if (!leaf || performance.now() - dropped < 350) return;
+  const box = leaf.closest('.series'), again = leaf.getAttribute('aria-expanded') === 'true', whole = box.classList.contains('whole');
+  show(leaf);
+  if (again && !whole && narrow.matches && stage.contains(leaf) && ratio(leaf) * leaf.offsetHeight > leaf.offsetWidth + 2) box.classList.add('whole');
+});
 part.addEventListener('focusin', e => { if (e.target.matches('.leaf:focus-visible')) show(e.target); });
 
 /* ---------- saving a photo: a right click, a drag or a long press shows who made it instead of the menu ---------- */
