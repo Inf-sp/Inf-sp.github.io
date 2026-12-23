@@ -86,6 +86,7 @@ onMeasure.push(() => {
   css.setProperty('--ph', ph + 'px'); css.setProperty('--pw', pw + 'px'); css.setProperty('--foot', foot + 'px'); css.setProperty('--left', Math.round((narrow ? (W - pw) / 2 : W - edge - pw) * px) / px + 'px');
   if (!me.src.endsWith(`me/${size}.webp`)) me.src = `me/${size}.webp`;
   marks[1].roof = Math.max(marks[1].roof, narrow ? foot - ph * .38 + lift : edge + 70 + ph * .78);
+  marks[0].floor = 1e6; marks[1].floor = narrow ? foot - 14 + lift : 1e6;   // on a phone the portrait stands still, its cut edge is the lowest the water may go
   hook();
   areas = [{ top: -1e6, fill: FILL.top }, ...$$('.project').map((e, i) => ({ top: top(e), fill: PROJECTS[i].fill })),
     { top: top($('#photography')), fill: FILL.photography }, { top: top($('#about')), fill: FILL.contact }];
@@ -115,13 +116,13 @@ const wave = (x, seed) => {
   const c = clamp(x / W, 0, 1) * (N - 1), i = Math.min(N - 2, c | 0), a = h[i] + (h[i + 1] - h[i]) * (c - i);
   return a + Math.sin(x / W * 5 + now * .7 + seed) * H * .009 + Math.sin(x / W * 11 - now * .5 + seed * 2) * H * .004;
 };
-function pour(y, [deep, light], seed) {   // everything below y takes the colour
+function pour(y, [deep, light], seed, skim = s => s) {   // everything below y takes the colour
   if (y - H * .2 > cv.clientHeight) return;
   const g = ctx.createLinearGradient(0, y, 0, y + H * .75);
   g.addColorStop(0, light); g.addColorStop(1, deep);
   ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, cv.clientHeight + 2);
   const step = Math.max(6, W / 180);
-  for (let x = 0; x <= W + step; x += step) ctx.lineTo(x, y + wave(x, seed));
+  for (let x = 0; x <= W + step; x += step) ctx.lineTo(x, skim(y + wave(x, seed)));
   ctx.lineTo(W + step, cv.clientHeight + 2); ctx.fill();
 }
 
@@ -192,7 +193,7 @@ function frame(ms) {
   const rest = m.base - y - m.h / 2;
   let want = held ?? (mouse !== null && Math.abs(shift) < H * .5 ? mouse : rest);
   if (!begun) { begun = ms; line = calm.matches ? rest : H * 1.15; if (!calm.matches) { push(W * .2, -900, 9); push(W * .75, 700, 12); } }
-  want = Math.max(want, m.roof + shift);   // never over the text
+  want = Math.max(Math.min(want, m.floor + shift), m.roof + shift);   // never over the text
   if (ms - begun < 1800 && held === null) want = rest;
   if (Math.abs(line - want) > H * 2) line = want;
   line += (want - line) * (1 - Math.exp(-dt * (ms - begun < 1800 ? 3.2 : 8)));
@@ -201,23 +202,25 @@ function frame(ms) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   // start from the lowest colour that already covers the top of the screen
   const level = i => i === 1 ? Math.min(areas[1].top - y, line - Math.max(0, y) * (mouse !== null ? 1 : 0)) : i === areas.length - 1 ? (end ? Math.max(line - lift, lastTop - y + H * .2) : 1e6) : areas[i].top - y;
+  // the tide covers the lower part of the portrait and carries it up
+  const wet = areas.length - 1, tide = level(wet), up = clamp(H - tide - me.offsetHeight * .22, 0, headroom);
+  const px = devicePixelRatio || 1; me.style.transform = up ? `translateY(${-Math.round(up * px) / px}px)` : '';
+  const b = me.getBoundingClientRect(), cut = end && b.bottom < H ? b.bottom - 3 : 1e6;   // where the photo is cut straight: no trough goes below it
+  const skim = s => cut - s < 120 ? cut - 10 * Math.log1p(Math.exp((cut - s) / 10)) : s;
+
   let first = 0; for (let i = 1; i < areas.length; i++) if (level(i) < -H * .2) first = i;
   const base = areas[first].fill, sky = first === 0 || first === areas.length - 2;
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, base[0]); g.addColorStop(1, sky ? base[1] : base[0]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, cv.clientHeight);
   for (let i = first + 1; i < areas.length; i++) {
-    pour(level(i), areas[i].fill, i * 1.7);
+    pour(level(i), areas[i].fill, i * 1.7, i === wet ? skim : undefined);
   }
 
-  // the tide covers the lower part of the portrait and carries it up
-  const wet = areas.length - 1, tide = level(wet), up = clamp(H - tide - me.offsetHeight * .22, 0, headroom);
-  const px = devicePixelRatio || 1; me.style.transform = up ? `translateY(${-Math.round(up * px) / px}px)` : '';
   let clip = 'none';
   if (end) {
-    const b = me.getBoundingClientRect();
     if (tide < b.bottom + H * .2) {
       const pts = ['0 0', '100% 0'];
-      for (let i = 28; i >= 0; i--) { const x = b.width * i / 28; pts.push(`${x.toFixed(1)}px ${clamp(tide + wave(b.left + x, wet * 1.7) - b.top + 1, 0, b.height).toFixed(1)}px`); }
+      for (let i = 28; i >= 0; i--) { const x = b.width * i / 28; pts.push(`${x.toFixed(1)}px ${clamp(skim(tide + wave(b.left + x, wet * 1.7)) - b.top + 1, 0, b.height).toFixed(1)}px`); }
       clip = `polygon(${pts.join()})`;
     }
   }
@@ -227,7 +230,7 @@ function frame(ms) {
 
   // the underscore rides the surface
   const surf = level(end ? areas.length - 1 : 1), seed = (end ? areas.length - 1 : 1) * 1.7, c = m.x + m.w / 2, sunk = end ? lift : 0;
-  const by = surf + sunk + wave(c, seed), tilt = clamp(Math.atan2(wave(m.x + m.w, seed) - wave(m.x, seed), m.w), -.5, .5);
+  const top = x => end ? skim(surf + wave(x, seed)) : surf + wave(x, seed), by = top(c) + sunk, tilt = clamp(Math.atan2(top(m.x + m.w) - top(m.x), m.w), -.5, .5);
   const shown = by > -60 && by < H + 60 && (end || y < H);
   bar.classList.toggle('split', end);
   bar.style.visibility = shown ? 'visible' : 'hidden';
