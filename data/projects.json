@@ -259,11 +259,11 @@
   {
     "name": "DM",
     "id": "dm",
-    "poster": "img/cut-dm.webp",
+    "poster": "img/cut-dm-phones.webp",
     "posterAlt": {
-      "en": "The same day on two phones",
-      "nl": "Dezelfde dag op twee telefoons",
-      "ru": "Тот же день на двух телефонах"
+      "en": "Today and the wardrobe on two phones",
+      "nl": "Vandaag en de garderobe op twee telefoons",
+      "ru": "День и гардероб на двух телефонах"
     },
     "color": "#3d0820",
     "colorTop": "#5e1535",
@@ -274,9 +274,9 @@
       "ru": "Телеграм-бот, который собирает мой день, пока я сплю."
     },
     "text": {
-      "en": "DM is short for Daily Manager. The bot checks the weather, picks an outfit from your own wardrobe and suggests a dish, a film and a phrase in the language you are learning. The same day also opens as one web page. The logo, the icons and the page share one system: solid white blocks on pink with narrow slits between them.",
-      "nl": "DM staat voor Daily Manager. De bot kijkt naar het weer, kiest kleding uit je eigen kast en geeft je een gerecht, een film en een zin in de taal die je leert. Dezelfde dag staat ook op één webpagina. Logo, iconen en pagina volgen één systeem: witte blokken op roze met smalle spleten ertussen.",
-      "ru": "DM - это Daily Manager. Бот смотрит погоду, собирает образ из вещей в твоём шкафу, предлагает блюдо, фильм и фразу на языке, который ты учишь. Тот же день открывается одной страницей на сайте. Логотип, иконки и страница держатся на одной системе: белые блоки на розовом и узкие прорези между ними."
+      "en": "DM is short for Daily Manager. The bot checks the weather, picks an outfit from your own wardrobe and suggests a dish, a film and a phrase in the language you are learning. The day also has its own website with five pages: Today, Wardrobe, Kitchen, Learning and Leisure. The pages are white, the main block is wine red, and pink is kept for the logo and the menu. Logo, icons and blocks are built the same way: solid shapes with narrow slits between them. The link opens a demo.",
+      "nl": "DM staat voor Daily Manager. De bot kijkt naar het weer, kiest kleding uit je eigen kast en geeft je een gerecht, een film en een zin in de taal die je leert. De dag heeft ook een eigen site met vijf pagina's: Vandaag, Garderobe, Keuken, Leren en Vrije tijd. De pagina's zijn wit, het belangrijkste blok is wijnrood en roze is er alleen voor het logo en het menu. Logo, iconen en blokken zijn op dezelfde manier gebouwd: dichte vormen met smalle spleten ertussen. De link opent een demo.",
+      "ru": "DM - это Daily Manager. Бот смотрит погоду, собирает образ из вещей в твоём шкафу, предлагает блюдо, фильм и фразу на языке, который ты учишь. У дня есть и свой сайт из пяти страниц: Сегодня, Гардероб, Кухня, Обучение и Досуг. Страницы белые, главный блок винный, розовый остался только логотипу и меню. Логотип, иконки и блоки устроены одинаково: цельные формы и узкие прорези между ними. По ссылке открывается демо."
     },
     "role": {
       "en": "Concept, identity, interface, development",
@@ -287,11 +287,35 @@
     "link": "https://dm.inf-sp.workers.dev",
     "images": [
       {
-        "image": "img/dm-day.webp",
+        "image": "img/dm-today.webp",
         "alt": {
-          "en": "The day on a computer: rain by the hour, clothes and a dish",
-          "nl": "De dag op een computer: regen per uur, kleding en een gerecht",
-          "ru": "День на компьютере: дождь по часам, одежда и блюдо"
+          "en": "Today on a computer: the weather by part of the day, clothes, a dish and a film",
+          "nl": "Vandaag op een computer: het weer per dagdeel, kleding, een gerecht en een film",
+          "ru": "Страница «Сегодня» на компьютере: погода по частям дня, одежда, блюдо и фильм"
+        }
+      },
+      {
+        "image": "img/dm-pages-1.webp",
+        "alt": {
+          "en": "The Wardrobe and Kitchen pages on two phones",
+          "nl": "De pagina's Garderobe en Keuken op twee telefoons",
+          "ru": "Страницы «Гардероб» и «Кухня» на двух телефонах"
+        }
+      },
+      {
+        "image": "img/dm-pages-2.webp",
+        "alt": {
+          "en": "The Learning and Leisure pages on two phones",
+          "nl": "De pagina's Leren en Vrije tijd op twee telefoons",
+          "ru": "Страницы «Обучение» и «Досуг» на двух телефонах"
+        }
+      },
+      {
+        "image": "img/dm-weather.webp",
+        "alt": {
+          "en": "Nine weather icons from sun to moon",
+          "nl": "Negen weericonen van zon tot maan",
+          "ru": "Девять значков погоды, от солнца до луны"
         }
       },
       {
@@ -300,14 +324,6 @@
           "en": "Twelve white icons on pink",
           "nl": "Twaalf witte iconen op roze",
           "ru": "Двенадцать белых иконок на розовом"
-        }
-      },
-      {
-        "image": "img/cut-dm.webp",
-        "alt": {
-          "en": "The same day on two phones",
-          "nl": "Dezelfde dag op twee telefoons",
-          "ru": "Тот же день на двух телефонах"
         }
       }
     ],
