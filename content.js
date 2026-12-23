@@ -38,7 +38,12 @@ let T, ABOUT, PROJECTS, GENRES, SERIES, SHOWS;
     const shots = g => [g.photos, ...(g.shoots || []).map(s => s.photos)].flat().map(p => p?.image || p).filter(Boolean);
     GENRES = (photos || []).map(g => ({ id: g.id, name: tr(g.name), color: g.color }));
     SERIES = (photos || []).filter(g => shots(g).length).map(g => ({ id: g.id, screen: g.screen || Infinity, photos: shots(g).map(look) })).sort((a, b) => a.screen - b.screen || 0);
-    SHOWS = (shows || []).map(a => ({ name: a.name || '', latin: a.latin || '', date: a.date || a.year || '', link: a.link || '', photos: shots(a).map(look) })).sort((a, b) => b.date.localeCompare(a.date));   // newest first, whatever the order in the file
+    // newest first, whatever the order in the file; a show may hold several galleries, each with a name and a date of its own
+    const newest = (a, b) => b.date.localeCompare(a.date), entry = a => ({ name: a.name || '', latin: a.latin || '', date: a.date || a.year || '', photos: shots(a).map(look) });
+    SHOWS = (shows || []).map(a => {
+      const own = entry(a), sets = [own, ...(a.galleries || []).map(entry)].filter(s => s.photos.length).sort(newest), dates = [own, ...sets].map(s => s.date).filter(Boolean).sort();
+      return { ...own, link: a.link || '', sets, date: dates.at(-1) || '', years: [...new Set([dates[0], dates.at(-1)].map(d => (d || '').slice(0, 4)))].join('-') };   // 2025-2026
+    }).sort(newest);
     for (const src of ['common.js', 'gallery.js', 'app.js']) document.head.append(Object.assign(document.createElement('script'), { src: src + VERSION, async: false }));
   });
 }

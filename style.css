@@ -86,10 +86,10 @@ nav{display:flex}
 .over{z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--g) 0;pointer-events:none}
 .tabs{position:sticky;bottom:var(--g);display:flex;align-items:center;justify-content:safe center;gap:8px;height:var(--t);box-sizing:border-box;flex:none;padding:0 var(--g);overflow:auto hidden;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs>*{flex:none;display:flex;align-items:center;height:max(26px,calc(var(--t) - 12px));padding:0 .5em;background:#fff;color:#000;font:800 calc(var(--t)*.5)/1 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none;pointer-events:auto}
+.tabs>*{flex:none;display:flex;align-items:center;height:max(26px,calc(var(--t) - 12px));padding:0 .5em;border:0;background:#fff;color:#000;font:800 calc(var(--t)*.5)/1 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none;white-space:nowrap;pointer-events:auto}
 .tabs a:hover{background:#fff;color:#000}
-@media(hover:hover){.tabs a:hover{background:var(--c)}}
-.tabs a[aria-current=true]{background:var(--c);color:#000}   /* black would melt into the page, so the chosen theme wears its own colour */
+@media(hover:hover){.tabs>:hover{background:var(--c)}}
+.tabs>[aria-current=true]{background:var(--c);color:#000}   /* black would melt into the page, so the chosen theme wears its own colour */
 /* the next screen, shows and reportage: one list of names instead of strips */
 .lineup{position:relative;color:#fff;box-sizing:border-box;min-height:100svh;padding:clamp(96px,8vw,136px) var(--g) calc(2*var(--g))}
 .lineup[hidden]{display:none}
@@ -108,6 +108,14 @@ button.act{padding:0;border:0;background:none;color:inherit;letter-spacing:inher
 .slot{flex:none;width:100%}
 .album{container-type:inline-size;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.6,0,.15,1)}
 .album.on{grid-template-rows:1fr}
+.roll{min-width:0;min-height:0;overflow:hidden}
+/* several galleries under one name: a button for each, over the row */
+.album .tabs{--t:clamp(46px,3.2vw,56px);position:relative;bottom:auto;gap:6px;height:auto;padding:clamp(14px,1.4vw,24px) 0 0;justify-content:flex-start}
+.album .tabs>*{font-size:clamp(18px,1.5vw,25px)}
+.album .tabs time{margin-left:.4em;font:600 15px/1 var(--body);letter-spacing:0}
+.album .tabs+.series{--h:clamp(190px,40svh,420px)}
+.album .tabs+.series .fan{margin-top:8px}
+.album .tabs+.series .leaf{--from:100% 0 0;animation:rise .45s cubic-bezier(.2,.7,.1,1) calc(var(--i)*22ms) backwards}
 .album .series{--h:clamp(220px,40svh,420px);--room:100cqw;--most:70cqw;--strip:clamp(var(--thin),(var(--room) - var(--open))/var(--gaps) - var(--gap),var(--h)*.6);height:auto;min-height:0;overflow:hidden}
 .album .fan{height:var(--h);margin-block:clamp(14px,1.4vw,24px) clamp(20px,2vw,36px);justify-content:flex-start}
 @keyframes shake{15%{transform:rotate(-2.5deg) translateX(-4px)}30%{transform:rotate(2deg) translateX(5px)}45%{transform:rotate(-1.6deg) translateX(-4px)}60%{transform:rotate(1.2deg) translateX(3px)}80%{transform:rotate(-.6deg)}}
@@ -184,6 +192,8 @@ dialog::backdrop{background:none}
   .slot{margin-top:-.3em}
   .album{margin-inline:calc(-1*var(--g))}
   .album .series{--h:calc(var(--most)/1.5);--most:86vw;--room:100vw;--strip:clamp(18px,5vw,44px)}
+  .album .tabs+.series{--h:calc(var(--most)/1.5)}
+  .album .tabs{--t:56px;padding:14px var(--g) 0}
   .album .fan{margin:16px 0 22px;justify-content:safe center}
   .names{line-height:1.04;row-gap:.34em}
   .names .act{display:inline-block}   /* the year follows the last word of a name in two lines */
@@ -195,7 +205,7 @@ dialog::backdrop{background:none}
   #me{position:static;margin-top:calc(var(--foot) - var(--ph))}
   .chead{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.leaf,.fan,.album{transition:none}.panel>.series .leaf{animation:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}
+@media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.leaf,.fan,.album{transition:none}.leaf.leaf.leaf{animation:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}
 /* the page without scripts: plain text on the same colours */
 .js .plain{display:none}
 .plain{max-width:44em;padding:var(--g);color:#fff}

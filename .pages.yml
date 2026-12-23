@@ -126,6 +126,20 @@ content:
         description: 'Раскрываются под названием, когда на него нажимают. Корзина на миниатюре убирает фото, порядок меняется перетаскиванием. Новые можно бросить сразу пачкой, WebP или JPG, длинная сторона около 1600 px'
         type: image
         options: { multiple: true, unique: true }
+      - name: galleries
+        label: Несколько галерей под одним названием
+        description: 'Для повторных съёмок: один артист в разные годы или один фестиваль с разными событиями. На сайте у каждой галереи своя кнопка. Дата и фото стоят тогда здесь, поля выше остаются пустыми'
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.name} {fields.date}{fields.year}' } }
+        fields:
+          - { name: name, label: Название галереи, description: Пусто - на кнопке будет год, type: string }
+          - { name: latin, label: Название латиницей, description: 'Для EN и NL. Пусто - название одно на всех языках', type: string }
+          - { name: date, label: Дата, description: На сайте виден только год, type: date, options: { format: yyyy-MM-dd } }
+          - { name: year, label: 'Год, если точной даты нет', type: string, pattern: { regex: '^(19|20)[0-9]{2}$', message: 'Четыре цифры, например 2025' } }
+          - name: photos
+            label: Фото
+            type: image
+            options: { multiple: true, unique: true }
       - { name: link, label: Ссылка на альбом, description: 'Нужна, только если нет своих фото', type: string, pattern: { regex: '^https?://.+$', message: 'Начни с https://' } }
 
   - name: about

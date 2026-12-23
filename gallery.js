@@ -11,8 +11,8 @@ const plate = id => GENRES.find(g => g.id === id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
 const room = (r, low) => `(max-aspect-ratio:1/1) ${low ? Math.round(58 * r) + 'vw' : Math.round(80 * r) + 'vh'},${Math.round((low ? 42 : 100) * r)}vh`;   // how wide an open photo gets
 const strips = (all, name) => `
-  <div class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}"><div class="fan">${all.map(({ id, first, file, x, y, alt }, k) => `
-    ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" aria-expanded="${!k}" style="--x:${x};--y:${y};--i:${k}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75, name)}" alt="${esc(say(alt) || name && `${name}, ${k + 1} / ${all.length}`)}" loading="${name && k < 3 ? 'eager' : 'lazy'}" decoding="async"></button>`).join('')}</div>
+  <div class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}"><div class="fan">${all.map(({ id, first, file, x, y, alt, set, i, of }, k) => `
+    ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" data-set="${set ?? ''}" aria-expanded="${!k}" style="--x:${x};--y:${y};--i:${i ?? k}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75, name)}" alt="${esc(say(alt) || of || name && `${name}, ${k + 1} / ${all.length}`)}" loading="${name && k < 3 ? 'eager' : 'lazy'}" decoding="async"></button>`).join('')}</div>
   </div>`;
 const themes = SERIES.map(s => s.id).filter(plate);
 const part = $('#photography'), stage = $('#series', part);
@@ -30,6 +30,7 @@ function join() {   // on a phone all themes stand in one row: after the last ph
     else $('.fan', p).append(...$$(`[data-row="${i}"]`, long));
   });
   if (now) show(now);
+  if (album) show(opened(album.e));
 }
 narrow.addEventListener('change', join);
 
@@ -44,10 +45,10 @@ function fit(img) {
 }
 const TINTS = ['#ff5c88', '#ff9430', '#ffd000', '#ff4b3e', '#ff9ed8', '#3fd0ff', '#2fd37a', '#6b8bff'];   // the names take turns
 const called = a => L < 2 && a.latin || a.name;
+const dated = (a, years = a.date.slice(0, 4)) => esc(called(a)).replace(/-/g, '-\u2060') + (years && `<time datetime="${esc(a.date)}">${esc(years)}</time>`);   // no line break inside "90-x"
 const lineup = () => SHOWS.map((a, k) => {   // one list, newest first, the year behind every name
-  const inner = esc(called(a)).replace(/-/g, '-\u2060') + (a.date && `<time datetime="${esc(a.date)}">${esc(a.date.slice(0, 4))}</time>`),   // no line break inside "90-x"
-    style = `--c:${TINTS[k % TINTS.length]}`;
-  return `<li>${a.photos.length ? `<button class="act" type="button" data-act="${k}" aria-expanded="false" style="${style}">${inner}</button>` : tag(a.link, 'act', inner, style)}</li>`;
+  const inner = dated(a, a.years), style = `--c:${TINTS[k % TINTS.length]}`;
+  return `<li>${a.sets.length ? `<button class="act" type="button" data-act="${k}" aria-expanded="false" style="${style}">${inner}</button>` : tag(a.link, 'act', inner, style)}</li>`;
 }).join('');
 
 onWords.push(() => {
@@ -71,18 +72,21 @@ function place() {   // right under the line with the name
 const takeOut = e => { e.remove(); if (!slot.firstChild) slot.remove(); };
 function make(k) {
   if (made[k]) return made[k];
-  const a = SHOWS[k], e = made[k] = document.createElement('div');
-  e.className = 'album'; e.innerHTML = strips(a.photos, called(a));
+  const a = SHOWS[k], e = made[k] = document.createElement('div'), many = a.sets.length > 1;   // several galleries get buttons over the row, like the themes
+  const all = a.sets.flatMap((s, set) => s.photos.map((p, i) => many ? { ...p, set, i, of: `${[called(a), called(s), s.date.slice(0, 4)].filter(Boolean).join(' ')}, ${i + 1} / ${s.photos.length}` } : p));
+  e.className = 'album';
+  e.innerHTML = `<div class="roll">${many ? `<div class="tabs" role="group" aria-label="${esc(called(a))}">${a.sets.map((s, set) => `<button type="button" data-set="${set}">${called(s) ? dated(s) : esc(s.date.slice(0, 4))}</button>`).join('')}</div>` : ''}${strips(all, called(a))}</div>`;
+  show(opened(e));
   return e;
 }
 function unroll(b) {
   const e = make(b.dataset.act), y = b.getBoundingClientRect().top;
   if (album) { album.b.setAttribute('aria-expanded', false); album.e.classList.remove('on'); takeOut(album.e); }
   album = { b, e }; b.setAttribute('aria-expanded', true);
-  e.style.setProperty('--c', b.style.getPropertyValue('--c')); place();
+  e.style.setProperty('--c', b.style.getPropertyValue('--c')); place(); show(opened(e));
   $$('img', e).forEach(m => m.complete && fit(m));
   scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });   // the name stays under the hand when a row above it closes
-  const below = e.getBoundingClientRect().top + $('.fan', e).offsetHeight + 2 * edge - innerHeight;   // how much of the row does not fit into the window
+  const below = e.getBoundingClientRect().top + ($('.tabs', e)?.offsetHeight || 0) + $('.fan', e).offsetHeight + 2 * edge - innerHeight;   // how much of the row does not fit into the window
   e.classList.add('on');
   const top = b.getBoundingClientRect().top - 90, by = below > 0 || top < 0 ? Math.min(Math.max(below, 0), top) : 0;   // the name never ends up under the buttons at the top
   if (by) scrollBy({ top: by, behavior: calm.matches ? 'instant' : 'smooth' });
@@ -110,16 +114,20 @@ onMeasure.push(() => {
 });
 function reveal(panel) { if (panel?.hidden) for (const p of panels) p.hidden = p !== panel; }
 const middle = (tab, behavior) => { const nav = tab.parentNode; nav.scrollTo({ left: tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2, behavior }); };   // the neighbours on both sides stay in reach
-function mark(id) {
-  const tab = $(`.tabs a[href="#${id}"]`, stage); if (!tab || tab.getAttribute('aria-current') === 'true') return;
-  $$('.tabs a', stage).forEach(a => a.toggleAttribute('aria-current', false)); tab.setAttribute('aria-current', 'true');
+function mark(leaf) {   // the button of the theme, or of the gallery of a show, that this photo belongs to
+  const { genre, set } = leaf.dataset, tab = genre ? $(`.tabs a[href="#${genre}"]`, stage) : set && $(`.tabs [data-set="${set}"]`, leaf.closest('.album'));
+  if (!tab || tab.getAttribute('aria-current') === 'true') return;
+  [...tab.parentNode.children].forEach(a => a.toggleAttribute('aria-current', false)); tab.setAttribute('aria-current', 'true');
   middle(tab, calm.matches ? 'instant' : 'smooth');
 }
 function show(leaf) {
-  const box = leaf.closest('.series'), row = box.style; box.classList.remove('whole');
-  $$('.leaf', leaf.parentNode).forEach((e, i) => { e.setAttribute('aria-expanded', e === leaf); if (e === leaf) row.setProperty('--k', i); });
-  row.setProperty('--now', leaf.style.getPropertyValue('--r') || .75);
-  if (leaf.dataset.genre) { reveal(leaf.closest('.panel')); mark(leaf.dataset.genre); }
+  const box = leaf.closest('.series'), css = box.style, set = leaf.dataset.set; box.classList.remove('whole');
+  const all = $$('.leaf', leaf.parentNode), row = set && !narrow.matches ? all.filter(e => e.dataset.set === set) : all;
+  all.forEach(e => { e.setAttribute('aria-expanded', e === leaf); });
+  if (set) { all.forEach(e => { e.hidden = !row.includes(e); }); css.setProperty('--n', row.length); css.setProperty('--gaps', Math.max(1, row.length - 1)); }   // a computer shows one gallery of a show at a time, on a phone they follow one another
+  css.setProperty('--k', row.indexOf(leaf)); css.setProperty('--now', leaf.style.getPropertyValue('--r') || .75);
+  if (leaf.dataset.genre) reveal(leaf.closest('.panel'));
+  mark(leaf);
   if (joined && box.parentNode === long) near(leaf);
 }
 function near(leaf) {   // the long row loads the photos around the open one, not all of them
@@ -136,17 +144,19 @@ $$('h3+.leaf', stage).forEach(e => e.classList.add('near'));   // the first phot
 /* ---------- a theme answers to the pointer and to a click; the photos open under the pointer, with a tap, a swipe or the arrow keys ---------- */
 let soon = 0, aim = null;
 const calmDown = () => { clearTimeout(soon); aim = null; };
-stage.addEventListener('pointermove', e => {   // the hand has to move onto the tab, a tab that slides under a resting pointer does nothing
+const photosOf = a => a.hash ? $$('.leaf', panelOf(a.hash.slice(1))).filter(e => e.dataset.genre === a.hash.slice(1)) : $$(`.leaf[data-set="${a.dataset.set}"]`, a.closest('.album'));
+part.addEventListener('pointermove', e => {   // the hand has to move onto the tab, a tab that slides under a resting pointer does nothing
   if (e.pointerType !== 'mouse') return;
-  const a = e.target.closest('.tabs a'); if (a === aim || a && !e.movementX && !e.movementY) return;
+  const a = e.target.closest('.tabs>*'); if (a === aim || a && !e.movementX && !e.movementY) return;
   calmDown(); aim = a; if (!a) return;
-  if (!joined) $$('img', panelOf(a.hash.slice(1))).forEach(m => { m.loading = 'eager'; });
-  if (a.getAttribute('aria-current') !== 'true') soon = setTimeout(() => theme(a.hash.slice(1)), 130);
+  if (!joined) photosOf(a).forEach(leaf => { $('img', leaf).loading = 'eager'; });
+  if (a.getAttribute('aria-current') !== 'true') soon = setTimeout(() => show(photosOf(a)[0]), 130);
 });
-stage.addEventListener('pointerleave', calmDown);
-stage.addEventListener('click', e => {
-  const a = e.target.closest('.tabs a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault(); calmDown(); theme(a.hash.slice(1)); history.replaceState(history.state, '', a.hash);
+part.addEventListener('pointerleave', calmDown);
+part.addEventListener('click', e => {
+  const a = e.target.closest('.tabs>*'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); calmDown(); show(photosOf(a)[0]); if (!a.hash) return;
+  history.replaceState(history.state, '', a.hash);
   const off = stage.getBoundingClientRect().top; if (Math.abs(off) > 2) scrollBy({ top: off, behavior: calm.matches ? 'instant' : 'smooth' });
 });
 function opened(row) { const box = row === stage ? panels.find(p => !p.hidden) : row; return box && $('.leaf[aria-expanded=true]', box); }
@@ -168,7 +178,7 @@ function hold(at) {
   drag.at = at = at < 0 ? at * .25 : at > end ? end + (at - end) * .25 : at;
   for (let i = Math.max(0, Math.floor(at)); i <= Math.min(end, Math.ceil(at)); i++) lit.add(i);
   for (const i of lit) { const on = Math.max(0, 1 - Math.abs(i - at)); all[i].style.setProperty('--on', on.toFixed(4)); now += on * Math.min(ratio(all[i]), cap); }
-  const leaf = all[Math.round(clamp(at, 0, end))]; if (leaf.dataset.genre) mark(leaf.dataset.genre);   // the button changes as soon as the next theme takes over
+  mark(all[Math.round(clamp(at, 0, end))]);   // the button changes as soon as the next theme takes over
   row.style.setProperty('--k', clamp(at, 0, end)); row.style.setProperty('--now', now);
 }
 function drop() {

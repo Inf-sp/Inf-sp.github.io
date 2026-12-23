@@ -1,44 +1,49 @@
 [
   {
-    "name": "Alkmaar Pride Grachtenparade",
-    "date": "2026-05-30",
-    "photos": [
-      "img/grachtenparade-2026-1.webp",
-      "img/grachtenparade-2026-2.webp",
-      "img/grachtenparade-2026-3.webp",
-      "img/grachtenparade-2026-4.webp",
-      "img/grachtenparade-2026-5.webp",
-      "img/grachtenparade-2026-6.webp",
-      "img/grachtenparade-2026-7.webp",
-      "img/grachtenparade-2026-8.webp",
-      "img/grachtenparade-2026-9.webp"
-    ]
-  },
-  {
-    "name": "Alkmaar Pride Queer Markt",
-    "date": "2026-05-23",
-    "photos": [
-      "img/queer-markt-2026-1.webp",
-      "img/queer-markt-2026-2.webp",
-      "img/queer-markt-2026-3.webp",
-      "img/queer-markt-2026-4.webp",
-      "img/queer-markt-2026-5.webp",
-      "img/queer-markt-2026-6.webp",
-      "img/queer-markt-2026-7.webp",
-      "img/queer-markt-2026-8.webp"
-    ]
-  },
-  {
-    "name": "Alkmaar Pride Grachtenparade",
-    "date": "2025-05-31",
-    "photos": [
-      "img/grachtenparade-2025-1.webp",
-      "img/grachtenparade-2025-2.webp",
-      "img/grachtenparade-2025-3.webp",
-      "img/grachtenparade-2025-4.webp",
-      "img/grachtenparade-2025-5.webp",
-      "img/grachtenparade-2025-6.webp",
-      "img/grachtenparade-2025-7.webp"
+    "name": "Alkmaar Pride",
+    "galleries": [
+      {
+        "name": "Grachtenparade",
+        "date": "2026-05-30",
+        "photos": [
+          "img/grachtenparade-2026-1.webp",
+          "img/grachtenparade-2026-2.webp",
+          "img/grachtenparade-2026-3.webp",
+          "img/grachtenparade-2026-4.webp",
+          "img/grachtenparade-2026-5.webp",
+          "img/grachtenparade-2026-6.webp",
+          "img/grachtenparade-2026-7.webp",
+          "img/grachtenparade-2026-8.webp",
+          "img/grachtenparade-2026-9.webp"
+        ]
+      },
+      {
+        "name": "Queer Markt",
+        "date": "2026-05-23",
+        "photos": [
+          "img/queer-markt-2026-1.webp",
+          "img/queer-markt-2026-2.webp",
+          "img/queer-markt-2026-3.webp",
+          "img/queer-markt-2026-4.webp",
+          "img/queer-markt-2026-5.webp",
+          "img/queer-markt-2026-6.webp",
+          "img/queer-markt-2026-7.webp",
+          "img/queer-markt-2026-8.webp"
+        ]
+      },
+      {
+        "name": "Grachtenparade",
+        "date": "2025-05-31",
+        "photos": [
+          "img/grachtenparade-2025-1.webp",
+          "img/grachtenparade-2025-2.webp",
+          "img/grachtenparade-2025-3.webp",
+          "img/grachtenparade-2025-4.webp",
+          "img/grachtenparade-2025-5.webp",
+          "img/grachtenparade-2025-6.webp",
+          "img/grachtenparade-2025-7.webp"
+        ]
+      }
     ]
   },
   {
@@ -446,18 +451,41 @@
   },
   {
     "name": "Breaking Benjamin",
-    "date": "2017-08-11",
-    "photos": [
-      "img/breaking-benjamin-1.webp",
-      "img/breaking-benjamin-2.webp",
-      "img/breaking-benjamin-3.webp",
-      "img/breaking-benjamin-4.webp",
-      "img/breaking-benjamin-5.webp",
-      "img/breaking-benjamin-6.webp",
-      "img/breaking-benjamin-7.webp",
-      "img/breaking-benjamin-8.webp",
-      "img/breaking-benjamin-9.webp",
-      "img/breaking-benjamin-10.webp"
+    "galleries": [
+      {
+        "date": "2017-08-11",
+        "photos": [
+          "img/breaking-benjamin-1.webp",
+          "img/breaking-benjamin-2.webp",
+          "img/breaking-benjamin-3.webp",
+          "img/breaking-benjamin-4.webp",
+          "img/breaking-benjamin-5.webp",
+          "img/breaking-benjamin-6.webp",
+          "img/breaking-benjamin-7.webp",
+          "img/breaking-benjamin-8.webp",
+          "img/breaking-benjamin-9.webp",
+          "img/breaking-benjamin-10.webp"
+        ]
+      },
+      {
+        "date": "2016-06-18",
+        "photos": [
+          "img/breaking-benjamin-2016-1.webp",
+          "img/breaking-benjamin-2016-2.webp",
+          "img/breaking-benjamin-2016-3.webp",
+          "img/breaking-benjamin-2016-4.webp",
+          "img/breaking-benjamin-2016-5.webp",
+          "img/breaking-benjamin-2016-6.webp",
+          "img/breaking-benjamin-2016-7.webp",
+          "img/breaking-benjamin-2016-8.webp",
+          "img/breaking-benjamin-2016-9.webp",
+          "img/breaking-benjamin-2016-10.webp",
+          "img/breaking-benjamin-2016-11.webp",
+          "img/breaking-benjamin-2016-12.webp",
+          "img/breaking-benjamin-2016-13.webp",
+          "img/breaking-benjamin-2016-14.webp"
+        ]
+      }
     ]
   },
   {
@@ -520,22 +548,43 @@
   {
     "name": "СЛОТ",
     "latin": "SLOT",
-    "date": "2016-11-04",
-    "photos": [
-      "img/slot-1.webp",
-      "img/slot-2.webp",
-      "img/slot-3.webp",
-      "img/slot-4.webp",
-      "img/slot-5.webp",
-      "img/slot-6.webp",
-      "img/slot-7.webp",
-      "img/slot-8.webp",
-      "img/slot-9.webp",
-      "img/slot-10.webp",
-      "img/slot-11.webp",
-      "img/slot-12.webp",
-      "img/slot-13.webp",
-      "img/slot-14.webp"
+    "galleries": [
+      {
+        "date": "2016-11-04",
+        "photos": [
+          "img/slot-1.webp",
+          "img/slot-2.webp",
+          "img/slot-3.webp",
+          "img/slot-4.webp",
+          "img/slot-5.webp",
+          "img/slot-6.webp",
+          "img/slot-7.webp",
+          "img/slot-8.webp",
+          "img/slot-9.webp",
+          "img/slot-10.webp",
+          "img/slot-11.webp",
+          "img/slot-12.webp",
+          "img/slot-13.webp",
+          "img/slot-14.webp"
+        ]
+      },
+      {
+        "date": "2015-03-14",
+        "photos": [
+          "img/slot-2015-1.webp",
+          "img/slot-2015-2.webp",
+          "img/slot-2015-3.webp",
+          "img/slot-2015-4.webp",
+          "img/slot-2015-5.webp",
+          "img/slot-2015-6.webp",
+          "img/slot-2015-7.webp",
+          "img/slot-2015-8.webp",
+          "img/slot-2015-9.webp",
+          "img/slot-2015-10.webp",
+          "img/slot-2015-11.webp",
+          "img/slot-2015-12.webp"
+        ]
+      }
     ]
   },
   {
@@ -560,26 +609,6 @@
       "img/tracktor-bowling-16.webp",
       "img/tracktor-bowling-17.webp",
       "img/tracktor-bowling-18.webp"
-    ]
-  },
-  {
-    "name": "Breaking Benjamin",
-    "date": "2016-06-18",
-    "photos": [
-      "img/breaking-benjamin-2016-1.webp",
-      "img/breaking-benjamin-2016-2.webp",
-      "img/breaking-benjamin-2016-3.webp",
-      "img/breaking-benjamin-2016-4.webp",
-      "img/breaking-benjamin-2016-5.webp",
-      "img/breaking-benjamin-2016-6.webp",
-      "img/breaking-benjamin-2016-7.webp",
-      "img/breaking-benjamin-2016-8.webp",
-      "img/breaking-benjamin-2016-9.webp",
-      "img/breaking-benjamin-2016-10.webp",
-      "img/breaking-benjamin-2016-11.webp",
-      "img/breaking-benjamin-2016-12.webp",
-      "img/breaking-benjamin-2016-13.webp",
-      "img/breaking-benjamin-2016-14.webp"
     ]
   },
   {
@@ -622,25 +651,6 @@
       "img/emika-11.webp",
       "img/emika-12.webp",
       "img/emika-13.webp"
-    ]
-  },
-  {
-    "name": "СЛОТ",
-    "latin": "SLOT",
-    "date": "2015-03-14",
-    "photos": [
-      "img/slot-2015-1.webp",
-      "img/slot-2015-2.webp",
-      "img/slot-2015-3.webp",
-      "img/slot-2015-4.webp",
-      "img/slot-2015-5.webp",
-      "img/slot-2015-6.webp",
-      "img/slot-2015-7.webp",
-      "img/slot-2015-8.webp",
-      "img/slot-2015-9.webp",
-      "img/slot-2015-10.webp",
-      "img/slot-2015-11.webp",
-      "img/slot-2015-12.webp"
     ]
   },
   {
