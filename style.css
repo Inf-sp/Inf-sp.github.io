@@ -86,7 +86,9 @@ nav a:hover,header>a:hover,#menu:hover,#lang:hover,#langs button:hover,:root:has
 .tabs{position:sticky;bottom:var(--g);display:flex;align-items:center;justify-content:safe center;gap:8px;height:var(--t);box-sizing:border-box;flex:none;padding:0 var(--g);overflow:auto hidden;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs>*{flex:none;display:flex;align-items:center;height:max(26px,calc(var(--t) - 12px));padding:0 .5em;background:#fff;color:#000;font:800 calc(var(--t)*.5)/1 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none;pointer-events:auto}
-.tabs a[aria-current=true],.tabs a:hover{background:#000;color:#fff}
+.tabs a:hover{background:#fff;color:#000}
+@media(hover:hover){.tabs a:hover{background:var(--c)}}
+.tabs a[aria-current=true]{background:var(--c);color:#000}   /* black would melt into the page, so the chosen theme wears its own colour */
 /* the next screen, concerts and reportage: names instead of strips */
 .lineup{position:relative;color:#fff;box-sizing:border-box;min-height:100svh;padding:clamp(96px,8vw,136px) var(--g) calc(2*var(--g))}
 .lineup>section+section{margin-top:clamp(30px,5svh,64px)}

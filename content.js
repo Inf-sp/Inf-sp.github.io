@@ -34,6 +34,6 @@ let T, ABOUT, PROJECTS, GENRES, SERIES, ACTS, REPORTS;
     SERIES = photos.filter(g => shots(g).length).map(g => ({ id: g.id, screen: g.screen || Infinity, photos: shots(g).map(look) })).sort((a, b) => a.screen - b.screen || 0);
     const album = a => [a.name, a.latin || '', (a.date || a.year || '').split('-').reverse().join('.'), a.link || '', shots(a).map(look)];
     ACTS = concerts.map(album); REPORTS = reportage.map(album);
-    for (const src of ['common.js?v=38', 'gallery.js?v=38', 'app.js?v=38']) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
+    for (const src of ['common.js?v=39', 'gallery.js?v=39', 'app.js?v=39']) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
   });
 }

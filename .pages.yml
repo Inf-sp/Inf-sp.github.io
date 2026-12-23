@@ -92,7 +92,7 @@ content:
         required: true
         pattern: { regex: '^[a-z][a-z0-9-]*$', message: 'Только a-z, 0-9 и дефис' }
       - { name: screen, label: Экран, description: 'Жанры с одним номером стоят в одном ряду. Пусто - у жанра свой экран', type: number, options: { min: 1, max: 9 } }
-      - { name: color, label: Цвет плашки, component: color, required: true, default: '#ffd000' }
+      - { name: color, label: Цвет кнопки, description: 'Виден, когда тема выбрана', component: color, required: true, default: '#ffd000' }
       - { name: link, label: Ссылка с плашки, description: 'Нужна, только если у жанра нет фото', type: string }
 
   - name: photo-notes

@@ -18,7 +18,7 @@ const lists = { concerts: ACTS, reportage: REPORTS };
 const themes = SERIES.map(s => s.id).filter(plate);
 const part = $('#photography'), stage = $('#series', part);
 stage.innerHTML = `${rows.map(r => `<div class="panel" data-themes="${[...new Set(r.all.map(p => p.id))].join(' ')}" hidden>${strips(r.all)}</div>`).join('')}
-  <div class="over"><nav class="tabs">${themes.map(id => `<a href="#${id}"></a>`).join('')}</nav></div>`;
+  <div class="over"><nav class="tabs">${themes.map(id => `<a href="#${id}" style="--c:${plate(id).color}"></a>`).join('')}</nav></div>`;
 $('.lineup', part).innerHTML = Object.keys(lists).map(id => `<section id="${id}"><h3></h3><div></div></section>`).join('');
 const panels = $$('.panel', stage), panelOf = id => panels.find(p => p.dataset.themes.split(' ').includes(id));
 
