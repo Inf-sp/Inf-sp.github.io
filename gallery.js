@@ -9,7 +9,7 @@ for (const { id, screen, photos } of SERIES) {
 }
 const plate = id => GENRES.find(g => g.url === '#' + id);
 const copies = file => [540, 810, 1080, 1440].map(w => `${esc(file.replace(/^.*\/|\.\w+$/g, m => m.endsWith('/') ? 'sizes/' : `-${w}.webp`))} ${w}w`).join() + `,${esc(file)} 1728w`;
-const room = (r, low) => `(max-aspect-ratio:1/1) ${low ? Math.round(58 * r) + 'vw' : `min(${Math.round(115 * r)}vw,${Math.round(80 * r)}vh)`},${Math.round((low ? 42 : 100) * r)}vh`;   // how wide an open photo gets
+const room = (r, low) => `(max-aspect-ratio:1/1) ${low ? Math.round(58 * r) + 'vw' : Math.round(80 * r) + 'vh'},${Math.round((low ? 42 : 100) * r)}vh`;   // how wide an open photo gets
 const strips = (all, name) => `
   <div class="series" style="--n:${all.length};--gaps:${Math.max(1, all.length - 1)};--parts:${new Set(all.map(p => p.id)).size - 1}"><div class="fan">${all.map(({ id, first, file, x, y, alt }, k) => `
     ${first ? `<h3 class="sr" data-genre="${id}"></h3>` : ''}<button class="leaf${first && k ? ' next' : ''}" type="button" data-genre="${id || ''}" aria-expanded="${!k}" style="--x:${x};--y:${y};--i:${k}"><img src="${esc(file)}" srcset="${copies(file)}" sizes="${room(.75, name)}" alt="${esc(say(alt) || name)}" loading="${name ? 'eager' : 'lazy'}" decoding="async"></button>`).join('')}</div>
@@ -18,9 +18,21 @@ const lists = { concerts: ACTS, reportage: REPORTS };
 const themes = SERIES.map(s => s.id).filter(plate);
 const part = $('#photography'), stage = $('#series', part);
 stage.innerHTML = `${rows.map(r => `<div class="panel" data-themes="${[...new Set(r.all.map(p => p.id))].join(' ')}" hidden>${strips(r.all)}</div>`).join('')}
+  <div class="panel long" hidden><div class="series" style="--gaps:${rows.flatMap(r => r.all).length - 1}"><div class="fan"></div></div></div>
   <div class="over"><nav class="tabs">${themes.map(id => `<a href="#${id}" style="--c:${plate(id).color}"></a>`).join('')}</nav></div>`;
 $('.lineup', part).innerHTML = Object.keys(lists).map(id => `<section id="${id}"><h3></h3><div></div></section>`).join('');
-const panels = $$('.panel', stage), panelOf = id => panels.find(p => p.dataset.themes.split(' ').includes(id));
+const panels = $$('.panel', stage), long = panels.at(-1), panelOf = id => themes.includes(id) ? joined ? long : panels.find(p => p.dataset.themes?.split(' ').includes(id)) : null;
+let joined = false;
+function join() {   // on a phone all themes stand in one row: after the last photo of a theme comes the first one of the next
+  if (joined === narrow.matches) return;
+  const now = opened(stage); joined = narrow.matches;
+  panels.slice(0, -1).forEach((p, i) => {
+    if (joined) { const all = [...$('.fan', p).children]; all.forEach(e => { e.dataset.row = i; }); $('.fan', long).append(...all); }
+    else $('.fan', p).append(...$$(`[data-row="${i}"]`, long));
+  });
+  if (now) show(now);
+}
+narrow.addEventListener('change', join);
 
 // a photo without copies in sizes/ uses the big file; the strip takes the proportion of the photo once it is known
 part.addEventListener('error', e => { if (e.target.srcset) e.target.removeAttribute('srcset'); }, true);
@@ -120,12 +132,18 @@ function show(leaf) {
   $$('.leaf', leaf.parentNode).forEach((e, i) => { e.setAttribute('aria-expanded', e === leaf); if (e === leaf) row.setProperty('--k', i); });
   row.setProperty('--now', leaf.style.getPropertyValue('--r') || .75);
   if (leaf.dataset.genre) { reveal(leaf.closest('.panel')); mark(leaf.dataset.genre); }
+  if (joined && box.parentNode === long) near(leaf);
+}
+function near(leaf) {   // the long row loads the photos around the open one, not all of them
+  const all = $$('.leaf', long), k = all.indexOf(leaf);
+  all.forEach((e, i) => { if (Math.abs(i - k) < 5) e.classList.add('near'); });
 }
 theme = id => {   // tells the page if there is such a theme
   const panel = panelOf(id); if (!panel) return false;
   show($(`.leaf[data-genre="${id}"]`, panel)); return true;
 };
-theme(themes[0]);
+join(); theme(themes[0]);
+$$('h3+.leaf', stage).forEach(e => e.classList.add('near'));   // the first photo of a theme is ready before its button is pressed
 
 /* ---------- a theme answers to the pointer and to a click; the photos open under the pointer, with a tap, a swipe or the arrow keys ---------- */
 let soon = 0, aim = null;
@@ -134,7 +152,7 @@ stage.addEventListener('pointermove', e => {   // the hand has to move onto the 
   if (e.pointerType !== 'mouse') return;
   const a = e.target.closest('.tabs a'); if (a === aim || a && !e.movementX && !e.movementY) return;
   calmDown(); aim = a; if (!a) return;
-  $$('img', panelOf(a.hash.slice(1))).forEach(m => { m.loading = 'eager'; });
+  if (!joined) $$('img', panelOf(a.hash.slice(1))).forEach(m => { m.loading = 'eager'; });
   if (a.getAttribute('aria-current') !== 'true') soon = setTimeout(() => theme(a.hash.slice(1)), 130);
 });
 stage.addEventListener('pointerleave', calmDown);
@@ -143,7 +161,7 @@ stage.addEventListener('click', e => {
   e.preventDefault(); calmDown(); theme(a.hash.slice(1)); history.replaceState(history.state, '', a.hash);
   const off = stage.getBoundingClientRect().top; if (Math.abs(off) > 2) scrollBy({ top: off, behavior: calm.matches ? 'instant' : 'smooth' });
 });
-const opened = row => $('.leaf[aria-expanded=true]', row === stage ? panels.find(p => !p.hidden) : row);
+function opened(row) { const box = row === stage ? panels.find(p => !p.hidden) : row; return box && $('.leaf[aria-expanded=true]', box); }
 function step(d, row) {   // to the neighbouring photo, in the gallery also to the next theme
   const all = $$('.leaf', row), next = all[all.indexOf(opened(row)) + d];
   if (next) show(next); return next;
@@ -158,15 +176,17 @@ document.addEventListener('keydown', e => {
 let drag = null, dropped = 0;
 const ratio = leaf => +(leaf.style.getPropertyValue('--r') || .75);
 function hold(at) {
-  const { row, all, cap } = drag, end = all.length - 1; let now = 0;
+  const { row, all, cap, lit } = drag, end = all.length - 1; let now = 0;
   drag.at = at = at < 0 ? at * .25 : at > end ? end + (at - end) * .25 : at;
-  all.forEach((leaf, i) => { const on = Math.max(0, 1 - Math.abs(i - at)); leaf.style.setProperty('--on', on.toFixed(4)); now += on * Math.min(ratio(leaf), cap); });
+  for (let i = Math.max(0, Math.floor(at)); i <= Math.min(end, Math.ceil(at)); i++) lit.add(i);
+  for (const i of lit) { const on = Math.max(0, 1 - Math.abs(i - at)); all[i].style.setProperty('--on', on.toFixed(4)); now += on * Math.min(ratio(all[i]), cap); }
+  const leaf = all[Math.round(clamp(at, 0, end))]; if (leaf.dataset.genre) mark(leaf.dataset.genre);   // the button changes as soon as the next theme takes over
   row.style.setProperty('--k', clamp(at, 0, end)); row.style.setProperty('--now', now);
 }
 function drop() {
   const d = drag; drag = null; if (!d?.on) return;
   const to = Math.abs(d.v) > .3 ? (d.v < 0 ? Math.max(d.k + 1, Math.ceil(d.at)) : Math.min(d.k - 1, Math.floor(d.at))) : Math.round(d.at);   // a flick turns at least one photo over
-  dropped = performance.now(); d.row.classList.remove('held'); d.all.forEach(leaf => leaf.style.removeProperty('--on'));
+  dropped = performance.now(); d.row.classList.remove('held'); for (const i of d.lit) d.all[i].style.removeProperty('--on');
   show(d.all[clamp(to, 0, d.all.length - 1)]);
 }
 part.addEventListener('touchstart', e => {
@@ -181,7 +201,7 @@ part.addEventListener('touchmove', e => {
     if (Math.abs(x) < 8) return;
     const all = $$('.leaf', drag.row), leaf = opened(drag.row);
     drag.row.classList.remove('whole'); drag.row.classList.add('held');
-    Object.assign(drag, { on: true, all, k: all.indexOf(leaf), x: t.clientX, wide: W * .7, cap: W * .86 / leaf.offsetHeight });
+    const k = all.indexOf(leaf); Object.assign(drag, { on: true, all, k, lit: new Set([k]), x: t.clientX, wide: W * .7, cap: W * .86 / leaf.offsetHeight });
   }
   const dt = e.timeStamp - drag.pt; if (dt > 0) { drag.v = drag.v * .4 + (t.clientX - drag.px) / dt * .6; drag.px = t.clientX; drag.pt = e.timeStamp; }
   hold(drag.k - (t.clientX - drag.x) / drag.wide);

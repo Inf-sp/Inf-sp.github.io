@@ -166,13 +166,18 @@ dialog::backdrop{background:none}
   .project.dm .work{height:min(56svh,102vw)}
   /* the same upright strips as on a computer, turned over with a finger: the open photo in the middle, the edges of its neighbours on both sides.
      --on = how far a photo is open, 0 to 1: between two photos the finger holds it anywhere in between */
-  .series{--part:0px;--gap:5px;--strip:clamp(18px,5vw,44px);--most:86vw;--room:100vw;--h:min(var(--most)/.75,100svh - var(--t) - 1.5*var(--g) - 84px);
+  .series{--part:0px;--gap:5px;--strip:clamp(18px,5vw,44px);--most:86vw;--room:100vw;--h:100lvh;
     --all:calc(var(--open) + var(--gaps)*(var(--strip) + var(--gap)));--slide:clamp(min(0px,var(--room) - var(--all)),(var(--room) - var(--open))/2 - var(--k,0)*(var(--strip) + var(--gap)),0px)}
-  .series.whole{--most:100vw;--h:min(100vw/var(--now),100svh - var(--t) - 1.5*var(--g) - 84px)}   /* a tap on a wide photo shows all of it */
-  .panel .fan{padding:76px 0 calc(var(--t) + 1.5*var(--g))}
+  .series.whole{--most:100vw;--h:min(100vw/var(--now),100lvh)}   /* a tap shows the photo without the crop */
+  /* as high as the window without the bars of the browser; the row moves as one piece, the buttons lie on the photos */
+  .series{overflow:clip}
+  .panel .fan{height:100lvh}
+  .fan{overflow:visible;translate:var(--slide) 0;transition:translate .5s cubic-bezier(.2,.75,.2,1)}
+  .leaf{translate:none}
+  .long .leaf:not(.near) img{display:none}
   .leaf,.leaf[aria-expanded=true]{width:calc(var(--strip) + (min(var(--h)*var(--r),var(--most)) - var(--strip))*var(--on,0));transition-duration:.5s;transition-timing-function:cubic-bezier(.2,.75,.2,1)}
   .leaf[aria-expanded=true]{--on:1}
-  .held .leaf{transition:none}
+  .held .leaf,.held .fan{transition:none}
   .tabs{pointer-events:auto;overscroll-behavior-x:contain}
   /* a concert opens right under the line with its name, from edge to edge */
   .slot{flex:none;width:100%;margin-top:-.3em}
@@ -189,4 +194,4 @@ dialog::backdrop{background:none}
   #me{position:static;margin-top:calc(var(--foot) - var(--ph))}
   .chead{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.leaf,.album{transition:none}.panel>.series .leaf{animation:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}
+@media(prefers-reduced-motion:reduce){.ready{scroll-behavior:auto}.leaf,.fan,.album{transition:none}.panel>.series .leaf{animation:none}dialog[open]{transition:none}.act:hover,#credit{animation:none}}
