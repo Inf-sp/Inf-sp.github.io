@@ -166,6 +166,7 @@ content:
           - { name: menu, label: 'Меню', component: words }
           - { name: work, label: 'Работы', component: words }
           - { name: photography, label: 'Фотография', component: words }
+          - { name: lineup, label: 'Шоу и репортажи (коротко, для меню)', component: words }
           - { name: about, label: 'Обо мне', component: words }
           - { name: contact, label: 'Контакты', component: words }
           - { name: open, label: 'Смотреть проект', component: words }

@@ -27,12 +27,13 @@ nav{display:flex}
 #langs{position:fixed;inset:auto;margin:0;border:0;padding:0;overflow:visible;font-weight:600}
 #langs button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0;border:0;background:none;font-weight:600}
 #langs [aria-pressed=true]{display:none}
-nav a:hover,header>a:hover,#menu:hover,#lang:hover,#langs button:hover,:root:has(#langs:popover-open) #lang,#sheet button:hover{background:#000;color:#fff}
+:root:has(#langs:popover-open) #lang{background:#000;color:#fff}
+@media(hover:hover){nav a:hover,header>a:hover,#menu:hover,#lang:hover,#langs button:hover,#sheet button:hover{background:#000;color:#fff}}   /* a finger would leave the button black after the tap */
 #menu{display:none}
 #sheet{border:0;margin:0;padding:var(--g);width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
 #sheet:popover-open{display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
-#sheet a{font:800 clamp(36px,11.5vw,72px)/1.05 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none}
-:lang(ru) #sheet a{font-size:clamp(30px,9vw,60px)}
+#sheet a{font:800 clamp(30px,min(11.5vw,13.5svh),72px)/1.05 var(--alt,var(--display));letter-spacing:-.035em;text-decoration:none}
+:lang(ru) #sheet a{font-size:clamp(28px,min(9vw,13svh),60px)}
 #sheet button{position:absolute;top:var(--g);right:var(--g);min-height:44px;padding:0 13px;border:0;font-weight:600;font-size:15px}
 
 .scene{position:relative}
