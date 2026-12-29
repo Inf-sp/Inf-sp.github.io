@@ -52,18 +52,10 @@
   {
     "photos": [
       "img/cities-2-1.webp",
-      "img/cities-2-2.webp",
       "img/cities-2-3.webp",
-      "img/cities-2-4.webp",
-      "img/cities-2-5.webp",
       "img/cities-2-6.webp",
-      "img/cities-2-7.webp",
-      "img/cities-2-8.webp",
       "img/courtyard-1-1.webp",
-      "img/courtyard-1-2.webp",
-      "img/courtyard-1-3.webp",
-      "img/courtyard-1-4.webp",
-      "img/courtyard-1-5.webp"
+      "img/courtyard-1-4.webp"
     ],
     "name": {
       "en": "Cities",
