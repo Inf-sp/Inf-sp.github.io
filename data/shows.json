@@ -466,14 +466,13 @@
     "name": "Three Days Grace",
     "date": "2014-09-21",
     "photos": [
-      "img/three-days-grace-1.webp",
-      "img/three-days-grace-2.webp",
-      "img/three-days-grace-3.webp",
       "img/three-days-grace-4.webp",
-      "img/three-days-grace-5.webp",
+      "img/three-days-grace-1.webp",
       "img/three-days-grace-6.webp",
       "img/three-days-grace-7.webp",
-      "img/three-days-grace-8.webp"
+      "img/three-days-grace-8.webp",
+      "img/three-days-grace-5.webp",
+      "img/three-days-grace-2.webp"
     ]
   },
   {
