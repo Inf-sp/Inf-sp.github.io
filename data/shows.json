@@ -156,44 +156,15 @@
     ]
   },
   {
-    "name": "Нуки",
-    "latin": "Nuki",
-    "date": "2019-06-06",
-    "photos": [
-      "img/nuki-1.webp",
-      "img/nuki-2.webp",
-      "img/nuki-3.webp",
-      "img/nuki-4.webp",
-      "img/nuki-5.webp",
-      "img/nuki-6.webp",
-      "img/nuki-7.webp",
-      "img/nuki-8.webp",
-      "img/nuki-9.webp"
-    ]
-  },
-  {
     "name": "Years & Years",
     "date": "2019-02-17",
     "photos": [
-      "img/years-and-years-1.webp",
-      "img/years-and-years-2.webp",
-      "img/years-and-years-3.webp",
-      "img/years-and-years-4.webp",
-      "img/years-and-years-5.webp",
-      "img/years-and-years-6.webp",
-      "img/years-and-years-7.webp",
-      "img/years-and-years-8.webp",
-      "img/years-and-years-9.webp",
-      "img/years-and-years-10.webp",
       "img/years-and-years-11.webp",
+      "img/years-and-years-8.webp",
+      "img/years-and-years-3.webp",
+      "img/years-and-years-10.webp",
       "img/years-and-years-12.webp",
-      "img/years-and-years-13.webp",
-      "img/years-and-years-14.webp",
-      "img/years-and-years-15.webp",
-      "img/years-and-years-16.webp",
       "img/years-and-years-17.webp",
-      "img/years-and-years-18.webp",
-      "img/years-and-years-19.webp",
       "img/years-and-years-20.webp"
     ]
   },
