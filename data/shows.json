@@ -118,10 +118,10 @@
     "date": "2019-11-06",
     "photos": [
       "img/sergey-lazarev-2.webp",
-      "img/sergey-lazarev-5.webp",
+      "img/6a832e59.jpeg",
       "img/sergey-lazarev-7.webp",
-      "img/sergey-lazarev-11.webp",
-      "img/sergey-lazarev-1.webp"
+      "img/sergey-lazarev-1.webp",
+      "img/sergey-lazarev-5.webp"
     ]
   },
   {
@@ -129,12 +129,12 @@
     "latin": "Superdiskoteka 90s",
     "date": "2019-10-19",
     "photos": [
-      "img/superdiskoteka-7.webp",
-      "img/superdiskoteka-3.webp",
-      "img/superdiskoteka-8.webp",
       "img/superdiskoteka-14.webp",
       "img/superdiskoteka-16.webp",
+      "img/superdiskoteka-7.webp",
+      "img/superdiskoteka-3.webp",
       "img/superdiskoteka-18.webp",
+      "img/superdiskoteka-8.webp",
       "img/superdiskoteka-5.webp"
     ]
   },
@@ -142,10 +142,10 @@
     "name": "PVRIS",
     "date": "2019-08-27",
     "photos": [
-      "img/pvris-13.webp",
+      "img/pvris-8.webp",
       "img/pvris-4.webp",
       "img/pvris-5.webp",
-      "img/pvris-8.webp",
+      "img/pvris-13.webp",
       "img/pvris-17.webp",
       "img/pvris-10.webp"
     ]
@@ -155,9 +155,7 @@
     "date": "2019-02-17",
     "photos": [
       "img/years-and-years-11.webp",
-      "img/years-and-years-8.webp",
       "img/years-and-years-3.webp",
-      "img/years-and-years-10.webp",
       "img/years-and-years-12.webp",
       "img/years-and-years-17.webp",
       "img/years-and-years-20.webp"
@@ -168,14 +166,11 @@
     "latin": "Max Barskih",
     "date": "2018-12-16",
     "photos": [
-      "img/max-barskih-1.webp",
       "img/max-barskih-8.webp",
       "img/max-barskih-12.webp",
-      "img/max-barskih-13.webp",
       "img/max-barskih-14.webp",
       "img/max-barskih-15.webp",
       "img/max-barskih-17.webp",
-      "img/max-barskih-18.webp",
       "img/max-barskih-20.webp"
     ]
   },
@@ -187,8 +182,6 @@
       "img/oomph-12.webp",
       "img/oomph-1.webp",
       "img/oomph-9.webp",
-      "img/oomph-13.webp",
-      "img/oomph-17.webp",
       "img/oomph-18.webp"
     ]
   },
@@ -221,9 +214,8 @@
     "latin": "LUNA",
     "date": "2018-06-03",
     "photos": [
-      "img/luna-2.webp",
-      "img/luna-3.webp",
       "img/luna-5.webp",
+      "img/luna-2.webp",
       "img/luna-7.webp",
       "img/luna-14.webp",
       "img/luna-11.webp",
@@ -234,12 +226,10 @@
     "name": "Evanescence",
     "date": "2018-03-15",
     "photos": [
-      "img/evanescence-3.webp",
       "img/evanescence-11.webp",
-      "img/evanescence-9.webp",
+      "img/evanescence-3.webp",
       "img/evanescence-1.webp",
       "img/evanescence-5.webp",
-      "img/evanescence-6.webp",
       "img/evanescence-7.webp",
       "img/evanescence-13.webp"
     ]
@@ -275,22 +265,20 @@
         "date": "2017-08-11",
         "photos": [
           "img/breaking-benjamin-1.webp",
-          "img/breaking-benjamin-7.webp",
           "img/breaking-benjamin-3.webp",
           "img/breaking-benjamin-4.webp",
           "img/breaking-benjamin-8.webp",
+          "img/breaking-benjamin-7.webp",
           "img/breaking-benjamin-10.webp"
         ]
       },
       {
         "date": "2016-06-18",
         "photos": [
-          "img/breaking-benjamin-2016-10.webp",
-          "img/breaking-benjamin-2016-12.webp",
           "img/breaking-benjamin-2016-1.webp",
-          "img/breaking-benjamin-2016-8.webp",
+          "img/breaking-benjamin-2016-10.webp",
           "img/breaking-benjamin-2016-9.webp",
-          "img/breaking-benjamin-2016-13.webp",
+          "img/breaking-benjamin-2016-8.webp",
           "img/breaking-benjamin-2016-14.webp"
         ]
       }
@@ -300,12 +288,12 @@
     "name": "Crystal Castles",
     "date": "2017-07-19",
     "photos": [
-      "img/crystal-castles-6.webp",
-      "img/crystal-castles-1.webp",
-      "img/crystal-castles-4.webp",
-      "img/crystal-castles-9.webp",
-      "img/crystal-castles-11.webp",
       "img/crystal-castles-12.webp",
+      "img/crystal-castles-6.webp",
+      "img/crystal-castles-11.webp",
+      "img/crystal-castles-1.webp",
+      "img/crystal-castles-9.webp",
+      "img/crystal-castles-4.webp",
       "img/crystal-castles-13.webp"
     ]
   },
@@ -327,7 +315,6 @@
       "img/phantogram-6.webp",
       "img/phantogram-9.webp",
       "img/phantogram-11.webp",
-      "img/phantogram-13.webp",
       "img/phantogram-14.webp",
       "img/phantogram-5.webp"
     ]
@@ -339,15 +326,12 @@
       {
         "date": "2016-11-04",
         "photos": [
-          "img/slot-2.webp",
+          "img/slot-7.webp",
+          "img/slot-10.webp",
+          "img/slot-9.webp",
           "img/slot-4.webp",
           "img/slot-5.webp",
-          "img/slot-7.webp",
-          "img/slot-8.webp",
-          "img/slot-9.webp",
-          "img/slot-10.webp",
-          "img/slot-13.webp",
-          "img/slot-14.webp"
+          "img/slot-13.webp"
         ]
       },
       {
@@ -355,10 +339,8 @@
         "photos": [
           "img/slot-2015-2.webp",
           "img/slot-2015-1.webp",
-          "img/slot-2015-7.webp",
           "img/slot-2015-8.webp",
           "img/slot-2015-9.webp",
-          "img/slot-2015-11.webp",
           "img/slot-2015-12.webp"
         ]
       }
@@ -369,10 +351,7 @@
     "date": "2016-10-07",
     "photos": [
       "img/tracktor-bowling-3.webp",
-      "img/tracktor-bowling-5.webp",
       "img/tracktor-bowling-8.webp",
-      "img/tracktor-bowling-12.webp",
-      "img/tracktor-bowling-18.webp",
       "img/tracktor-bowling-1.webp",
       "img/tracktor-bowling-11.webp",
       "img/tracktor-bowling-2.webp"
