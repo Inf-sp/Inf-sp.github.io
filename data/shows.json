@@ -344,18 +344,13 @@
       {
         "date": "2016-11-04",
         "photos": [
-          "img/slot-1.webp",
           "img/slot-2.webp",
-          "img/slot-3.webp",
           "img/slot-4.webp",
           "img/slot-5.webp",
-          "img/slot-6.webp",
           "img/slot-7.webp",
           "img/slot-8.webp",
           "img/slot-9.webp",
           "img/slot-10.webp",
-          "img/slot-11.webp",
-          "img/slot-12.webp",
           "img/slot-13.webp",
           "img/slot-14.webp"
         ]
@@ -363,16 +358,11 @@
       {
         "date": "2015-03-14",
         "photos": [
-          "img/slot-2015-1.webp",
           "img/slot-2015-2.webp",
-          "img/slot-2015-3.webp",
-          "img/slot-2015-4.webp",
-          "img/slot-2015-5.webp",
-          "img/slot-2015-6.webp",
+          "img/slot-2015-1.webp",
           "img/slot-2015-7.webp",
           "img/slot-2015-8.webp",
           "img/slot-2015-9.webp",
-          "img/slot-2015-10.webp",
           "img/slot-2015-11.webp",
           "img/slot-2015-12.webp"
         ]
