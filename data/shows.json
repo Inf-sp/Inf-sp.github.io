@@ -396,12 +396,11 @@
     "name": "Emika",
     "date": "2015-05-13",
     "photos": [
-      "img/emika-1.webp",
-      "img/emika-6.webp",
       "img/emika-2.webp",
-      "img/emika-5.webp",
-      "img/emika-9.webp",
       "img/emika-10.webp",
+      "img/emika-9.webp",
+      "img/emika-1.webp",
+      "img/emika-5.webp",
       "img/emika-13.webp"
     ]
   },
@@ -409,12 +408,10 @@
     "name": "Xandria",
     "date": "2015-01-23",
     "photos": [
+      "img/xandria-8.webp",
       "img/xandria-1.webp",
       "img/xandria-15.webp",
-      "img/xandria-2.webp",
       "img/xandria-4.webp",
-      "img/xandria-8.webp",
-      "img/xandria-11.webp",
       "img/xandria-19.webp"
     ]
   },
@@ -423,10 +420,8 @@
     "date": "2014-12-12",
     "photos": [
       "img/amaranthe-11.webp",
-      "img/amaranthe-4.webp",
-      "img/amaranthe-7.webp",
-      "img/amaranthe-8.webp",
       "img/amaranthe-10.webp",
+      "img/amaranthe-4.webp",
       "img/amaranthe-2.webp"
     ]
   },
@@ -447,13 +442,11 @@
     "date": "2014-11-14",
     "photos": [
       "img/skillet-17.webp",
+      "img/skillet-6.webp",
+      "img/skillet-7.webp",
       "img/skillet-9.webp",
       "img/skillet-8.webp",
-      "img/skillet-7.webp",
       "img/skillet-1.webp",
-      "img/skillet-2.webp",
-      "img/skillet-4.webp",
-      "img/skillet-6.webp",
       "img/skillet-15.webp"
     ]
   },
@@ -462,25 +455,10 @@
     "date": "2014-09-21",
     "photos": [
       "img/three-days-grace-4.webp",
-      "img/three-days-grace-1.webp",
       "img/three-days-grace-6.webp",
-      "img/three-days-grace-7.webp",
-      "img/three-days-grace-8.webp",
+      "img/three-days-grace-1.webp",
       "img/three-days-grace-5.webp",
       "img/three-days-grace-2.webp"
-    ]
-  },
-  {
-    "name": "Serebro",
-    "date": "2014-09-14",
-    "photos": [
-      "img/serebro-1.webp",
-      "img/serebro-2.webp",
-      "img/serebro-3.webp",
-      "img/serebro-4.webp",
-      "img/serebro-5.webp",
-      "img/serebro-6.webp",
-      "img/serebro-7.webp"
     ]
   }
 ]
